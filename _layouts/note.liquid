@@ -21,6 +21,15 @@ layout: default
     aspect-ratio: 4 / 5;
     object-fit: contain;
   }
+  /* Swiper's zoom scales the <picture>; inline elements ignore transforms. */
+  swiper-container.note-slides picture {
+    display: block;
+  }
+  /* The zoom wrapper is a centring flexbox; without this, each figure shrinks
+     to 0px before its image loads and lazy loading fetches every slide. */
+  swiper-container.note-slides .swiper-zoom-container > figure {
+    width: 100%;
+  }
   .note-links {
     justify-content: center;
     margin: 1rem 0 1.5rem;
@@ -44,6 +53,8 @@ layout: default
       keyboard="true"
       space-between="16"
       grab-cursor="true"
+      zoom="true"
+      zoom-max-ratio="3"
     >
       {% for slide in page.slides %}
         <swiper-slide>
@@ -52,14 +63,16 @@ layout: default
           {% else %}
             {% assign loading = 'lazy' %}
           {% endif %}
-          {%
-            include figure.liquid
-            path=slide.path
-            alt=slide.alt
-            loading=loading
-            sizes="(min-width: 576px) 540px, 95vw"
-            class="img-fluid rounded"
-          %}
+          <div class="swiper-zoom-container">
+            {%
+              include figure.liquid
+              path=slide.path
+              alt=slide.alt
+              loading=loading
+              sizes="(min-width: 576px) 540px, 95vw"
+              class="img-fluid rounded"
+            %}
+          </div>
         </swiper-slide>
       {% endfor %}
     </swiper-container>

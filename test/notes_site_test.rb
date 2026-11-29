@@ -22,6 +22,13 @@ class NotesSiteTest < Minitest::Test
     assert_includes @page, "Here are 10 overlaps, and counting."
   end
 
+  def test_slides_are_pinch_zoomable
+    container = @page[/<swiper-container[^>]*>/]
+    assert_includes container, 'zoom="true"'
+    assert_includes container, 'zoom-max-ratio="3"'
+    assert_equal 13, @page.scan('<div class="swiper-zoom-container">').size
+  end
+
   def test_topic_text_starts_with_description
     article = @page[@page.index("<article>")..]
     lead = article.index("Every plugin in my DAW has a twin in computer vision.")
@@ -34,6 +41,12 @@ class NotesSiteTest < Minitest::Test
   def test_slide_and_cover_images_reserve_4_by_5_space
     assert_match(%r!swiper-container\.note-slides img\s*\{[^}]*aspect-ratio:\s*4\s*/\s*5!, @page)
     assert_match(%r!\.note-card img\s*\{[^}]*aspect-ratio:\s*4\s*/\s*5!, File.read("_site/notes/index.html"))
+  end
+
+  # Swiper's zoom wrapper is a centring flexbox: without full width, each
+  # figure shrinks to 0px before its image loads, and every slide loads at once.
+  def test_zoom_wrapper_keeps_slides_full_width
+    assert_match(%r!\.swiper-zoom-container\s*>\s*figure\s*\{[^}]*width:\s*100%!, @page)
   end
 
   def test_webp_variants_generated
