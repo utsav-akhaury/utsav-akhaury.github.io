@@ -10,6 +10,8 @@ alt:
   - "Local minimum: G7 to Am, the deceptive cadence. It feels like rest, but the ball is stuck in a dip."
   - "Saddle point: Ddim7, balanced on a ridge. It can tip toward C, E flat, G flat or A."
   - "Global minimum: G7 to C. B rises to C and F falls to E, the steepest way down."
+  - "Mirror path: G7 and Fm6 sit at the same height on mirrored slopes of one valley; both roll down to C."
+  - "Same valley, different slopes: G7, Fm and B flat each resolve to C, from the side, above and below."
   - "Engineer’s take: your ear runs gradient descent. Small steps downhill, then momentum carries it home."
   - "Physicist’s take: the higher the climb, the deeper the release. A tall hill releases more than a small one."
 ---
