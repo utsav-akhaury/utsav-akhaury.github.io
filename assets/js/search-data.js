@@ -37,6 +37,13 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/music/";
           },
+        },{id: "nav-notes",
+          title: "Notes",
+          description: "Analogies between music, physics, tech, and AI — in search of a theory of everything.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/notes/";
+          },
         },{id: "post-google-gemini-updates-flash-1-5-gemma-2-and-project-astra",
         
           title: 'Google Gemini updates: Flash 1.5, Gemma 2 and Project Astra <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
@@ -68,7 +75,92 @@ ninja.data = [{
           section: "News",},{id: "news-joined-spot-ai-as-an-ai-software-engineer",
           title: 'Joined Spot AI as an AI Software Engineer 🎉',
           description: "",
-          section: "News",},{id: "projects-model-compression-for-multi-modal-identity-recognition",
+          section: "News",},{id: "notes-4-doors-into-c",
+          title: '4 doors into C',
+          description: "Lower any note of Ddim7 by a half step and you get a dominant 7th: G7, B♭7, D♭7 or E7. All four open a door into C: the front door, the side door (the tritone sub), the back door, and a secret one.",
+          section: "Notes",handler: () => {
+              window.location.href = "/notes/4-doors-into-c/";
+            },},{id: "notes-8-flavours-of-major-and-minor",
+          title: '8 flavours of major and minor',
+          description: "Major and minor aren’t two things. They’re two ends of a three-switch board.",
+          section: "Notes",handler: () => {
+              window.location.href = "/notes/8-flavours-of-major-and-minor/";
+            },},{id: "notes-8-things-that-make-me-love-a-song-instantly",
+          title: '8 things that make me love a song instantly',
+          description: "From odd meters to the Beatles’ favourite chromatic slide, these are the 8 musical moves that hook me every time. Every slide shows the notes on a keyboard, so you can play along.",
+          section: "Notes",handler: () => {
+              window.location.href = "/notes/8-things-that-make-me-love-a-song-instantly/";
+            },},{id: "notes-diffusion-models-are-filter-sweeps",
+          title: 'Diffusion models are filter sweeps',
+          description: "One slide in my AI twins post compared diffusion to subtractive synthesis. This is the deep dive.",
+          section: "Notes",handler: () => {
+              window.location.href = "/notes/diffusion-models-are-filter-sweeps/";
+            },},{id: "notes-harmonic-minor-s-ladder",
+          title: 'Harmonic minor’s ladder',
+          description: "Every mode of harmonic minor is an old major-scale mode with one note raised. The star is Phrygian dominant, the sound of flamenco, klezmer and neoclassical metal. I scored each mode’s brightness by adding up its intervals, and the steps come out uneven.",
+          section: "Notes",handler: () => {
+              window.location.href = "/notes/harmonic-minors-ladder/";
+            },},{id: "notes-how-jazz-taught-me-multi-resolution-analysis",
+          title: 'How jazz taught me multi-resolution analysis',
+          description: "I used to think jazz never resolves. A physicist changed my mind.",
+          section: "Notes",handler: () => {
+              window.location.href = "/notes/how-jazz-taught-me-multi-resolution-analysis/";
+            },},{id: "notes-how-mp3-taught-me-jpeg",
+          title: 'How MP3 taught me JPEG',
+          description: "Your music and your photos are compressed with the same trick.",
+          section: "Notes",handler: () => {
+              window.location.href = "/notes/how-mp3-taught-me-jpeg/";
+            },},{id: "notes-how-music-taught-me-gradient-descent",
+          title: 'How music taught me gradient descent',
+          description: "Why does a resolution feel like coming home? Here’s how an engineer sees it.",
+          section: "Notes",handler: () => {
+              window.location.href = "/notes/how-music-taught-me-gradient-descent/";
+            },},{id: "notes-how-sound-taught-me-pixels",
+          title: 'How sound taught me pixels',
+          description: "Every plugin in my DAW has a twin in computer vision.",
+          section: "Notes",handler: () => {
+              window.location.href = "/notes/how-sound-taught-me-pixels/";
+            },},{id: "notes-i-accidentally-discovered-a-scale",
+          title: 'I accidentally discovered a scale…',
+          description: "I flattened Locrian’s 4th one more time, and every note above the root went flat. It sounded broken on its own and gorgeous over the right chord. Turns out it’s the altered scale, the 7th mode of melodic minor.",
+          section: "Notes",handler: () => {
+              window.location.href = "/notes/i-accidentally-discovered-a-scale/";
+            },},{id: "notes-if-astrophysicists-built-guitar-pedals",
+          title: 'If astrophysicists built guitar pedals',
+          description: "The universe was running effects pedals long before guitars existed.",
+          section: "Notes",handler: () => {
+              window.location.href = "/notes/if-astrophysicists-built-guitar-pedals/";
+            },},{id: "notes-negative-harmony",
+          title: 'Negative harmony',
+          description: "Draw a line between C and G on the circle of fifths and reflect every note across it. G7 becomes Fm6, major becomes minor, and every chord in the key gets a dark twin. Ernst Levy’s idea, made famous by Jacob Collier.",
+          section: "Notes",handler: () => {
+              window.location.href = "/notes/negative-harmony/";
+            },},{id: "notes-physics-did-it-first",
+          title: 'Physics did it first',
+          description: "You don’t need a telescope: everyday physics runs your audio plugins too.",
+          section: "Notes",handler: () => {
+              window.location.href = "/notes/physics-did-it-first/";
+            },},{id: "notes-the-brightness-ladder",
+          title: 'The brightness ladder',
+          description: "Lydian → Ionian → Mixolydian → Dorian → Aeolian → Phrygian → Locrian. Flatten Locrian’s root and you’re back at Lydian, a half step lower.",
+          section: "Notes",handler: () => {
+              window.location.href = "/notes/the-brightness-ladder/";
+            },},{id: "notes-the-vocoder-started-as-a-phone-trick",
+          title: 'The vocoder started as a phone trick',
+          description: "The robot voice started as a way to save phone bandwidth.",
+          section: "Notes",handler: () => {
+              window.location.href = "/notes/the-vocoder-started-as-a-phone-trick/";
+            },},{id: "notes-two-mirrors",
+          title: 'Two mirrors',
+          description: "Mirror 1 flips every switch, from my 8 flavours post. Mirror 2 is negative harmony. Both turn major into minor, but they split on harmonic major: one says Dorian, the other says harmonic minor. On the cube, one is a reflection and the other is a half-turn.",
+          section: "Notes",handler: () => {
+              window.location.href = "/notes/two-mirrors/";
+            },},{id: "notes-your-ai-audio-tools-have-image-twins",
+          title: 'Your AI audio tools have image twins',
+          description: "The AI that splits your stems also cuts objects out of photos.",
+          section: "Notes",handler: () => {
+              window.location.href = "/notes/your-ai-audio-tools-have-image-twins/";
+            },},{id: "projects-model-compression-for-multi-modal-identity-recognition",
           title: 'Model compression for multi-modal identity recognition',
           description: "Inception-ResNet-v2 redesigned with 2D separable convolutions — 78% fewer parameters at 95.4% accuracy on images + audio.",
           section: "Projects",handler: () => {
