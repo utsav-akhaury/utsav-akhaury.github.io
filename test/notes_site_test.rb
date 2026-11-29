@@ -1,0 +1,39 @@
+# Checks the built site in _site/. Run from the repo root after `bundle exec jekyll build`.
+require "minitest/autorun"
+
+class NotesSiteTest < Minitest::Test
+  SLUG = "how-sound-taught-me-pixels".freeze
+  TOPIC = "_site/notes/#{SLUG}/index.html".freeze
+
+  def setup
+    assert File.exist?(TOPIC), "#{TOPIC} was not built"
+    @page = File.read(TOPIC)
+  end
+
+  def test_topic_page_has_13_slides_with_alt
+    assert_equal 13, @page.scan("<swiper-slide").size
+    assert_includes @page, 'alt="Foldover = moiré: harmonics above the sampling limit fold back as fake notes; aliased rings; wheels spinning backwards."'
+  end
+
+  def test_topic_page_shows_meta_and_intro
+    assert_includes @page, "13 slides"
+    assert_includes @page, "Here are 10 overlaps, and counting."
+  end
+
+  def test_webp_variants_generated
+    assert File.exist?("_site/assets/img/notes/#{SLUG}/01-800.webp")
+  end
+
+  def test_pdf_not_published_by_default
+    refute File.exist?("_site/notes/#{SLUG}.pdf")
+    refute_includes @page, "Download PDF"
+  end
+
+  def test_og_image_is_cover
+    assert_includes @page, %(content="https://utsav-akhaury.github.io/assets/img/notes/#{SLUG}/01.jpg")
+  end
+
+  def test_swiper_script_loaded
+    assert_includes @page, "swiper-element-bundle.min.js"
+  end
+end

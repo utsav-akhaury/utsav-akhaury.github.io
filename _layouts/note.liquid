@@ -1,0 +1,83 @@
+---
+layout: default
+---
+<style>
+  swiper-container.note-slides {
+    max-width: 540px;
+    margin: 1.5rem auto 0;
+    --swiper-navigation-color: var(--global-theme-color);
+    --swiper-navigation-size: 28px;
+    --swiper-pagination-fraction-color: var(--global-text-color-light);
+  }
+  swiper-container.note-slides::part(pagination) {
+    position: static;
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+  }
+  swiper-container.note-slides figure {
+    margin: 0;
+  }
+  .note-links {
+    justify-content: center;
+    margin: 1rem 0 1.5rem;
+  }
+</style>
+
+<div class="post">
+  <header class="post-header">
+    <h1 class="post-title">{{ page.title }}</h1>
+    <p class="post-meta">
+      {{ page.date | date: '%b %-d, %Y' }}
+      {%- if page.slides.size > 0 %} · {{ page.slides.size }} slides{% endif %}
+    </p>
+  </header>
+
+  {% if page.slides.size > 0 %}
+    <swiper-container
+      class="note-slides"
+      navigation="true"
+      pagination="true"
+      pagination-type="fraction"
+      keyboard="true"
+      space-between="16"
+      grab-cursor="true"
+    >
+      {% for slide in page.slides %}
+        <swiper-slide>
+          {% if forloop.first %}
+            {% assign loading = 'eager' %}
+          {% else %}
+            {% assign loading = 'lazy' %}
+          {% endif %}
+          {%
+            include figure.liquid
+            path=slide.path
+            alt=slide.alt
+            loading=loading
+            sizes="(min-width: 576px) 540px, 95vw"
+            class="img-fluid rounded"
+          %}
+        </swiper-slide>
+      {% endfor %}
+    </swiper-container>
+  {% endif %}
+
+  {% if page.instagram or page.pdf_url %}
+    <div class="note-links d-flex flex-wrap gap-2">
+      {% if page.instagram %}
+        <a class="btn btn-sm" style="color: #E1306C; border: 1px solid #E1306C;" href="{{ page.instagram }}" target="_blank" rel="noopener"
+          ><i class="fa-brands fa-instagram"></i> View on Instagram</a
+        >
+      {% endif %}
+      {% if page.pdf_url %}
+        <a class="btn btn-sm btn-outline-primary" href="{{ page.pdf_url | relative_url }}" download
+          ><i class="fa-solid fa-file-pdf"></i> Download PDF</a
+        >
+      {% endif %}
+    </div>
+  {% endif %}
+
+  <article>
+    {{ content }}
+  </article>
+</div>

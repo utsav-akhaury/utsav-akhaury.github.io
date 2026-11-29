@@ -89,4 +89,48 @@ module NotesSlides
       { "path" => "assets/img/notes/#{slug}/#{format('%02d', n)}.jpg", "alt" => alt }
     end
   end
+
+  # Attaches slide data to each notes doc and keeps PDFs out of _site
+  # unless the topic opts in with `download: true`.
+  def attach(site)
+    collection = site.collections["notes"]
+    return unless collection
+
+    docs = collection.docs.to_h { |doc| [doc.basename_without_ext, doc] }
+    docs.each do |slug, doc|
+      count = slide_paths(File.join(site.source, "assets", "img", "notes", slug)).size
+      alts = doc.data["alt"]
+      if alts.is_a?(Array) && alts.size > count
+        warn("#{slug}: #{alts.size} alt texts but #{count} slides; extra alt texts are ignored.")
+      end
+      doc.data["slides"] = slides_for(slug, count, doc.data["title"], alts)
+      if count.positive?
+        doc.data["og_image"] = "#{site.config['url']}#{site.config['baseurl']}/assets/img/notes/#{slug}/01.jpg"
+      end
+    end
+
+    collection.files.select { |f| f.extname.casecmp?(".pdf") }.each do |file|
+      doc = docs[file.basename]
+      if doc && doc.data["download"] == true
+        doc.data["pdf_url"] = file.url
+      else
+        collection.files.delete(file)
+        site.static_files.delete(file)
+      end
+    end
+  end
+end
+
+if defined?(Jekyll::Hooks)
+  Jekyll::Hooks.register :site, :after_reset do |site|
+    NotesSlides.render_all(site.source)
+  rescue StandardError => e
+    NotesSlides.warn(e.message)
+  end
+
+  Jekyll::Hooks.register :site, :post_read do |site|
+    NotesSlides.attach(site)
+  rescue StandardError => e
+    NotesSlides.warn(e.message)
+  end
 end

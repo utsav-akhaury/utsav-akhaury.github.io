@@ -162,6 +162,9 @@ collections:
     output: true
   teachings:
     output: true
+  notes:
+    output: true
+    permalink: /notes/:name/
 
 # -----------------------------------------------------------------------------
 # Jekyll settings
@@ -228,6 +231,12 @@ defaults:
       path: "assets"
     values:
       sitemap: false
+  - scope:
+      type: notes
+    values:
+      layout: note
+      images:
+        slider: true
 
 sass:
   style: compressed
