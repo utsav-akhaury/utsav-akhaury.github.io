@@ -54,7 +54,6 @@ Across 6+ years, I've built, trained, and shipped ML systems from prototype to p
   <span class="work-desc">Denoising, deconvolution, and super-resolution for astronomical imaging (U-Net, ViT, Swin Transformer)</span>
 </div>
 
-
 ## Tech I work with
 
 <style>
@@ -169,5 +168,7 @@ Across 6+ years, I've built, trained, and shipped ML systems from prototype to p
 My journey has taken me across India, Mauritius, France, and Switzerland, making me quietly obsessed with linguistics.
 
 Along the way, I've developed a creative side as a pianist and electronic music producer. I've been playing piano since the age of 8 and have performed live at venues ranging from Parisian bars to cultural events at the **United Nations, Geneva**. Check out my compositions and covers on the [music](/music/) page.
+
+I also share what I've learned along the way as swipeable slides on the [notes](/notes/) page, starting with how every plugin in my DAW has a twin in computer vision.
 
 <!-- The best way to reach me is by email. -->
