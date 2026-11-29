@@ -2,6 +2,7 @@
 # assets/img/notes/<slug>/01.jpg … NN.jpg, using poppler's pdftoppm.
 # The images are generated (gitignored); the PDF is the source of truth.
 
+require "cgi"
 require "digest"
 require "fileutils"
 require "open3"
@@ -81,12 +82,13 @@ module NotesSlides
     end
   end
 
+  # "alt" comes back HTML-escaped: figure.liquid writes it straight into alt="…".
   def slides_for(slug, count, title, alts)
     alts = Array(alts)
     (1..count).map do |n|
       alt = alts[n - 1]
       alt = "#{title}, slide #{n} of #{count}" unless alt.is_a?(String) && !alt.strip.empty?
-      { "path" => "assets/img/notes/#{slug}/#{format('%02d', n)}.jpg", "alt" => alt }
+      { "path" => "assets/img/notes/#{slug}/#{format('%02d', n)}.jpg", "alt" => CGI.escapeHTML(alt) }
     end
   end
 
@@ -97,8 +99,13 @@ module NotesSlides
     return unless collection
 
     docs = collection.docs.to_h { |doc| [doc.basename_without_ext, doc] }
+    poppler = nil
     docs.each do |slug, doc|
       count = slide_paths(File.join(site.source, "assets", "img", "notes", slug)).size
+      # Without poppler, render_all has already said why there are no slides.
+      if count.zero? && (poppler = poppler.nil? ? poppler_available? : poppler)
+        warn("#{slug}: no slides. Put the PDF at _notes/#{slug}.pdf (same name as the .md).")
+      end
       alts = doc.data["alt"]
       if alts.is_a?(Array) && alts.size > count
         warn("#{slug}: #{alts.size} alt texts but #{count} slides; extra alt texts are ignored.")
@@ -111,6 +118,9 @@ module NotesSlides
 
     collection.files.select { |f| f.extname.casecmp?(".pdf") }.each do |file|
       doc = docs[file.basename]
+      unless doc
+        warn("_notes/#{file.name} has no matching _notes/#{file.basename}.md, so its slides aren't shown anywhere.")
+      end
       if doc && doc.data["download"] == true
         doc.data["pdf_url"] = file.url
       else

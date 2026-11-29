@@ -27,6 +27,13 @@ class NotesSiteTest < Minitest::Test
     assert_operator lead, :<, article.index("Curiosity about electronic music")
   end
 
+  # Without a reserved height, every lazy image is 0px tall, sits in the first
+  # viewport, and downloads on page load.
+  def test_slide_and_cover_images_reserve_4_by_5_space
+    assert_match(%r!swiper-container\.note-slides img\s*\{[^}]*aspect-ratio:\s*4\s*/\s*5!, @page)
+    assert_match(%r!\.note-card img\s*\{[^}]*aspect-ratio:\s*4\s*/\s*5!, File.read("_site/notes/index.html"))
+  end
+
   def test_webp_variants_generated
     assert File.exist?("_site/assets/img/notes/#{SLUG}/01-800.webp")
   end

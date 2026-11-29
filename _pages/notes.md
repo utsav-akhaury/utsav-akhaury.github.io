@@ -28,6 +28,10 @@ nav_order: 5
   .note-card figure {
     margin: 0 0 0.5rem;
   }
+  .note-card img {
+    aspect-ratio: 4 / 5;
+    object-fit: contain;
+  }
   .note-card-title {
     font-weight: 500;
     line-height: 1.3;
@@ -45,7 +49,7 @@ nav_order: 5
     <a class="note-card" href="{{ note.url | relative_url }}">
       {% if note.slides.size > 0 %}
         {% assign cover = note.slides.first %}
-        {% include figure.liquid path=cover.path alt=note.title sizes="(min-width: 768px) 30vw, 48vw" class="img-fluid rounded z-depth-1" %}
+        {% include figure.liquid path=cover.path alt=cover.alt sizes="(min-width: 768px) 30vw, 48vw" class="img-fluid rounded z-depth-1" %}
       {% endif %}
       <div class="note-card-title">{{ note.title }}</div>
       <div class="note-card-date">{{ note.date | date: '%b %Y' }}</div>

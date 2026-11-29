@@ -56,6 +56,37 @@ class NotesSlidesTest < Minitest::Test
     assert_equal [], NotesSlides.slides_for("d", 0, "D", nil)
   end
 
+  def test_slides_for_escapes_quotes_for_html_attributes
+    slides = NotesSlides.slides_for("d", 2, 'My "deck"', ['The word "aliasing"'])
+    assert_equal "The word &quot;aliasing&quot;", slides[0]["alt"]
+    assert_equal "My &quot;deck&quot;, slide 2 of 2", slides[1]["alt"]
+  end
+
+  # Builds a throwaway Jekyll site from @tmp so the plugin's hooks run for real.
+  def read_site
+    config = Jekyll.configuration(
+      "source" => @tmp,
+      "destination" => File.join(@tmp, "_site"),
+      "collections" => { "notes" => { "output" => true, "permalink" => "/notes/:name/" } }
+    )
+    Jekyll::Site.new(config).tap(&:read)
+  end
+
+  def test_attach_warns_for_topic_without_pdf
+    require_poppler
+    FileUtils.mkdir_p(File.join(@tmp, "_notes"))
+    File.write(File.join(@tmp, "_notes", "lonely.md"), "---\ntitle: Lonely\n---\n")
+    _out, err = capture_subprocess_io { read_site }
+    assert_match(/lonely: no slides/, err)
+  end
+
+  def test_attach_warns_for_pdf_without_topic
+    require_poppler
+    write_pdf(File.join(@tmp, "_notes", "Orphan Deck.pdf"), pages: 1)
+    _out, err = capture_subprocess_io { read_site }
+    assert_match(/Orphan Deck\.pdf has no matching/, err)
+  end
+
   def test_render_produces_numbered_jpgs_at_1080
     require_poppler
     [[400, 500], [2160, 2700]].each do |size|
