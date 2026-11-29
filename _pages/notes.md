@@ -38,7 +38,7 @@ nav_order: 5
   }
 </style>
 
-{% assign notes = site.notes | sort: 'date' | reverse %}
+{% assign notes = site.notes | sort: 'date' %}
 
 <div class="notes-grid">
   {% for note in notes %}

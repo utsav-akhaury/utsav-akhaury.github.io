@@ -84,7 +84,7 @@ PDF size tip: aim for ~2× the display size (≈2160 px wide, ~5–6 MB), as `Po
 
 ### Pages
 
-- **Notes index** `/notes/`, in the navbar after Music (`nav_order: 5`). Grid of cover slides (page 1), newest first, 3 per row on desktop and 2 on phones.
+- **Notes index** `/notes/`, in the navbar after Music (`nav_order: 5`). Grid of cover slides (page 1), oldest first (chronological, per the user), 3 per row on desktop and 2 on phones.
 
   ```
   Notes

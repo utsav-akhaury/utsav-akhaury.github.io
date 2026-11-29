@@ -51,6 +51,15 @@ class NotesSiteTest < Minitest::Test
     assert_includes index, "How sound taught me pixels"
   end
 
+  def test_index_lists_topics_oldest_first
+    index = File.read("_site/notes/index.html")
+    first = index.index('note-card-title">How sound taught me pixels')
+    second = index.index('note-card-title">If astrophysicists built guitar pedals')
+    refute_nil first
+    refute_nil second
+    assert_operator first, :<, second
+  end
+
   def test_navbar_has_notes_after_music
     home = File.read("_site/index.html")
     music = home.index('href="/music/"')
