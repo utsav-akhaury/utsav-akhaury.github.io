@@ -1,6 +1,6 @@
 ---
 title: Physics did it first
-date: 2026-11-29 13:00:00
+order: 3
 description: "You don’t need a telescope: everyday physics runs your audio plugins too."
 alt:
   - "Physics did it first. A swinging pendulum beside an oscillator’s sine wave: the same motion."

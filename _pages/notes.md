@@ -44,7 +44,7 @@ nav_order: 5
   }
 </style>
 
-{% assign notes = site.notes | sort: 'date' %}
+{% assign notes = site.notes | sort: 'order', 'last' %}
 
 <div class="notes-grid">
   {% for note in notes %}

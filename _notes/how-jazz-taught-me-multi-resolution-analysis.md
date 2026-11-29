@@ -1,6 +1,6 @@
 ---
 title: How jazz taught me multi-resolution analysis
-date: 2026-11-29 17:00:00
+order: 7
 description: "I used to think jazz never resolves. A physicist changed my mind."
 alt:
   - "Title: How jazz taught me multi-resolution analysis. A noisy tension line with its smooth trend heading home."

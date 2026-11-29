@@ -1,6 +1,6 @@
 ---
 title: Your AI audio tools have image twins
-date: 2026-11-29 15:00:00
+order: 5
 description: "The AI that splits your stems also cuts objects out of photos."
 alt:
   - "Your AI audio tools have image twins: an EQ’s band filters beside a network’s learned edge filters."

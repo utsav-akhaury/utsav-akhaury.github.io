@@ -1,6 +1,6 @@
 ---
 title: If astrophysicists built guitar pedals
-date: 2026-11-29 12:00:00
+order: 2
 description: The universe was running effects pedals long before guitars existed.
 alt:
   - "If astrophysicists built guitar pedals. A star’s brightening over time beside a volume swell of the same shape."

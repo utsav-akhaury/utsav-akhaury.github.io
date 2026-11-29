@@ -1,6 +1,6 @@
 ---
 title: How sound taught me pixels
-date: 2026-11-29
+order: 1
 description: Every plugin in my DAW has a twin in computer vision.
 alt:
   - "Title: How sound taught me pixels. A cyan sound wave turns into the same wave drawn as stripes."

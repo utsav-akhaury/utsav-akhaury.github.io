@@ -1,6 +1,6 @@
 ---
 title: How music taught me gradient descent
-date: 2026-11-29 14:00:00
+order: 4
 description: "Why does a resolution feel like coming home? Here’s how an engineer sees it."
 alt:
   - "Title: How music taught me gradient descent. A loss curve with two local minima and a global minimum."

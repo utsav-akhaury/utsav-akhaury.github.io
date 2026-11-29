@@ -1,5 +1,7 @@
 # Checks the built site in _site/. Run from the repo root after `bundle exec jekyll build`.
 require "minitest/autorun"
+require "yaml"
+require "date"
 
 class NotesSiteTest < Minitest::Test
   SLUG = "how-sound-taught-me-pixels".freeze
@@ -58,12 +60,20 @@ class NotesSiteTest < Minitest::Test
     assert_includes index, "How sound taught me pixels"
   end
 
-  def test_index_lists_topics_oldest_first
+  # Topics carry an `order:` number; the index follows it, not dates.
+  def test_index_follows_order_field
+    orders = Dir.glob("_notes/*.md").to_h do |md|
+      [File.basename(md, ".md"), YAML.safe_load(File.read(md).split(/^---\s*$/)[1], permitted_classes: [Date, Time])["order"]]
+    end
+    orders.each { |slug, order| assert_kind_of Numeric, order, "#{slug} has no order" }
+    expected = orders.sort_by { |_slug, order| order }.map(&:first)
     index = File.read("_site/notes/index.html")
-    order = %w[how-sound-taught-me-pixels if-astrophysicists-built-guitar-pedals physics-did-it-first]
-      .map { |slug| index.index(%(href="/notes/#{slug}/")) }
-    refute_includes order, nil
-    assert_equal order.sort, order
+    actual = index.scan(%r{href="/notes/([a-z0-9-]+)/"}).flatten.uniq
+    assert_equal expected, actual
+  end
+
+  def test_topic_page_shows_no_date
+    refute_match(/Nov \d+, 2026/, @page[@page.index("<body")..])
   end
 
   # The cover slide already shows the title, so cards are just the cover.

@@ -52,7 +52,7 @@ _notes/how-sound-taught-me-pixels.pdf    ← the Canva PDF, same name
 ```yaml
 ---
 title: How sound taught me pixels
-date: 2026-11-29
+order: 1 # index position; any number, decimals allowed (e.g. 2.5); topics without one go last
 description: Every electronic music production and synth move has a twin in computer vision.
 instagram: https://www.instagram.com/p/XXXX/ # optional
 download: false # optional; true publishes the PDF as a download
