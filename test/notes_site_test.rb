@@ -20,6 +20,13 @@ class NotesSiteTest < Minitest::Test
     assert_includes @page, "Here are 10 overlaps, and counting."
   end
 
+  def test_topic_text_starts_with_description
+    article = @page[@page.index("<article>")..]
+    lead = article.index("Every plugin in my DAW has a twin in computer vision.")
+    refute_nil lead, "description missing from the text under the slides"
+    assert_operator lead, :<, article.index("Curiosity about electronic music")
+  end
+
   def test_webp_variants_generated
     assert File.exist?("_site/assets/img/notes/#{SLUG}/01-800.webp")
   end
