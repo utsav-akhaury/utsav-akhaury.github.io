@@ -14,7 +14,7 @@ My background in Electronics Engineering and Astrophysics eventually found their
 
 Having lived in four countries across three continents, I'm endlessly drawn to the intricate details of music from around the world. After years of experimentation, improvisation, and a bit of procrastination, I'm finally proud to share my creative journey.
 
-A few musical moves make me love a song instantly. I break down all eight in [this note](/notes/8-things-that-make-me-love-a-song-instantly/), with the notes on a keyboard so you can play along.
+A few musical moves make me love a song instantly. I break down all eight in [this note](/notes/8-things-that-make-me-love-a-song-instantly/).
 
 <style>
   .post p {
