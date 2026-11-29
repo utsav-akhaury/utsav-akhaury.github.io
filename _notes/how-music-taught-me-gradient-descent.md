@@ -15,5 +15,3 @@ alt:
 ---
 
 Tension is distance from home. A song is a ball rolling over a landscape: deceptive cadences are local minima, diminished chords are saddle points, and V7 → I is the global minimum. And your ear is basically running gradient descent.
-
-What’s the best homecoming in a song you love?
