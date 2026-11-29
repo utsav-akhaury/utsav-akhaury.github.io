@@ -55,6 +55,12 @@ class NotesSiteTest < Minitest::Test
     assert_includes @page, "swiper-container.note-slides::part(button-next)"
   end
 
+  def test_arrows_are_grey_and_fade_until_hover
+    assert_includes @page, "--swiper-navigation-color: var(--global-text-color-light)"
+    assert_match(/@keyframes note-arrows-fade/, @page)
+    assert_match(/swiper-container\.note-slides:hover::part\(button-prev\)[^{]*\{[^}]*animation:\s*none/, @page)
+  end
+
   def test_webp_variants_generated
     assert File.exist?("_site/assets/img/notes/#{SLUG}/01-800.webp")
   end

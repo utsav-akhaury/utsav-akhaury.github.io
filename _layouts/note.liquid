@@ -5,7 +5,7 @@ layout: default
   swiper-container.note-slides {
     max-width: 540px;
     margin: 1.5rem auto 1.5rem;
-    --swiper-navigation-color: var(--global-theme-color);
+    --swiper-navigation-color: var(--global-text-color-light);
     --swiper-navigation-size: 28px;
     --swiper-pagination-fraction-color: var(--global-text-color-light);
   }
@@ -29,6 +29,24 @@ layout: default
      to 0px before its image loads and lazy loading fetches every slide. */
   swiper-container.note-slides .swiper-zoom-container > figure {
     width: 100%;
+  }
+  /* Arrows show briefly, then fade; hovering (or tabbing into) the slides
+     brings them back. animation: none restores Swiper's own opacity, so the
+     disabled arrow on the first/last slide stays dimmed. */
+  swiper-container.note-slides::part(button-prev),
+  swiper-container.note-slides::part(button-next) {
+    animation: note-arrows-fade 0.4s ease 2.5s forwards;
+  }
+  swiper-container.note-slides:hover::part(button-prev),
+  swiper-container.note-slides:hover::part(button-next),
+  swiper-container.note-slides:focus-within::part(button-prev),
+  swiper-container.note-slides:focus-within::part(button-next) {
+    animation: none;
+  }
+  @keyframes note-arrows-fade {
+    to {
+      opacity: 0;
+    }
   }
   /* Touch screens swipe; there the side arrows only cover slide content. */
   @media (hover: none) and (pointer: coarse) {
