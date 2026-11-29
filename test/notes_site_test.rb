@@ -36,4 +36,20 @@ class NotesSiteTest < Minitest::Test
   def test_swiper_script_loaded
     assert_includes @page, "swiper-element-bundle.min.js"
   end
+
+  def test_index_lists_topic_with_cover
+    index = File.read("_site/notes/index.html")
+    assert_includes index, %(href="/notes/#{SLUG}/")
+    assert_includes index, "#{SLUG}/01"
+    assert_includes index, "How sound taught me pixels"
+  end
+
+  def test_navbar_has_notes_after_music
+    home = File.read("_site/index.html")
+    music = home.index('href="/music/"')
+    notes = home.index('href="/notes/"')
+    refute_nil music
+    refute_nil notes, "navbar has no Notes link"
+    assert_operator music, :<, notes
+  end
 end
