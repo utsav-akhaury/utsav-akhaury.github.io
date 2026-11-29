@@ -39,7 +39,7 @@ ninja.data = [{
           },
         },{id: "nav-notes",
           title: "Notes",
-          description: "Analogies between music, physics, tech, and AI — in search of a theory of everything.",
+          description: "Analogies between music, physics, and AI — in search of a theory of everything.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/notes/";
