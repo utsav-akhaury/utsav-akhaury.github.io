@@ -1,0 +1,19 @@
+---
+title: How music taught me gradient descent
+date: 2026-11-29 14:00:00
+description: "Why does a resolution feel like coming home? Here’s how an engineer sees it."
+alt:
+  - "Title: How music taught me gradient descent. A loss curve with two local minima and a global minimum."
+  - "Every key has a home: the C chord (C, E, G) on a keyboard, with the rest of C major in grey."
+  - "Tension is distance from home: C, Am, F and G7 are 0, 1, 2 and 3 notes away from the C chord."
+  - "A song is a ball on a landscape: a tension curve with two local minima and a global minimum at home, I."
+  - "Local minimum: G7 to Am, the deceptive cadence. It feels like rest, but the ball is stuck in a dip."
+  - "Saddle point: Ddim7, balanced on a ridge. It can tip toward C, E flat, G flat or A."
+  - "Global minimum: G7 to C. B rises to C and F falls to E, the steepest way down."
+  - "Engineer’s take: your ear runs gradient descent. Small steps downhill, then momentum carries it home."
+  - "Physicist’s take: the higher the climb, the deeper the release. A tall hill releases more than a small one."
+---
+
+Tension is distance from home. A song is a ball rolling over a landscape: deceptive cadences are local minima, diminished chords are saddle points, and V7 → I is the global minimum. And your ear is basically running gradient descent.
+
+What’s the best homecoming in a song you love?
