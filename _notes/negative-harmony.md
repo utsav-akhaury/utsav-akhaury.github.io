@@ -1,7 +1,7 @@
 ---
 title: Negative harmony
 order: 12
-description: "Why does Fm6 → C hit as hard as G7 → C? Because it’s the same move in a mirror."
+description: "Draw a line between C and G on the circle of fifths and reflect every note across it. G7 becomes Fm6, major becomes minor, and every chord in the key gets a dark twin. Ernst Levy’s idea, made famous by Jacob Collier."
 alt:
   - "Title: Negative harmony. Why Fm6 to C hits as hard as G7 to C. A circle of fifths split by a mirror line."
   - "Start with the circle of fifths: C and G, home and its dominant, sit side by side."
@@ -13,5 +13,3 @@ alt:
   - "Try it: C, Am, F, G mirrors to Cm, E flat, Gm, Fm. End on C for a minor plagal cadence."
   - "Engineer’s take: it’s a reflection. f(n) = 7 minus n, mod 12, with C = 0. Reflect twice and you’re back."
 ---
-
-Draw a line between C and G on the circle of fifths and reflect every note across it. G7 becomes Fm6, major becomes minor, and every chord in the key gets a dark twin. Ernst Levy’s idea, made famous by Jacob Collier.
