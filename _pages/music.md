@@ -14,18 +14,7 @@ My background in Electronics Engineering and Astrophysics eventually found their
 
 Having lived in four countries across three continents, I'm endlessly drawn to the intricate details of music from around the world. After years of experimentation, improvisation, and a bit of procrastination, I'm finally proud to share my creative journey.
 
-A few elements that can make me instantly like a song:
-
-1. Odd time signatures and polyrhythms
-2. Call and response
-3. Contrary motion
-4. Chromaticism — like the Beatles' slide from C to Cmaj7 to C7 to F
-5. Modal interchange — especially the minor plagal cadence (iv → I)
-6. Modal colour notes like ♭2, ♯4, ♭6
-7. Suspensions
-8. Secondary dominants and tritone subs
-
-I walk through all eight, with the notes on a keyboard so you can play along, in [8 things that make me love a song instantly](/notes/8-things-that-make-me-love-a-song-instantly/).
+A few musical moves make me love a song instantly. I break down all eight in [this note](/notes/8-things-that-make-me-love-a-song-instantly/), with the notes on a keyboard so you can play along.
 
 <style>
   .post p {
