@@ -2,7 +2,7 @@
 layout: page
 title: Notes
 permalink: /notes/
-description: "Notes by Utsav Akhaury on music production and signal processing, as swipeable slides."
+description: "Analogies between music, physics, tech, and AI, as swipeable slides. Notes by Utsav Akhaury, in search of a theory of everything."
 hide_description: true
 nav: true
 nav_order: 5
