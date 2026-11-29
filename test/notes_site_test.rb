@@ -60,11 +60,22 @@ class NotesSiteTest < Minitest::Test
 
   def test_index_lists_topics_oldest_first
     index = File.read("_site/notes/index.html")
-    first = index.index('note-card-title">How sound taught me pixels')
-    second = index.index('note-card-title">If astrophysicists built guitar pedals')
-    refute_nil first
-    refute_nil second
-    assert_operator first, :<, second
+    order = %w[how-sound-taught-me-pixels if-astrophysicists-built-guitar-pedals physics-did-it-first]
+      .map { |slug| index.index(%(href="/notes/#{slug}/")) }
+    refute_includes order, nil
+    assert_equal order.sort, order
+  end
+
+  # The cover slide already shows the title, so cards are just the cover.
+  def test_index_cards_show_only_covers
+    index = File.read("_site/notes/index.html")
+    refute_includes index, "note-card-title"
+    refute_includes index, "note-card-date"
+  end
+
+  def test_index_shows_tagline_under_heading
+    index = File.read("_site/notes/index.html")
+    assert_includes index, '<p class="post-description">Analogies between music, physics, tech, and AI — in search of a theory of everything.</p>'
   end
 
   def test_navbar_has_notes_after_music
