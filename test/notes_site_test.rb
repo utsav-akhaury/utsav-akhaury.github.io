@@ -49,6 +49,12 @@ class NotesSiteTest < Minitest::Test
     assert_match(%r!\.swiper-zoom-container\s*>\s*figure\s*\{[^}]*width:\s*100%!, @page)
   end
 
+  # Touch screens swipe; the side arrows only cover slide content there.
+  def test_arrows_hidden_on_touch_screens
+    assert_match(/\(pointer:\s*coarse\)[^{]*\{\s*swiper-container\.note-slides::part\(button-prev\)/, @page)
+    assert_includes @page, "swiper-container.note-slides::part(button-next)"
+  end
+
   def test_webp_variants_generated
     assert File.exist?("_site/assets/img/notes/#{SLUG}/01-800.webp")
   end

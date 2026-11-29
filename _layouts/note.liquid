@@ -30,6 +30,13 @@ layout: default
   swiper-container.note-slides .swiper-zoom-container > figure {
     width: 100%;
   }
+  /* Touch screens swipe; there the side arrows only cover slide content. */
+  @media (hover: none) and (pointer: coarse) {
+    swiper-container.note-slides::part(button-prev),
+    swiper-container.note-slides::part(button-next) {
+      display: none;
+    }
+  }
   .note-links {
     justify-content: center;
     margin: 1rem 0 1.5rem;
