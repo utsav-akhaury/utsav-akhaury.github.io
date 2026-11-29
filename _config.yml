@@ -193,6 +193,8 @@ exclude:
   - README.md
   - requirements.txt
   - vendor
+  - docs
+  - test
 keep_files:
   - CNAME
   - .nojekyll
