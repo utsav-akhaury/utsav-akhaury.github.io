@@ -169,6 +169,6 @@ My journey has taken me across India, Mauritius, France, and Switzerland, making
 
 Along the way, I've developed a creative side as a pianist and electronic music producer. I've been playing piano since the age of 8 and have performed live at venues ranging from Parisian bars to cultural events at the **United Nations, Geneva**. Check out my compositions and covers on the [music](/music/) page.
 
-On the [notes](/notes/) page, I share the analogies I keep finding between music, physics, and AI, in search of my own theory of everything.
+On the [notes](/notes/) page, I share the analogies I keep finding between music, math, physics, and AI, in search of my own theory of everything.
 
 <!-- The best way to reach me is by email. -->
