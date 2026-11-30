@@ -39,7 +39,7 @@ ninja.data = [{
           },
         },{id: "nav-notes",
           title: "Notes",
-          description: "Analogies between music, physics, and AI — in search of a theory of everything.",
+          description: "Analogies between music, math, physics, and AI — in search of a theory of everything.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/notes/";
@@ -160,6 +160,11 @@ ninja.data = [{
           description: "The AI that splits your stems also cuts objects out of photos.",
           section: "Notes",handler: () => {
               window.location.href = "/notes/your-ai-audio-tools-have-image-twins/";
+            },},{id: "notes-your-favourite-edm-is-full-of-beats",
+          title: 'Your favourite EDM is full of beats',
+          description: "Strictly, a beat is the pulse you tap your foot to. Physics has a beat of its own: two close pitches swell and fade at the difference between them. Supersaws, detuned basses and kick drums all live on it, and so do piano tuners.",
+          section: "Notes",handler: () => {
+              window.location.href = "/notes/your-favourite-edm-is-full-of-beats/";
             },},{id: "projects-model-compression-for-multi-modal-identity-recognition",
           title: 'Model compression for multi-modal identity recognition',
           description: "Inception-ResNet-v2 redesigned with 2D separable convolutions — 78% fewer parameters at 95.4% accuracy on images + audio.",
