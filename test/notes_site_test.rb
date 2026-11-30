@@ -14,7 +14,7 @@ class NotesSiteTest < Minitest::Test
 
   def test_topic_page_has_13_slides_with_alt
     assert_equal 13, @page.scan("<swiper-slide").size
-    assert_includes @page, 'alt="Foldover = moiré: harmonics above the sampling limit fold back as fake notes; aliased rings; wheels spinning backwards."'
+    assert_includes @page, 'alt="Foldover = moiré: harmonics above the Nyquist limit fold back as fake notes; aliased rings; wheels spinning backwards."'
   end
 
   def test_topic_page_shows_meta_and_intro

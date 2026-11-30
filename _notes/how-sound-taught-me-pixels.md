@@ -14,7 +14,7 @@ alt:
   - "Flanger = soap-bubble colours: a comb filter’s moving notches beside a soap film where some colours cancel."
   - "Delay = ghosting: a pluck with fading echoes, an image with a shifted ghost copy, and fading motion trails."
   - "Mid/side = luma/chroma: left/right become mid (shared) and side (width); an image becomes sharp brightness, blocky colour."
-  - "Foldover = moiré: harmonics above the sampling limit fold back as fake notes; aliased rings; wheels spinning backwards."
+  - "Foldover = moiré: harmonics above the Nyquist limit fold back as fake notes; aliased rings; wheels spinning backwards."
   - "Waveforms = stripes: sine, triangle, square and saw with their harmonics, and the same four drawn as stripes."
 ---
 
