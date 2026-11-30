@@ -1,6 +1,6 @@
 ---
 title: The brightness ladder
-order: 15
+order: 16
 description: "Lydian → Ionian → Mixolydian → Dorian → Aeolian → Phrygian → Locrian. Flatten Locrian’s root and you’re back at Lydian, a half step lower."
 alt:
   - "Title: The brightness ladder. The seven modes of the major scale, one note at a time. Seven bars stepping down."

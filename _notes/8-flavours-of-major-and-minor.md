@@ -1,6 +1,6 @@
 ---
 title: 8 flavours of major and minor
-order: 9
+order: 6
 description: "Major and minor aren’t two things. They’re two ends of a three-switch board."
 alt:
   - "Title: 8 flavours of major and minor. Three notes do the heavy lifting. A cube with eight corners."

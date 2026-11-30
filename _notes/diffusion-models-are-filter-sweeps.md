@@ -1,6 +1,6 @@
 ---
 title: Diffusion models are filter sweeps
-order: 6
+order: 8
 description: "One slide in my AI twins post compared diffusion to subtractive synthesis. This is the deep dive."
 alt:
   - "Diffusion models are filter sweeps: a low-pass filter opening beside an image forming from blurry shapes to detail."
