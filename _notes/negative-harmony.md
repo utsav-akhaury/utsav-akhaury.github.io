@@ -1,6 +1,6 @@
 ---
 title: Negative harmony
-order: 14
+order: 15
 category: theory
 description: "Draw a line between C and G on the circle of fifths and reflect every note across it. G7 becomes Fm6, major becomes minor, and every chord in the key gets a dark twin. Ernst Levy’s idea, made famous by Jacob Collier."
 alt:

@@ -99,7 +99,7 @@ class NotesSiteTest < Minitest::Test
 
   CATEGORIES = {
     "signal-processing" => %w[how-sound-taught-me-pixels how-jazz-taught-me-multi-resolution-analysis how-mp3-taught-me-jpeg the-vocoder-started-as-a-phone-trick],
-    "astro" => %w[if-astrophysicists-built-guitar-pedals the-universe-plays-in-tune],
+    "astro" => %w[if-astrophysicists-built-guitar-pedals an-optician-for-the-universe the-universe-plays-in-tune],
     "physics" => %w[physics-did-it-first your-favourite-edm-is-full-of-beats],
     "ai" => %w[how-music-taught-me-gradient-descent your-ai-audio-tools-have-image-twins diffusion-models-are-filter-sweeps],
     "theory" => %w[8-flavours-of-major-and-minor 8-things-that-make-me-love-a-song-instantly negative-harmony 4-doors-into-c two-mirrors the-brightness-ladder harmonic-minors-ladder i-accidentally-discovered-a-scale],
@@ -124,12 +124,12 @@ class NotesSiteTest < Minitest::Test
 
   def test_filter_pills_render_with_counts
     pills = index_html.scan(%r{<button[^>]*class="note-filter"[^>]*data-filter="([^"]+)"[^>]*>.*?<span class="note-filter-count">(\d+)</span>}m)
-    assert_equal [%w[all 19], %w[signal-processing 4], %w[astro 2], %w[physics 2], %w[ai 3], %w[theory 8]], pills
+    assert_equal [%w[all 20], %w[signal-processing 4], %w[astro 3], %w[physics 2], %w[ai 3], %w[theory 8]], pills
   end
 
   def test_cards_carry_their_category
     html = index_html
-    assert_equal 19, html.scan('class="note-card"').size
+    assert_equal 20, html.scan('class="note-card"').size
     assert_match(%r{<a class="note-card" data-category="astro" href="/notes/the-universe-plays-in-tune/"}, html)
     assert_match(%r{<a class="note-card" data-category="theory" href="/notes/negative-harmony/"}, html)
   end
