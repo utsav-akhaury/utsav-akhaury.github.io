@@ -64,18 +64,12 @@ Across 6+ years, I've built, trained, and shipped ML systems from prototype to p
     display: inline-block;
     padding: 3px 12px;
     margin: 0 4px 6px 0;
-    border: 1px solid var(--global-divider-color);
+    border: 1px solid var(--global-theme-color);
     border-radius: 999px;
     font-size: 0.85em;
     line-height: 1.5;
-    color: var(--global-text-color);
-    background: var(--global-bg-color);
-    transition: all 120ms ease;
-  }
-  .skill-pill:hover {
-    background: var(--global-theme-color);
-    border-color: var(--global-theme-color);
     color: var(--global-bg-color);
+    background: var(--global-theme-color);
   }
   .skill-pill--lead {
     font-weight: 600;
