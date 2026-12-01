@@ -31,7 +31,7 @@ I'm an engineer with a long-standing passion for AI/ML and computer vision — o
 
 I now apply that foundation as an AI Software Engineer at [Spot AI](https://spot.ai), working on _Agentic Vision_ — AI that sees, reasons, and acts on real-time video.
 
-I hold a PhD in Physics from [École Polytechnique Fédérale de Lausanne (EPFL)](https://infoscience.epfl.ch/entities/publication/bc2e9888-d73a-47f6-bdd6-630621730fec). My thesis focused on deep learning–based image enhancement, working with data from flagship NASA and European Space Agency (ESA) missions like _Hubble_, _James Webb_, and _Euclid_. For the plain-language version, see [An optician for the universe](/notes/an-optician-for-the-universe/).
+I hold a PhD in Physics from École Polytechnique Fédérale de Lausanne (EPFL). My [thesis](https://infoscience.epfl.ch/entities/publication/bc2e9888-d73a-47f6-bdd6-630621730fec) focused on deep learning–based image enhancement, working with data from flagship NASA and European Space Agency (ESA) missions like _Hubble_, _James Webb_, and _Euclid_. For the plain-language version, see [An optician for the universe](/notes/an-optician-for-the-universe/).
 
 Across 6+ years, I've built, trained, and shipped ML systems from prototype to production, with deep experience in HPC environments (multi-node GPU training, distributed data pipelines). In 2021, I was a [Google Summer of Code](https://summerofcode.withgoogle.com/archive/2021/projects/5922912141312000) contributor, building ML surrogates for physics-based simulation.
 
