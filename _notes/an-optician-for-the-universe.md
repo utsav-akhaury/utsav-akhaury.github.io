@@ -1,7 +1,7 @@
 ---
 title: An optician for the universe
 order: 5
-category: astro
+category: [astro, ai]
 description: "Telescopes on the ground are short-sighted. My PhD was about building them glasses."
 alt:
   - "Title: An optician for the universe. A blurry galaxy seen from the ground beside the same galaxy sharpened by AI."

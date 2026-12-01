@@ -99,7 +99,7 @@ categories:
 
 <div class="notes-grid">
   {% for note in notes %}
-    <a class="note-card" data-category="{{ note.category }}" href="{{ note.url | relative_url }}">
+    <a class="note-card" data-category="{{ note.category | join: ' ' }}" href="{{ note.url | relative_url }}">
       {% if note.slides.size > 0 %}
         {% assign cover = note.slides.first %}
         {% include figure.liquid path=cover.path alt=cover.alt sizes="(min-width: 768px) 30vw, 48vw" class="img-fluid rounded z-depth-1" %}
@@ -121,7 +121,7 @@ categories:
     function applyFilter(key) {
       if (keys.indexOf(key) === -1) key = 'all';
       cards.forEach(function (card) {
-        card.hidden = key !== 'all' && card.dataset.category !== key;
+        card.hidden = key !== 'all' && card.dataset.category.split(' ').indexOf(key) === -1;
       });
       pills.forEach(function (p) {
         p.setAttribute('aria-pressed', String(p.dataset.filter === key));

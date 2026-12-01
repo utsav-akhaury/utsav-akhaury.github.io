@@ -1,7 +1,7 @@
 ---
 title: The universe plays in tune
 order: 4
-category: astro
+category: [astro, physics]
 description: "Octaves, fifths, polyrhythms: the universe uses them too."
 alt:
   - "Title: The universe plays in tune. Jupiter’s moons Io, Europa and Ganymede on nested orbits, in a 1:2:4 lock."
