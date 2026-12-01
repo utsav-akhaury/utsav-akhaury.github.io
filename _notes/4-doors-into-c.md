@@ -1,6 +1,6 @@
 ---
 title: 4 doors into C
-order: 14
+order: 15
 description: "Lower any note of Ddim7 by a half step and you get a dominant 7th: G7, B♭7, D♭7 or E7. All four open a door into C: the front door, the side door (the tritone sub), the back door, and a secret one."
 alt:
   - "Title: 4 doors into C. Arrows from G7, B flat 7, D flat 7 and E7 all point into C."

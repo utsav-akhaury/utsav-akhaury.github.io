@@ -1,6 +1,6 @@
 ---
 title: How MP3 taught me JPEG
-order: 9
+order: 10
 description: "Your music and your photos are compressed with the same trick."
 alt:
   - "How MP3 taught me JPEG: sound frequencies and an 8×8 image block, each keeping a few values and dropping the rest."

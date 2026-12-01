@@ -1,6 +1,6 @@
 ---
 title: 8 things that make me love a song instantly
-order: 12
+order: 13
 description: "From odd meters to the Beatles’ favourite chromatic slide, these are the 8 musical moves that hook me every time. Every slide shows the notes on a keyboard, so you can play along."
 alt:
   - "Title: 8 things that make me love a song instantly. Eight dots. Swipe to see them."

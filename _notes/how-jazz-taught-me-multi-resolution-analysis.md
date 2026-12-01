@@ -1,6 +1,6 @@
 ---
 title: How jazz taught me multi-resolution analysis
-order: 5
+order: 6
 description: "I used to think jazz never resolves. A physicist changed my mind."
 alt:
   - "Title: How jazz taught me multi-resolution analysis. A noisy tension line with its smooth trend heading home."

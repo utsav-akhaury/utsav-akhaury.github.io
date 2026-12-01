@@ -1,6 +1,6 @@
 ---
 title: The vocoder started as a phone trick
-order: 11
+order: 12
 description: "The robot voice started as a way to save phone bandwidth."
 alt:
   - "The vocoder started as a phone trick: a voice measured as band levels that make a synth sound like it is talking."
