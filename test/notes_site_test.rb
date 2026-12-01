@@ -118,6 +118,34 @@ class NotesSiteTest < Minitest::Test
     assert_equal ["Signal processing", "Astro", "Physics", "AI/ML", "Theory"], pills.map { _1["label"] }
   end
 
+  def index_html
+    File.read("_site/notes/index.html")
+  end
+
+  def test_filter_pills_render_with_counts
+    pills = index_html.scan(%r{<button[^>]*class="note-filter"[^>]*data-filter="([^"]+)"[^>]*>.*?<span class="note-filter-count">(\d+)</span>}m)
+    assert_equal [%w[all 19], %w[signal-processing 4], %w[astro 2], %w[physics 2], %w[ai 3], %w[theory 8]], pills
+  end
+
+  def test_cards_carry_their_category
+    html = index_html
+    assert_equal 19, html.scan('class="note-card"').size
+    assert_match(%r{<a class="note-card" data-category="astro" href="/notes/the-universe-plays-in-tune/"}, html)
+    assert_match(%r{<a class="note-card" data-category="theory" href="/notes/negative-harmony/"}, html)
+  end
+
+  def test_filters_hidden_until_script_runs
+    html = index_html
+    assert_match(/<div class="note-filters"[^>]*\bhidden\b/, html)
+    refute_match(/<a class="note-card"[^>]*\bhidden\b/, html)
+  end
+
+  # .note-card sets display: block, which would beat the browser's [hidden] style.
+  def test_hidden_elements_stay_hidden
+    assert_match(/\.note-card\[hidden\]\s*\{[^}]*display:\s*none/, index_html)
+    assert_match(/\.note-filters\[hidden\]\s*\{[^}]*display:\s*none/, index_html)
+  end
+
   def test_topic_page_shows_no_date
     refute_match(/Nov \d+, 2026/, @page[@page.index("<body")..])
   end
