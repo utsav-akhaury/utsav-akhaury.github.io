@@ -19,6 +19,6 @@ alt:
   - "Waveforms = stripes: sine, triangle, square and saw with their harmonics, and the same four drawn as stripes."
 ---
 
-Curiosity about electronic music led me to electronics engineering. From signals, I moved to images: a PhD in astrophysics, training AI to de-blur telescope images. That took me deeper into computer vision.
+Curiosity about electronic music led me to electronics engineering. From signals, I moved to images: a [PhD in astrophysics](/notes/an-optician-for-the-universe/), training AI to de-blur telescope images. That took me deeper into computer vision.
 
 The two worlds merged until I could see every sound as an image: EQ is image filtering, reverb is motion blur, compression is tone mapping. Here are 10 overlaps, and counting.
