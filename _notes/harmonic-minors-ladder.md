@@ -1,6 +1,6 @@
 ---
 title: Harmonic minor’s ladder
-order: 18
+order: 19
 category: theory
 description: "Every mode of harmonic minor is an old major-scale mode with one note raised. The star is Phrygian dominant, the sound of flamenco, klezmer and neoclassical metal. I scored each mode’s brightness by adding up its intervals, and the steps come out uneven."
 alt:
