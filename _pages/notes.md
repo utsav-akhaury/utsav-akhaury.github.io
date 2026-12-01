@@ -5,6 +5,12 @@ permalink: /notes/
 description: "Analogies between music, math, physics, and AI — in search of a theory of everything."
 nav: true
 nav_order: 5
+categories:
+  - { key: signal-processing, label: Signal processing }
+  - { key: astro, label: Astro }
+  - { key: physics, label: Physics }
+  - { key: ai, label: AI/ML }
+  - { key: theory, label: Theory }
 ---
 
 <style>

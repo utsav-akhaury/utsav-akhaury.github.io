@@ -1,6 +1,7 @@
 ---
 title: Your AI audio tools have image twins
 order: 8
+category: ai
 description: "The AI that splits your stems also cuts objects out of photos."
 alt:
   - "Your AI audio tools have image twins: an EQ’s band filters beside a network’s learned edge filters."

@@ -1,6 +1,7 @@
 ---
 title: How sound taught me pixels
 order: 1
+category: signal-processing
 description: Every plugin in my DAW has a twin in computer vision.
 alt:
   - "Title: How sound taught me pixels. A cyan sound wave turns into the same wave drawn as stripes."

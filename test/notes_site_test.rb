@@ -97,6 +97,27 @@ class NotesSiteTest < Minitest::Test
     assert_equal expected, actual
   end
 
+  CATEGORIES = {
+    "signal-processing" => %w[how-sound-taught-me-pixels how-jazz-taught-me-multi-resolution-analysis how-mp3-taught-me-jpeg the-vocoder-started-as-a-phone-trick],
+    "astro" => %w[if-astrophysicists-built-guitar-pedals the-universe-plays-in-tune],
+    "physics" => %w[physics-did-it-first your-favourite-edm-is-full-of-beats],
+    "ai" => %w[how-music-taught-me-gradient-descent your-ai-audio-tools-have-image-twins diffusion-models-are-filter-sweeps],
+    "theory" => %w[8-flavours-of-major-and-minor 8-things-that-make-me-love-a-song-instantly negative-harmony 4-doors-into-c two-mirrors the-brightness-ladder harmonic-minors-ladder i-accidentally-discovered-a-scale],
+  }.freeze
+
+  def front_matter(path)
+    YAML.safe_load(File.read(path).split(/^---\s*$/)[1], permitted_classes: [Date, Time])
+  end
+
+  def test_every_topic_has_its_category
+    actual = Dir.glob("_notes/*.md").to_h { |md| [File.basename(md, ".md"), front_matter(md)["category"]] }
+    expected = CATEGORIES.flat_map { |key, slugs| slugs.map { |slug| [slug, key] } }.to_h
+    assert_equal expected.sort.to_h, actual.sort.to_h
+    pills = front_matter("_pages/notes.md")["categories"]
+    assert_equal %w[signal-processing astro physics ai theory], pills.map { _1["key"] }
+    assert_equal ["Signal processing", "Astro", "Physics", "AI/ML", "Theory"], pills.map { _1["label"] }
+  end
+
   def test_topic_page_shows_no_date
     refute_match(/Nov \d+, 2026/, @page[@page.index("<body")..])
   end

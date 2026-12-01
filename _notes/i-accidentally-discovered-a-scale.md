@@ -1,6 +1,7 @@
 ---
 title: "I accidentally discovered a scale…"
 order: 19
+category: theory
 description: "I flattened Locrian’s 4th one more time, and every note above the root went flat. It sounded broken on its own and gorgeous over the right chord. Turns out it’s the altered scale, the 7th mode of melodic minor."
 alt:
   - "Title: I accidentally discovered a scale, then found out jazz players use it every day. Degrees 1 and flat 2 to flat 7."

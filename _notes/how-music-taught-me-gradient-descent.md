@@ -1,6 +1,7 @@
 ---
 title: How music taught me gradient descent
 order: 5
+category: ai
 description: "Why does a resolution feel like coming home? Here’s how an engineer sees it."
 alt:
   - "Title: How music taught me gradient descent. A loss curve with two local minima and a global minimum."

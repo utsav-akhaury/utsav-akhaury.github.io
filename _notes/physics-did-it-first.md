@@ -1,6 +1,7 @@
 ---
 title: Physics did it first
 order: 3
+category: physics
 description: "You don’t need a telescope: everyday physics runs your audio plugins too."
 alt:
   - "Physics did it first. A swinging pendulum beside an oscillator’s sine wave: the same motion."
