@@ -1,6 +1,6 @@
 ---
 title: 4 doors into C
-order: 16
+order: 15
 category: theory
 description: "Lower any note of Ddim7 by a half step and you get a dominant 7th: G7, B♭7, D♭7 or E7. All four open a door into C: the front door, the side door (the tritone sub), the back door, and a secret one."
 alt:

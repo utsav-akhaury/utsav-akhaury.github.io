@@ -1,6 +1,6 @@
 ---
 title: The brightness ladder
-order: 18
+order: 17
 category: theory
 description: "Lydian → Ionian → Mixolydian → Dorian → Aeolian → Phrygian → Locrian. Flatten Locrian’s root and you’re back at Lydian, a half step lower."
 alt:

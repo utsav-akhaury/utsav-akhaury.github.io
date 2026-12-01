@@ -1,6 +1,6 @@
 ---
 title: 8 flavours of major and minor
-order: 8
+order: 7
 category: theory
 description: "Major and minor aren’t two things. They’re two ends of a three-switch board."
 alt:
