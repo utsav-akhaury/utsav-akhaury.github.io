@@ -16,5 +16,3 @@ alt:
 ---
 
 The atmosphere blurs every star and galaxy we see from Earth. Space telescopes avoid the blur, but the biggest one ever built cost about $10 billion. I trained AI to sharpen images from the telescopes we already have, so they can read more of the universe’s story without leaving the ground.
-
-What would you look at first with sharper eyes on the sky?
