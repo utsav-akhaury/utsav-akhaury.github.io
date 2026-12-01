@@ -11,13 +11,13 @@ With 19 topics and growing, visitors need a way to browse the Notes index by ang
 - Pills: **All · Signal processing · Astro · Physics · AI/ML · Theory**, one category per topic (no overlaps; Astro is separate from Physics).
 - Mapping:
 
-| Category key | Label | Topics (slugs) |
-|---|---|---|
-| `signal-processing` | Signal processing | how-sound-taught-me-pixels, how-jazz-taught-me-multi-resolution-analysis, how-mp3-taught-me-jpeg, the-vocoder-started-as-a-phone-trick |
-| `astro` | Astro | if-astrophysicists-built-guitar-pedals, the-universe-plays-in-tune |
-| `physics` | Physics | physics-did-it-first, your-favourite-edm-is-full-of-beats |
-| `ai` | AI/ML | how-music-taught-me-gradient-descent, your-ai-audio-tools-have-image-twins, diffusion-models-are-filter-sweeps |
-| `theory` | Theory | 8-flavours-of-major-and-minor, 8-things-that-make-me-love-a-song-instantly, negative-harmony, 4-doors-into-c, two-mirrors, the-brightness-ladder, harmonic-minors-ladder, i-accidentally-discovered-a-scale |
+| Category key        | Label             | Topics (slugs)                                                                                                                                                                                              |
+| ------------------- | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `signal-processing` | Signal processing | how-sound-taught-me-pixels, how-jazz-taught-me-multi-resolution-analysis, how-mp3-taught-me-jpeg, the-vocoder-started-as-a-phone-trick                                                                      |
+| `astro`             | Astro             | if-astrophysicists-built-guitar-pedals, the-universe-plays-in-tune                                                                                                                                          |
+| `physics`           | Physics           | physics-did-it-first, your-favourite-edm-is-full-of-beats                                                                                                                                                   |
+| `ai`                | AI/ML             | how-music-taught-me-gradient-descent, your-ai-audio-tools-have-image-twins, diffusion-models-are-filter-sweeps                                                                                              |
+| `theory`            | Theory            | 8-flavours-of-major-and-minor, 8-things-that-make-me-love-a-song-instantly, negative-harmony, 4-doors-into-c, two-mirrors, the-brightness-ladder, harmonic-minors-ladder, i-accidentally-discovered-a-scale |
 
 ## Design (Claude's calls, approved)
 
@@ -30,8 +30,8 @@ With 19 topics and growing, visitors need a way to browse the Notes index by ang
 
 ## Approaches considered
 
-| Approach | Verdict |
-|---|---|
-| Client-side filter on the index (chosen) | Instant, one page, shareable via `#hash`, a few lines of JS. |
-| A generated page per category (`/notes/astro/`) | Reload on every tap; more pages for no gain at this size. |
-| CSS-only radio-button filter | No shareable URL; awkward markup. |
+| Approach                                        | Verdict                                                      |
+| ----------------------------------------------- | ------------------------------------------------------------ |
+| Client-side filter on the index (chosen)        | Instant, one page, shareable via `#hash`, a few lines of JS. |
+| A generated page per category (`/notes/astro/`) | Reload on every tap; more pages for no gain at this size.    |
+| CSS-only radio-button filter                    | No shareable URL; awkward markup.                            |

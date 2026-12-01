@@ -31,12 +31,15 @@
 ### Task 1: Categories on every topic
 
 **Files:**
+
 - Modify: `_notes/*.md` (19 files: add `category:` after `order:`)
 - Modify: `_pages/notes.md` front matter (add `categories:`)
 - Test: `test/notes_site_test.rb`
 
 **Interfaces:**
+
 - Produces: topic front matter `category: <key>` (String); page front matter
+
   ```yaml
   categories:
     - { key: signal-processing, label: Signal processing }
@@ -57,10 +60,12 @@
 ### Task 2: Filter pills on the index
 
 **Files:**
+
 - Modify: `_pages/notes.md` (pills markup, `data-category` on cards, CSS, inline script)
 - Test: `test/notes_site_test.rb`
 
 **Interfaces:**
+
 - Consumes: `category` / `categories` (Task 1).
 - Produces markup:
   - `<div class="note-filters" hidden>` containing, first, `<button type="button" class="note-filter" data-filter="all" aria-pressed="true">All <span class="note-filter-count">19</span></button>`, then one per `categories` entry with `data-filter="<key>"`, `aria-pressed="false"`, label, and its count.
