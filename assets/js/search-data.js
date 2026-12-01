@@ -145,6 +145,11 @@ ninja.data = [{
           description: "Lydian → Ionian → Mixolydian → Dorian → Aeolian → Phrygian → Locrian. Flatten Locrian’s root and you’re back at Lydian, a half step lower.",
           section: "Notes",handler: () => {
               window.location.href = "/notes/the-brightness-ladder/";
+            },},{id: "notes-the-universe-plays-in-tune",
+          title: 'The universe plays in tune',
+          description: "Octaves, fifths, polyrhythms: the universe uses them too.",
+          section: "Notes",handler: () => {
+              window.location.href = "/notes/the-universe-plays-in-tune/";
             },},{id: "notes-the-vocoder-started-as-a-phone-trick",
           title: 'The vocoder started as a phone trick',
           description: "The robot voice started as a way to save phone bandwidth.",
