@@ -1,5 +1,5 @@
 ---
-title: 8 flavours of major and minor
+title: How music taught me Hamming distance
 order: 8
 category: theory
 description: "Major and minor aren’t two things. They’re two ends of a three-switch board."

@@ -1,5 +1,5 @@
 ---
-title: How jazz taught me multi-resolution analysis
+title: Jazz is multi-resolution
 order: 7
 category: [signal-processing, theory]
 description: "I used to think jazz never resolves. A physicist changed my mind."

@@ -1,5 +1,5 @@
 ---
-title: 8 things that make me love a song instantly
+title: 8 things that make me love a song
 order: 14
 category: theory
 description: "From odd meters to the Beatles’ favourite chromatic slide, these are the 8 musical moves that hook me every time. Every slide shows the notes on a keyboard, so you can play along."
