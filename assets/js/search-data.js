@@ -39,7 +39,7 @@ ninja.data = [{
           },
         },{id: "nav-notes",
           title: "Notes",
-          description: "Analogies between music, math, physics, and AI — in search of a theory of everything.",
+          description: "Music through the lens of physics, math, and AI — in search of a theory of everything.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/notes/";
@@ -80,13 +80,13 @@ ninja.data = [{
           description: "Lower any note of Ddim7 by a half step and you get a dominant 7th: G7, B♭7, D♭7 or E7. All four open a door into C: the front door, the side door (the tritone sub), the back door, and a secret one.",
           section: "Notes",handler: () => {
               window.location.href = "/notes/4-doors-into-c/";
-            },},{id: "notes-8-flavours-of-major-and-minor",
-          title: '8 flavours of major and minor',
+            },},{id: "notes-how-music-taught-me-hamming-distance",
+          title: 'How music taught me Hamming distance',
           description: "Major and minor aren’t two things. They’re two ends of a three-switch board.",
           section: "Notes",handler: () => {
               window.location.href = "/notes/8-flavours-of-major-and-minor/";
-            },},{id: "notes-8-things-that-make-me-love-a-song-instantly",
-          title: '8 things that make me love a song instantly',
+            },},{id: "notes-8-things-that-make-me-love-a-song",
+          title: '8 things that make me love a song',
           description: "From odd meters to the Beatles’ favourite chromatic slide, these are the 8 musical moves that hook me every time. Every slide shows the notes on a keyboard, so you can play along.",
           section: "Notes",handler: () => {
               window.location.href = "/notes/8-things-that-make-me-love-a-song-instantly/";
@@ -95,18 +95,28 @@ ninja.data = [{
           description: "Telescopes on the ground are short-sighted. My PhD was about building them glasses.",
           section: "Notes",handler: () => {
               window.location.href = "/notes/an-optician-for-the-universe/";
+            },},{id: "notes-attention-is-all-your-bass-needs",
+          title: 'Attention is all your bass needs',
+          description: "That pumping bass in dance music is attention, set by hand.",
+          section: "Notes",handler: () => {
+              window.location.href = "/notes/attention-is-all-your-bass-needs/";
             },},{id: "notes-diffusion-models-are-filter-sweeps",
           title: 'Diffusion models are filter sweeps',
           description: "One slide in my AI twins post compared diffusion to subtractive synthesis. This is the deep dive.",
           section: "Notes",handler: () => {
               window.location.href = "/notes/diffusion-models-are-filter-sweeps/";
+            },},{id: "notes-every-mix-is-a-3d-scene",
+          title: 'Every mix is a 3D scene',
+          description: "Close your eyes during a song and you can point to where each instrument sits.",
+          section: "Notes",handler: () => {
+              window.location.href = "/notes/every-mix-is-a-3d-scene/";
             },},{id: "notes-harmonic-minor-s-ladder",
           title: 'Harmonic minor’s ladder',
           description: "Every mode of harmonic minor is an old major-scale mode with one note raised. The star is Phrygian dominant, the sound of flamenco, klezmer and neoclassical metal. I scored each mode’s brightness by adding up its intervals, and the steps come out uneven.",
           section: "Notes",handler: () => {
               window.location.href = "/notes/harmonic-minors-ladder/";
-            },},{id: "notes-how-jazz-taught-me-multi-resolution-analysis",
-          title: 'How jazz taught me multi-resolution analysis',
+            },},{id: "notes-jazz-is-multi-resolution",
+          title: 'Jazz is multi-resolution',
           description: "I used to think jazz never resolves. A physicist changed my mind.",
           section: "Notes",handler: () => {
               window.location.href = "/notes/how-jazz-taught-me-multi-resolution-analysis/";
@@ -135,16 +145,31 @@ ninja.data = [{
           description: "The universe was running effects pedals long before guitars existed.",
           section: "Notes",handler: () => {
               window.location.href = "/notes/if-astrophysicists-built-guitar-pedals/";
+            },},{id: "notes-mastering-is-photo-editing",
+          title: 'Mastering is photo editing',
+          description: "Compression is tone mapping, clipping is blown highlights, EQ is colour grading, loudness normalisation is auto-exposure, and dithering is… dithering.",
+          section: "Notes",handler: () => {
+              window.location.href = "/notes/mastering-is-photo-editing/";
+            },},{id: "notes-music-through-computer-vision",
+          title: 'Music, through computer vision',
+          description: "To a computer, a song is a picture.",
+          section: "Notes",handler: () => {
+              window.location.href = "/notes/music-through-computer-vision/";
             },},{id: "notes-negative-harmony",
           title: 'Negative harmony',
           description: "Draw a line between C and G on the circle of fifths and reflect every note across it. G7 becomes Fm6, major becomes minor, and every chord in the key gets a dark twin. Ernst Levy’s idea, made famous by Jacob Collier.",
           section: "Notes",handler: () => {
               window.location.href = "/notes/negative-harmony/";
-            },},{id: "notes-physics-did-it-first",
-          title: 'Physics did it first',
-          description: "You don’t need a telescope: everyday physics runs your audio plugins too.",
+            },},{id: "notes-your-audio-plugins-copied-physics",
+          title: 'Your audio plugins copied physics',
+          description: "A passing siren is a Leslie speaker. A swing pushed at just the right moments is a filter’s Q knob. A plucked string is a delay loop. Here are 10 effects the real world applied long before plugins copied them.",
           section: "Notes",handler: () => {
               window.location.href = "/notes/physics-did-it-first/";
+            },},{id: "notes-sample-rate-is-resolution",
+          title: 'Sample rate is resolution',
+          description: "44.1 kHz is a pixel grid for time. Sample too slowly and you get aliasing, the audio version of moiré. Use too few bits and smooth sounds turn into steps, like banding in a sky.",
+          section: "Notes",handler: () => {
+              window.location.href = "/notes/sample-rate-is-resolution/";
             },},{id: "notes-the-brightness-ladder",
           title: 'The brightness ladder',
           description: "Lydian → Ionian → Mixolydian → Dorian → Aeolian → Phrygian → Locrian. Flatten Locrian’s root and you’re back at Lydian, a half step lower.",
