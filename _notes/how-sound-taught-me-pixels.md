@@ -1,6 +1,7 @@
 ---
 title: How sound taught me pixels
 order: 1
+music: production
 category: signal-processing
 description: Every plugin in my DAW has a twin in computer vision.
 alt:

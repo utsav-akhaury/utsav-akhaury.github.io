@@ -1,6 +1,7 @@
 ---
 title: If astrophysicists built guitar pedals
 order: 2
+music: production
 category: astro
 description: The universe was running effects pedals long before guitars existed.
 alt:

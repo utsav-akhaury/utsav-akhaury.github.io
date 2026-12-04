@@ -1,6 +1,7 @@
 ---
 title: Diffusion models are filter sweeps
 order: 8
+music: production
 category: ai
 description: "One slide in my AI twins post compared diffusion to subtractive synthesis. This is the deep dive."
 alt:

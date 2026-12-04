@@ -1,6 +1,7 @@
 ---
 title: Every mix is a 3D scene
 order: 11
+music: production
 category: physics
 description: "Close your eyes during a song and you can point to where each instrument sits."
 alt:

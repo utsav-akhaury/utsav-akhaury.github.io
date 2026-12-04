@@ -1,7 +1,8 @@
 ---
 title: How music taught me Hamming distance
 order: 18
-category: theory
+music: theory
+category: math
 description: "Major and minor aren’t two things. They’re two ends of a three-switch board."
 alt:
   - "Title: 8 flavours of major and minor. Three notes do the heavy lifting. A cube with eight corners."

@@ -1,6 +1,7 @@
 ---
 title: Your audio plugins copied physics
 order: 14
+music: production
 category: physics
 description: "A passing siren is a Leslie speaker. A swing pushed at just the right moments is a filter’s Q knob. A plucked string is a delay loop. Here are 10 effects the real world applied long before plugins copied them."
 alt:

@@ -5,12 +5,15 @@ permalink: /notes/
 description: "Music through the lens of physics, math, and AI — in search of a theory of everything."
 nav: true
 nav_order: 5
-categories:
+music_filters:
+  - { key: production, label: Production }
+  - { key: theory, label: Theory }
+lenses:
   - { key: signal-processing, label: Signal processing }
   - { key: astro, label: Astro }
   - { key: physics, label: Physics }
+  - { key: math, label: Math }
   - { key: ai, label: AI/ML }
-  - { key: theory, label: Theory }
 ---
 
 <style>
@@ -39,16 +42,39 @@ categories:
     object-fit: contain;
   }
   .note-filters {
+    display: block;
+    margin-bottom: 1.25rem;
+  }
+  /* Two rows: a label column, then pills that wrap under the first pill, not under the label. */
+  .note-filter-row {
+    display: grid;
+    grid-template-columns: 3.5em 1fr;
+    align-items: start;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .note-filter-label {
+    padding-top: 4px;
+    font-size: 0.85em;
+    color: var(--global-text-color-light);
+  }
+  .note-filter-pills {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-bottom: 1.25rem;
   }
-  /* .note-filters and .note-card set display, which beats the browser's own [hidden] rule. */
+  .note-empty {
+    display: block;
+    color: var(--global-text-color-light);
+  }
+  /* These set display, which beats the browser's own [hidden] rule. */
   .note-filters[hidden] {
     display: none;
   }
   .note-card[hidden] {
+    display: none;
+  }
+  .note-empty[hidden] {
     display: none;
   }
   .note-filter {
@@ -90,16 +116,31 @@ categories:
 {% assign notes = site.notes | sort: 'order', 'last' %}
 
 <div class="note-filters" hidden>
-  <button type="button" class="note-filter" data-filter="all" aria-pressed="true">All <span class="note-filter-count">{{ notes.size }}</span></button>
-  {% for c in page.categories %}
-    {% assign n = site.notes | where: "category", c.key | size %}
-    <button type="button" class="note-filter" data-filter="{{ c.key }}" aria-pressed="false">{{ c.label }} <span class="note-filter-count">{{ n }}</span></button>
-  {% endfor %}
+  <div class="note-filter-row">
+    <span class="note-filter-label" id="note-filter-music">Music</span>
+    <div class="note-filter-pills" role="group" aria-labelledby="note-filter-music">
+      <button type="button" class="note-filter" data-group="music" data-filter="all" aria-pressed="true">All <span class="note-filter-count">{{ notes.size }}</span></button>
+      {% for f in page.music_filters %}
+        {% assign n = site.notes | where: "music", f.key | size %}
+        <button type="button" class="note-filter" data-group="music" data-filter="{{ f.key }}" aria-pressed="false">{{ f.label }} <span class="note-filter-count">{{ n }}</span></button>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="note-filter-row">
+    <span class="note-filter-label" id="note-filter-lens">Lens</span>
+    <div class="note-filter-pills" role="group" aria-labelledby="note-filter-lens">
+      <button type="button" class="note-filter" data-group="lens" data-filter="all" aria-pressed="true">All <span class="note-filter-count">{{ notes.size }}</span></button>
+      {% for f in page.lenses %}
+        {% assign n = site.notes | where: "category", f.key | size %}
+        <button type="button" class="note-filter" data-group="lens" data-filter="{{ f.key }}" aria-pressed="false">{{ f.label }} <span class="note-filter-count">{{ n }}</span></button>
+      {% endfor %}
+    </div>
+  </div>
 </div>
 
 <div class="notes-grid">
   {% for note in notes %}
-    <a class="note-card" data-category="{{ note.category | join: ' ' }}" href="{{ note.url | relative_url }}">
+    <a class="note-card" data-music="{{ note.music }}" data-category="{{ note.category | join: ' ' }}" href="{{ note.url | relative_url }}">
       {% if note.slides.size > 0 %}
         {% assign cover = note.slides.first %}
         {% include figure.liquid path=cover.path alt=cover.alt sizes="(min-width: 768px) 30vw, 48vw" class="img-fluid rounded z-depth-1" %}
@@ -110,30 +151,57 @@ categories:
   {% endfor %}
 </div>
 
+<p class="note-empty" hidden>No notes match both. Try another pill.</p>
+
 <script>
   (function () {
     var bar = document.querySelector('.note-filters');
     if (!bar) return;
     var pills = Array.prototype.slice.call(bar.querySelectorAll('.note-filter'));
     var cards = document.querySelectorAll('.note-card');
-    var keys = pills.map(function (p) { return p.dataset.filter; });
+    var empty = document.querySelector('.note-empty');
+    var state = { music: 'all', lens: 'all' };
 
-    function applyFilter(key) {
-      if (keys.indexOf(key) === -1) key = 'all';
+    function groupOf(key) {
+      for (var i = 0; i < pills.length; i++) {
+        if (key !== 'all' && pills[i].dataset.filter === key) return pills[i].dataset.group;
+      }
+      return null;
+    }
+
+    function applyFilters() {
+      var shown = 0;
       cards.forEach(function (card) {
-        card.hidden = key !== 'all' && card.dataset.category.split(' ').indexOf(key) === -1;
+        var musicOk = state.music === 'all' || card.dataset.music === state.music;
+        var lensOk = state.lens === 'all' || card.dataset.category.split(' ').indexOf(state.lens) !== -1;
+        card.hidden = !(musicOk && lensOk);
+        if (!card.hidden) shown++;
       });
       pills.forEach(function (p) {
-        p.setAttribute('aria-pressed', String(p.dataset.filter === key));
+        p.setAttribute('aria-pressed', String(state[p.dataset.group] === p.dataset.filter));
       });
-      history.replaceState(null, '', key === 'all' ? location.pathname : '#' + key);
+      if (empty) empty.hidden = shown !== 0;
+      var keys = [state.music, state.lens].filter(function (k) { return k !== 'all'; });
+      history.replaceState(null, '', keys.length ? '#' + keys.join('+') : location.pathname + location.search);
+    }
+
+    function readHash() {
+      state = { music: 'all', lens: 'all' };
+      location.hash.slice(1).split('+').forEach(function (key) {
+        var group = groupOf(key);
+        if (group) state[group] = key;
+      });
+      applyFilters();
     }
 
     pills.forEach(function (p) {
-      p.addEventListener('click', function () { applyFilter(p.dataset.filter); });
+      p.addEventListener('click', function () {
+        state[p.dataset.group] = p.dataset.filter;
+        applyFilters();
+      });
     });
-    window.addEventListener('hashchange', function () { applyFilter(location.hash.slice(1)); });
-    applyFilter(location.hash.slice(1));
+    window.addEventListener('hashchange', readHash);
+    readHash();
     bar.hidden = false;
   })();
 </script>

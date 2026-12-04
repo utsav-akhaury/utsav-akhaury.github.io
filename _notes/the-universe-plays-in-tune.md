@@ -1,6 +1,7 @@
 ---
 title: The universe plays in tune
 order: 17
+music: theory
 category: [astro, physics]
 description: "Octaves, fifths, polyrhythms: the universe uses them too."
 alt:

@@ -1,6 +1,7 @@
 ---
 title: Your AI audio tools have image twins
 order: 7
+music: production
 category: ai
 description: "The AI that splits your stems also cuts objects out of photos."
 alt:

@@ -97,57 +97,79 @@ class NotesSiteTest < Minitest::Test
     assert_equal expected, actual
   end
 
-  CATEGORIES = {
+  LENSES = {
     "signal-processing" => %w[how-sound-taught-me-pixels how-jazz-taught-me-multi-resolution-analysis how-mp3-taught-me-jpeg the-vocoder-started-as-a-phone-trick sample-rate-is-resolution mastering-is-photo-editing],
     "astro" => %w[if-astrophysicists-built-guitar-pedals an-optician-for-the-universe the-universe-plays-in-tune],
     "physics" => %w[physics-did-it-first your-favourite-edm-is-full-of-beats the-universe-plays-in-tune every-mix-is-a-3d-scene],
+    "math" => %w[8-flavours-of-major-and-minor negative-harmony two-mirrors 4-doors-into-c the-brightness-ladder harmonic-minors-ladder i-accidentally-discovered-a-scale],
     "ai" => %w[how-music-taught-me-gradient-descent your-ai-audio-tools-have-image-twins diffusion-models-are-filter-sweeps an-optician-for-the-universe music-through-computer-vision attention-is-all-your-bass-needs],
-    "theory" => %w[how-music-taught-me-gradient-descent how-jazz-taught-me-multi-resolution-analysis 8-flavours-of-major-and-minor 8-things-that-make-me-love-a-song-instantly negative-harmony 4-doors-into-c two-mirrors the-brightness-ladder harmonic-minors-ladder i-accidentally-discovered-a-scale],
+  }.freeze
+
+  MUSIC = {
+    "production" => %w[how-sound-taught-me-pixels sample-rate-is-resolution mastering-is-photo-editing how-mp3-taught-me-jpeg the-vocoder-started-as-a-phone-trick if-astrophysicists-built-guitar-pedals physics-did-it-first your-favourite-edm-is-full-of-beats every-mix-is-a-3d-scene your-ai-audio-tools-have-image-twins diffusion-models-are-filter-sweeps music-through-computer-vision attention-is-all-your-bass-needs],
+    "theory" => %w[how-jazz-taught-me-multi-resolution-analysis the-universe-plays-in-tune how-music-taught-me-gradient-descent 8-flavours-of-major-and-minor negative-harmony two-mirrors 4-doors-into-c the-brightness-ladder harmonic-minors-ladder i-accidentally-discovered-a-scale 8-things-that-make-me-love-a-song-instantly],
   }.freeze
 
   def front_matter(path)
     YAML.safe_load(File.read(path).split(/^---\s*$/)[1], permitted_classes: [Date, Time])
   end
 
-  def test_every_topic_has_its_category
-    actual = Dir.glob("_notes/*.md").to_h { |md| [File.basename(md, ".md"), Array(front_matter(md)["category"]).sort] }
-    expected = Hash.new { |h, k| h[k] = [] }
-    CATEGORIES.each { |key, slugs| slugs.each { |slug| expected[slug] << key } }
-    expected.transform_values!(&:sort)
-    assert actual.values.all? { |keys| keys.size.between?(1, 2) }, "each topic has 1 or 2 categories"
-    assert_equal expected.sort.to_h, actual.sort.to_h
-    pills = front_matter("_pages/notes.md")["categories"]
-    assert_equal %w[signal-processing astro physics ai theory], pills.map { _1["key"] }
-    assert_equal ["Signal processing", "Astro", "Physics", "AI/ML", "Theory"], pills.map { _1["label"] }
+  def test_every_topic_has_its_music_side_and_lens
+    topics = Dir.glob("_notes/*.md").to_h { |md| [File.basename(md, ".md"), front_matter(md)] }
+    expected_lens = Hash.new { |h, k| h[k] = [] }
+    LENSES.each { |key, slugs| slugs.each { |slug| expected_lens[slug] << key } }
+    expected_music = MUSIC.flat_map { |key, slugs| slugs.map { |slug| [slug, key] } }.to_h
+    topics.each do |slug, fm|
+      assert_equal expected_lens[slug].sort, Array(fm["category"]).sort, "#{slug} lens"
+      expected_music[slug] ? assert_equal(expected_music[slug], fm["music"], "#{slug} music") : assert_nil(fm["music"], "#{slug} music")
+      assert_operator Array(fm["category"]).size, :<=, 2, "#{slug} has at most 2 lenses"
+    end
+    page = front_matter("_pages/notes.md")
+    assert_equal %w[production theory], page["music_filters"].map { _1["key"] }
+    assert_equal %w[Production Theory], page["music_filters"].map { _1["label"] }
+    assert_equal %w[signal-processing astro physics math ai], page["lenses"].map { _1["key"] }
+    assert_equal ["Signal processing", "Astro", "Physics", "Math", "AI/ML"], page["lenses"].map { _1["label"] }
   end
 
   def index_html
     File.read("_site/notes/index.html")
   end
 
-  def test_filter_pills_render_with_counts
-    pills = index_html.scan(%r{<button[^>]*class="note-filter"[^>]*data-filter="([^"]+)"[^>]*>.*?<span class="note-filter-count">(\d+)</span>}m)
-    assert_equal [%w[all 25], %w[signal-processing 6], %w[astro 3], %w[physics 4], %w[ai 6], %w[theory 10]], pills
+  def pill_counts(group)
+    index_html.scan(%r{<button[^>]*class="note-filter"[^>]*data-group="#{group}"[^>]*data-filter="([^"]+)"[^>]*>.*?<span class="note-filter-count">(\d+)</span>}m)
   end
 
-  def test_cards_carry_their_category
+  def test_filter_pills_render_with_counts
+    assert_equal [%w[all 25], %w[production 13], %w[theory 11]], pill_counts("music")
+    assert_equal [%w[all 25], %w[signal-processing 6], %w[astro 3], %w[physics 4], %w[math 7], %w[ai 6]], pill_counts("lens")
+  end
+
+  def test_filter_rows_are_labelled_music_then_lens
+    labels = index_html.scan(%r{<span class="note-filter-label"[^>]*>([^<]+)</span>}).flatten
+    assert_equal %w[Music Lens], labels
+  end
+
+  def test_cards_carry_their_music_side_and_lens
     html = index_html
     assert_equal 25, html.scan('class="note-card"').size
-    assert_match(%r{<a class="note-card" data-category="astro physics" href="/notes/the-universe-plays-in-tune/"}, html)
-    assert_match(%r{<a class="note-card" data-category="astro ai" href="/notes/an-optician-for-the-universe/"}, html)
-    assert_match(%r{<a class="note-card" data-category="theory" href="/notes/negative-harmony/"}, html)
+    assert_match(%r{<a class="note-card" data-music="" data-category="astro ai" href="/notes/an-optician-for-the-universe/"}, html)
+    assert_match(%r{<a class="note-card" data-music="theory" data-category="astro physics" href="/notes/the-universe-plays-in-tune/"}, html)
+    assert_match(%r{<a class="note-card" data-music="theory" data-category="math" href="/notes/negative-harmony/"}, html)
+    assert_match(%r{<a class="note-card" data-music="theory" data-category="" href="/notes/8-things-that-make-me-love-a-song-instantly/"}, html)
   end
 
   def test_filters_hidden_until_script_runs
     html = index_html
     assert_match(/<div class="note-filters"[^>]*\bhidden\b/, html)
+    assert_match(/<p class="note-empty"[^>]*\bhidden\b/, html)
     refute_match(/<a class="note-card"[^>]*\bhidden\b/, html)
   end
 
-  # .note-card sets display: block, which would beat the browser's [hidden] style.
+  # These elements set display, which would beat the browser's own [hidden] style.
   def test_hidden_elements_stay_hidden
-    assert_match(/\.note-card\[hidden\]\s*\{[^}]*display:\s*none/, index_html)
-    assert_match(/\.note-filters\[hidden\]\s*\{[^}]*display:\s*none/, index_html)
+    %w[note-card note-filters note-empty].each do |cls|
+      assert_match(/\.#{cls}\[hidden\]\s*\{[^}]*display:\s*none/, index_html, cls)
+    end
   end
 
   def test_topic_page_shows_no_date
