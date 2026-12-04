@@ -2,7 +2,7 @@
 layout: page
 title: Notes
 permalink: /notes/
-description: "Analogies between music, math, physics, and AI — in search of a theory of everything."
+description: "Music through the lens of physics, AI, and math — in search of a theory of everything."
 nav: true
 nav_order: 5
 categories:

@@ -163,7 +163,7 @@ class NotesSiteTest < Minitest::Test
 
   def test_index_shows_tagline_under_heading
     index = File.read("_site/notes/index.html")
-    assert_includes index, '<p class="post-description">Analogies between music, math, physics, and AI — in search of a theory of everything.</p>'
+    assert_includes index, '<p class="post-description">Music through the lens of physics, AI, and math — in search of a theory of everything.</p>'
   end
 
   def test_navbar_has_notes_after_music
