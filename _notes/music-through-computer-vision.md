@@ -1,6 +1,6 @@
 ---
 title: Music, through computer vision
-order: 16
+order: 13
 category: ai
 description: "To a computer, a song is a picture."
 alt:

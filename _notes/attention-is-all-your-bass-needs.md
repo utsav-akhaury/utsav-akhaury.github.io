@@ -1,6 +1,6 @@
 ---
 title: Attention is all your bass needs
-order: 7
+order: 6
 category: ai
 description: "That pumping bass in dance music is attention, set by hand."
 alt:
