@@ -1,6 +1,6 @@
 ---
 title: Jazz is multi-resolution
-order: 7
+order: 6
 category: [signal-processing, theory]
 description: "I used to think jazz never resolves. A physicist changed my mind."
 alt:

@@ -1,6 +1,6 @@
 ---
 title: The vocoder started as a phone trick
-order: 13
+order: 20
 category: signal-processing
 description: "The robot voice started as a way to save phone bandwidth."
 alt:

@@ -1,6 +1,6 @@
 ---
 title: Sample rate is resolution
-order: 21
+order: 17
 category: signal-processing
 description: "44.1 kHz is a pixel grid for time. Sample too slowly and you get aliasing, the audio version of moiré. Use too few bits and smooth sounds turn into steps, like banding in a sky."
 alt:

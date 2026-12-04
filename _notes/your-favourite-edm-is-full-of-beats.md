@@ -1,6 +1,6 @@
 ---
 title: Your favourite EDM is full of beats
-order: 12
+order: 14
 category: physics
 description: "Strictly, a beat is the pulse you tap your foot to. Physics has a beat of its own: two close pitches swell and fade at the difference between them. Supersaws, detuned basses and kick drums all live on it, and so do piano tuners."
 alt:

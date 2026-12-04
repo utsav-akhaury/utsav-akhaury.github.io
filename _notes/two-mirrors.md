@@ -1,6 +1,6 @@
 ---
 title: Two mirrors
-order: 17
+order: 13
 category: theory
 description: "Mirror 1 flips every switch, from my 8 flavours post. Mirror 2 is negative harmony. Both turn major into minor, but they split on harmonic major: one says Dorian, the other says harmonic minor. On the cube, one is a reflection and the other is a half-turn."
 alt:
