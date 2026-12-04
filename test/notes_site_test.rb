@@ -98,10 +98,10 @@ class NotesSiteTest < Minitest::Test
   end
 
   CATEGORIES = {
-    "signal-processing" => %w[how-sound-taught-me-pixels how-jazz-taught-me-multi-resolution-analysis how-mp3-taught-me-jpeg the-vocoder-started-as-a-phone-trick],
+    "signal-processing" => %w[how-sound-taught-me-pixels how-jazz-taught-me-multi-resolution-analysis how-mp3-taught-me-jpeg the-vocoder-started-as-a-phone-trick sample-rate-is-resolution mastering-is-photo-editing],
     "astro" => %w[if-astrophysicists-built-guitar-pedals an-optician-for-the-universe the-universe-plays-in-tune],
-    "physics" => %w[physics-did-it-first your-favourite-edm-is-full-of-beats the-universe-plays-in-tune],
-    "ai" => %w[how-music-taught-me-gradient-descent your-ai-audio-tools-have-image-twins diffusion-models-are-filter-sweeps an-optician-for-the-universe],
+    "physics" => %w[physics-did-it-first your-favourite-edm-is-full-of-beats the-universe-plays-in-tune every-mix-is-a-3d-scene],
+    "ai" => %w[how-music-taught-me-gradient-descent your-ai-audio-tools-have-image-twins diffusion-models-are-filter-sweeps an-optician-for-the-universe music-through-computer-vision attention-is-all-your-bass-needs],
     "theory" => %w[how-music-taught-me-gradient-descent how-jazz-taught-me-multi-resolution-analysis 8-flavours-of-major-and-minor 8-things-that-make-me-love-a-song-instantly negative-harmony 4-doors-into-c two-mirrors the-brightness-ladder harmonic-minors-ladder i-accidentally-discovered-a-scale],
   }.freeze
 
@@ -127,12 +127,12 @@ class NotesSiteTest < Minitest::Test
 
   def test_filter_pills_render_with_counts
     pills = index_html.scan(%r{<button[^>]*class="note-filter"[^>]*data-filter="([^"]+)"[^>]*>.*?<span class="note-filter-count">(\d+)</span>}m)
-    assert_equal [%w[all 20], %w[signal-processing 4], %w[astro 3], %w[physics 3], %w[ai 4], %w[theory 10]], pills
+    assert_equal [%w[all 25], %w[signal-processing 6], %w[astro 3], %w[physics 4], %w[ai 6], %w[theory 10]], pills
   end
 
   def test_cards_carry_their_category
     html = index_html
-    assert_equal 20, html.scan('class="note-card"').size
+    assert_equal 25, html.scan('class="note-card"').size
     assert_match(%r{<a class="note-card" data-category="astro physics" href="/notes/the-universe-plays-in-tune/"}, html)
     assert_match(%r{<a class="note-card" data-category="astro ai" href="/notes/an-optician-for-the-universe/"}, html)
     assert_match(%r{<a class="note-card" data-category="theory" href="/notes/negative-harmony/"}, html)

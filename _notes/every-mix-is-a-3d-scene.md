@@ -1,0 +1,16 @@
+---
+title: Every mix is a 3D scene
+order: 23
+category: physics
+description: "Close your eyes during a song and you can point to where each instrument sits."
+alt:
+  - "Every mix is a 3D scene: a stage seen from above, the vocal close in front, kick and keys behind, pad and strings far back."
+  - "Two eyes, two ears: eyes see an object from two shifted views; a sound reaches one ear up to ~0.66 ms before the other."
+  - "Panning fakes the gap: guitar louder in the left speaker, vocal equal in both, keys louder right, beside two 3D-film images."
+  - "Distance has a sound: a near sound is loud, dry and bright; a far one is quiet, reverberant and dull, like a hazy far hill."
+  - "Height from ear shape: sounds from above, ahead and below hit the outer ear’s folds, which colour each one differently."
+  - "Sounds as 3D objects: vocal, guitar, drums and pad placed in a room, rendered for headphones, 7.1.4, a soundbar or a cinema."
+  - "Producer’s take: a 3D scene flattened into two channels by the mix, then rebuilt in 3D by the listener’s brain."
+---
+
+Your ears rebuild a 3D scene from two signals, the way your eyes rebuild depth from two images. Producers fake every cue: level for left and right, reverb and dull highs for distance.
