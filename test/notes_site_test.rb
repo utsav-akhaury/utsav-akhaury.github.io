@@ -139,9 +139,11 @@ class NotesSiteTest < Minitest::Test
     index_html.scan(%r{<button[^>]*class="note-filter"[^>]*data-group="#{group}"[^>]*data-filter="([^"]+)"[^>]*>.*?<span class="note-filter-count">(\d+)</span>}m)
   end
 
+  # One "All" for everything; the rows hold only real choices, so nothing reads "Music: All".
   def test_filter_pills_render_with_counts
-    assert_equal [%w[all 25], %w[production 13], %w[theory 11]], pill_counts("music")
-    assert_equal [%w[all 25], %w[signal-processing 6], %w[astro 3], %w[physics 4], %w[math 7], %w[ai 6]], pill_counts("lens")
+    assert_equal [%w[all 25]], pill_counts("all")
+    assert_equal [%w[production 13], %w[theory 11]], pill_counts("music")
+    assert_equal [%w[signal-processing 6], %w[astro 3], %w[physics 4], %w[math 7], %w[ai 6]], pill_counts("lens")
   end
 
   def test_filter_rows_are_labelled_music_then_lens

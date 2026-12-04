@@ -1,6 +1,6 @@
 ---
 title: An optician for the universe
-order: 3
+order: 16
 category: [astro, ai]
 description: "Telescopes on the ground are short-sighted. My PhD was about building them glasses."
 alt:

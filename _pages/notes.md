@@ -117,9 +117,14 @@ lenses:
 
 <div class="note-filters" hidden>
   <div class="note-filter-row">
+    <span class="note-filter-label"></span>
+    <div class="note-filter-pills">
+      <button type="button" class="note-filter" data-group="all" data-filter="all" aria-pressed="true">All <span class="note-filter-count">{{ notes.size }}</span></button>
+    </div>
+  </div>
+  <div class="note-filter-row">
     <span class="note-filter-label" id="note-filter-music">Music</span>
     <div class="note-filter-pills" role="group" aria-labelledby="note-filter-music">
-      <button type="button" class="note-filter" data-group="music" data-filter="all" aria-pressed="true">All <span class="note-filter-count">{{ notes.size }}</span></button>
       {% for f in page.music_filters %}
         {% assign n = site.notes | where: "music", f.key | size %}
         <button type="button" class="note-filter" data-group="music" data-filter="{{ f.key }}" aria-pressed="false">{{ f.label }} <span class="note-filter-count">{{ n }}</span></button>
@@ -129,7 +134,6 @@ lenses:
   <div class="note-filter-row">
     <span class="note-filter-label" id="note-filter-lens">Lens</span>
     <div class="note-filter-pills" role="group" aria-labelledby="note-filter-lens">
-      <button type="button" class="note-filter" data-group="lens" data-filter="all" aria-pressed="true">All <span class="note-filter-count">{{ notes.size }}</span></button>
       {% for f in page.lenses %}
         {% assign n = site.notes | where: "category", f.key | size %}
         <button type="button" class="note-filter" data-group="lens" data-filter="{{ f.key }}" aria-pressed="false">{{ f.label }} <span class="note-filter-count">{{ n }}</span></button>
@@ -164,7 +168,7 @@ lenses:
 
     function groupOf(key) {
       for (var i = 0; i < pills.length; i++) {
-        if (key !== 'all' && pills[i].dataset.filter === key) return pills[i].dataset.group;
+        if (pills[i].dataset.group !== 'all' && pills[i].dataset.filter === key) return pills[i].dataset.group;
       }
       return null;
     }
@@ -178,7 +182,8 @@ lenses:
         if (!card.hidden) shown++;
       });
       pills.forEach(function (p) {
-        p.setAttribute('aria-pressed', String(state[p.dataset.group] === p.dataset.filter));
+        var on = p.dataset.group === 'all' ? state.music === 'all' && state.lens === 'all' : state[p.dataset.group] === p.dataset.filter;
+        p.setAttribute('aria-pressed', String(on));
       });
       if (empty) empty.hidden = shown !== 0;
       var keys = [state.music, state.lens].filter(function (k) { return k !== 'all'; });
@@ -196,7 +201,13 @@ lenses:
 
     pills.forEach(function (p) {
       p.addEventListener('click', function () {
-        state[p.dataset.group] = p.dataset.filter;
+        var group = p.dataset.group;
+        if (group === 'all') {
+          state = { music: 'all', lens: 'all' };
+        } else {
+          // Tapping the selected pill again clears that row.
+          state[group] = state[group] === p.dataset.filter ? 'all' : p.dataset.filter;
+        }
         applyFilters();
       });
     });
