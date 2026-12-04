@@ -117,12 +117,6 @@ lenses:
 
 <div class="note-filters" hidden>
   <div class="note-filter-row">
-    <span class="note-filter-label"></span>
-    <div class="note-filter-pills">
-      <button type="button" class="note-filter" data-group="all" data-filter="all" aria-pressed="true">All <span class="note-filter-count">{{ notes.size }}</span></button>
-    </div>
-  </div>
-  <div class="note-filter-row">
     <span class="note-filter-label" id="note-filter-music">Music</span>
     <div class="note-filter-pills" role="group" aria-labelledby="note-filter-music">
       {% for f in page.music_filters %}
@@ -168,7 +162,7 @@ lenses:
 
     function groupOf(key) {
       for (var i = 0; i < pills.length; i++) {
-        if (pills[i].dataset.group !== 'all' && pills[i].dataset.filter === key) return pills[i].dataset.group;
+        if (pills[i].dataset.filter === key) return pills[i].dataset.group;
       }
       return null;
     }
@@ -182,8 +176,7 @@ lenses:
         if (!card.hidden) shown++;
       });
       pills.forEach(function (p) {
-        var on = p.dataset.group === 'all' ? state.music === 'all' && state.lens === 'all' : state[p.dataset.group] === p.dataset.filter;
-        p.setAttribute('aria-pressed', String(on));
+        p.setAttribute('aria-pressed', String(state[p.dataset.group] === p.dataset.filter));
       });
       if (empty) empty.hidden = shown !== 0;
       var keys = [state.music, state.lens].filter(function (k) { return k !== 'all'; });
@@ -201,13 +194,9 @@ lenses:
 
     pills.forEach(function (p) {
       p.addEventListener('click', function () {
+        // Tapping the selected pill again clears that row.
         var group = p.dataset.group;
-        if (group === 'all') {
-          state = { music: 'all', lens: 'all' };
-        } else {
-          // Tapping the selected pill again clears that row.
-          state[group] = state[group] === p.dataset.filter ? 'all' : p.dataset.filter;
-        }
+        state[group] = state[group] === p.dataset.filter ? 'all' : p.dataset.filter;
         applyFilters();
       });
     });
