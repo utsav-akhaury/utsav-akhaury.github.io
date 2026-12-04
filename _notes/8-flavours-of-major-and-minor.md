@@ -1,6 +1,6 @@
 ---
 title: How music taught me Hamming distance
-order: 17
+order: 18
 category: theory
 description: "Major and minor aren’t two things. They’re two ends of a three-switch board."
 alt:

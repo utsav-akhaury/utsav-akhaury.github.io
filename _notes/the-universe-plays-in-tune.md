@@ -1,6 +1,6 @@
 ---
 title: The universe plays in tune
-order: 18
+order: 17
 category: [astro, physics]
 description: "Octaves, fifths, polyrhythms: the universe uses them too."
 alt:
