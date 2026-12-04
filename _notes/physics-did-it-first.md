@@ -1,10 +1,10 @@
 ---
-title: Physics did it first
+title: Your audio plugins copied physics
 order: 3
 category: physics
-description: "You don’t need a telescope: everyday physics runs your audio plugins too."
+description: "A passing siren is a Leslie speaker. A swing pushed at just the right moments is a filter’s Q knob. A plucked string is a delay loop. Here are 10 effects the real world applied long before plugins copied them."
 alt:
-  - "Physics did it first. A swinging pendulum beside an oscillator’s sine wave: the same motion."
+  - "Your audio plugins copied physics: a plugin called World, with room, air and strings knobs, shows a pendulum and a sine wave."
   - "The world’s effects rack: a sound, the world and your ear, matched to a signal, a plugin and speakers."
   - "Pendulum = oscillator: a pendulum, a clarinet and a bowed string beside sine, square and saw waveforms."
   - "Distance = low-pass: long waves bending around a wall while short ones are blocked, beside a low-pass filter."
@@ -17,5 +17,3 @@ alt:
   - "Chaos = living LFOs: the Lorenz attractor beside a regular LFO and a chaotic one that never repeats."
   - "Uncertainty = window size: short and long wave packets beside spectral analysis with short and long windows."
 ---
-
-A passing siren is a Leslie speaker. A swing pushed at just the right moments is a filter’s Q knob. A plucked string is a delay loop. Here are 10 effects the real world applied long before plugins copied them.
