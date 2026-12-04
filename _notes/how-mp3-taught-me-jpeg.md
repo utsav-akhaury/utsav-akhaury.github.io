@@ -1,6 +1,6 @@
 ---
 title: How MP3 taught me JPEG
-order: 16
+order: 15
 category: signal-processing
 description: "Your music and your photos are compressed with the same trick."
 alt:
