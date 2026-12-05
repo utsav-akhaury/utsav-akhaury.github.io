@@ -140,7 +140,8 @@ class SitePagesTest < Minitest::Test
   def test_plain_language_badge_on_thesis_not_about
     refute html("index.html").include?("plain-language version"), "About still mentions the plain-language version"
     research = html("publications/index.html")
-    assert_match(%r{<a[^>]*href="/notes/an-optician-for-the-universe/"[^>]*>\s*Plain-language version\s*</a>}, research)
+    assert_match(%r{<a[^>]*href="/notes/an-optician-for-the-universe/"[^>]*>\s*Plain-language version\s*</a>\s*</div>}, research,
+                 "the plain-language pill should be the last button in the thesis's row")
   end
 
   # 6 — each index cover carries its Music and Lens labels (shown on hover, desktop).
