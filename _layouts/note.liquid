@@ -59,6 +59,55 @@ layout: default
     justify-content: center;
     margin: 1rem 0 1.5rem;
   }
+  /* Previous / Next topic links at the bottom of the page. */
+  .note-pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--global-divider-color);
+  }
+  .note-pager-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--global-text-color);
+    text-decoration: none;
+  }
+  .note-pager-link:hover {
+    color: var(--global-theme-color);
+    text-decoration: none;
+  }
+  .note-pager-link.next {
+    flex-direction: row-reverse;
+    text-align: right;
+    grid-column: 2;
+  }
+  .note-pager-link img {
+    width: 56px;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 4px;
+    flex: 0 0 auto;
+  }
+  .note-pager-dir {
+    display: block;
+    font-size: 0.8em;
+    color: var(--global-text-color-light);
+  }
+  .note-pager-title {
+    display: block;
+    line-height: 1.3;
+  }
+  @media (max-width: 576px) {
+    .note-pager {
+      grid-template-columns: 1fr;
+    }
+    .note-pager-link.next {
+      grid-column: 1;
+    }
+  }
 </style>
 
 <div class="post">
@@ -124,4 +173,46 @@ layout: default
     {% endif %}
     {{ content }}
   </article>
+
+  {% assign ordered = site.notes | sort: 'order', 'last' %}
+  {% assign here = -1 %}
+  {% for n in ordered %}
+    {% if n.url == page.url %}
+      {% assign here = forloop.index0 %}
+    {% endif %}
+  {% endfor %}
+  {% assign prev_note = null %}
+  {% assign next_note = null %}
+  {% if here > 0 %}
+    {% assign prev_index = here | minus: 1 %}
+    {% assign prev_note = ordered[prev_index] %}
+  {% endif %}
+  {% if here >= 0 %}
+    {% assign next_index = here | plus: 1 %}
+    {% assign next_note = ordered[next_index] %}
+  {% endif %}
+  {% if prev_note or next_note %}
+    <nav class="note-pager" aria-label="More notes">
+      {% if prev_note %}
+        <a class="note-pager-link prev" href="{{ prev_note.url | relative_url }}">
+          {% if prev_note.slides.size > 0 %}
+            <img src="{{ prev_note.slides.first.path | replace: '.jpg', '-480.webp' | relative_url }}" alt="" loading="lazy">
+          {% endif %}
+          <span
+            ><span class="note-pager-dir">← Previous</span><span class="note-pager-title">{{ prev_note.title }}</span></span
+          >
+        </a>
+      {% endif %}
+      {% if next_note %}
+        <a class="note-pager-link next" href="{{ next_note.url | relative_url }}">
+          {% if next_note.slides.size > 0 %}
+            <img src="{{ next_note.slides.first.path | replace: '.jpg', '-480.webp' | relative_url }}" alt="" loading="lazy">
+          {% endif %}
+          <span
+            ><span class="note-pager-dir">Next →</span><span class="note-pager-title">{{ next_note.title }}</span></span
+          >
+        </a>
+      {% endif %}
+    </nav>
+  {% endif %}
 </div>

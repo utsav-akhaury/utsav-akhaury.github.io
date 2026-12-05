@@ -6,6 +6,7 @@ description: "Music by Utsav Akhaury — AI software engineer by day, musician b
 hide_description: true
 nav: true
 nav_order: 4
+og_image: https://utsav-akhaury.github.io/assets/img/og/music.jpg
 ---
 
 A chance encounter led me to the piano at the age of 8. What began as curiosity soon blossomed into an unbreakable bond with the keys. Every melody in the air became a puzzle for my fingers to decode. Over the years, my ear learnt to keep up, sharpening into near-perfect pitch. This bond has had me playing everywhere from Parisian bars to cultural events at the United Nations.

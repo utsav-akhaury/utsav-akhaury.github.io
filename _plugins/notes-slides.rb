@@ -12,6 +12,7 @@ module NotesSlides
   WIDTH = 1080
   STAMP = ".source-sha256".freeze
   JPEG_QUALITY = 90
+  SHARE = "share.jpg".freeze # 1200x630 link-preview card: the cover centred on its own background colour
 
   class Error < StandardError; end
 
@@ -35,12 +36,39 @@ module NotesSlides
       File.read(stamp).strip == Digest::SHA256.file(pdf_path).hexdigest
   end
 
+  # ImageMagick 7 ships `magick`; Ubuntu's ImageMagick 6 (CI) ships `convert`.
+  def imagemagick
+    return @imagemagick if defined?(@imagemagick)
+
+    @imagemagick = [["magick"], ["convert"]].find do |cmd|
+      Open3.capture3(*cmd, "-version")[2].success?
+    rescue Errno::ENOENT
+      false
+    end
+  end
+
+  def make_share_image(out_dir)
+    cover = File.join(out_dir, "01.jpg")
+    return false unless File.exist?(cover) && imagemagick
+
+    colour, _err, status = Open3.capture3(*imagemagick, cover, "-format", "%[pixel:p{4,4}]", "info:")
+    colour = status.success? && !colour.strip.empty? ? colour.strip : "#16151f"
+    _out, err, status = Open3.capture3(*imagemagick, cover, "-resize", "x630", "-background", colour,
+                                       "-gravity", "center", "-extent", "1200x630", "-quality", "88",
+                                       File.join(out_dir, SHARE))
+    warn("share image failed for #{out_dir}: #{err.strip}") unless status.success?
+    status.success?
+  end
+
   def slide_paths(out_dir)
     Dir.glob(File.join(out_dir, "[0-9][0-9].jpg")).sort
   end
 
   def render(pdf_path, out_dir)
-    return slide_paths(out_dir) if up_to_date?(pdf_path, out_dir)
+    if up_to_date?(pdf_path, out_dir)
+      make_share_image(out_dir) unless File.exist?(File.join(out_dir, SHARE))
+      return slide_paths(out_dir)
+    end
 
     Dir.mktmpdir("notes-slides") do |tmp|
       args = ["pdftoppm", "-jpeg", "-jpegopt", "quality=#{JPEG_QUALITY}",
@@ -57,6 +85,7 @@ module NotesSlides
       pages.each_with_index { |page, i| FileUtils.mv(page, File.join(out_dir, format("%02d.jpg", i + 1))) }
     end
     File.write(File.join(out_dir, STAMP), Digest::SHA256.file(pdf_path).hexdigest)
+    make_share_image(out_dir)
     slide_paths(out_dir)
   end
 
@@ -112,7 +141,8 @@ module NotesSlides
       end
       doc.data["slides"] = slides_for(slug, count, doc.data["title"], alts)
       if count.positive?
-        doc.data["og_image"] = "#{site.config['url']}#{site.config['baseurl']}/assets/img/notes/#{slug}/01.jpg"
+        image = File.exist?(File.join(site.source, "assets", "img", "notes", slug, SHARE)) ? SHARE : "01.jpg"
+        doc.data["og_image"] = "#{site.config['url']}#{site.config['baseurl']}/assets/img/notes/#{slug}/#{image}"
       end
     end
 

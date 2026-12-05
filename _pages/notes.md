@@ -14,6 +14,7 @@ lenses:
   - { key: physics, label: Physics }
   - { key: math, label: Math }
   - { key: ai, label: AI/ML }
+og_image: https://utsav-akhaury.github.io/assets/img/og/notes.jpg
 ---
 
 <style>

@@ -37,7 +37,7 @@ class NotesSlidesTest < Minitest::Test
   end
 
   def jpg_names(dir)
-    Dir.children(dir).select { |f| f.end_with?(".jpg") }.sort
+    Dir.children(dir).select { |f| f.match?(/\A\d+\.jpg\z/) }.sort # slides only, not share.jpg
   end
 
   def require_poppler
@@ -99,6 +99,17 @@ class NotesSlidesTest < Minitest::Test
       assert_equal expected, jpg_names(out)
       assert_equal 1080, width_of(File.join(out, "01.jpg"))
     end
+  end
+
+  def test_render_makes_a_wide_share_image
+    require_poppler
+    pdf = File.join(@tmp, "deck.pdf")
+    out = File.join(@tmp, "out")
+    write_pdf(pdf, pages: 2)
+    NotesSlides.render(pdf, out)
+    share = File.join(out, "share.jpg")
+    assert File.exist?(share), "share.jpg missing"
+    assert_equal "1200x630", IO.popen(["magick", "identify", "-format", "%wx%h", share], &:read)
   end
 
   def test_render_skips_when_up_to_date
