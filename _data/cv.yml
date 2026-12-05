@@ -75,7 +75,7 @@ cv:
         start_date: 2021-05
         end_date: 2021-08
         highlights:
-          - "Developed a new module for gprMax, a widely-used open-source EM simulation platform. Built an automated ML surrogate framework that reproduces computationally-expensive FDTD ground-penetrating radar simulations to high fidelity in near-real-time."
+          - "Developed a new module for gprMax, a widely-used open-source EM simulation platform. Built an automated **ML surrogate** framework that reproduces computationally-expensive FDTD ground-penetrating radar simulations to high fidelity in **near-real-time**."
 
       - company: Observatoire de la Côte d'Azur
         url: https://www.oca.eu/
@@ -84,7 +84,7 @@ cv:
         start_date: 2021-05
         end_date: 2021-08
         highlights:
-          - "Extended the 2D DeepSource algorithm to a novel 3D CNN for point-source detection on the Square Kilometre Array (SKA) Science Data Challenge, with a custom noise-aware loss recovering faint sources from a 1 TB radio datacube."
+          - "Extended the 2D DeepSource algorithm to a **novel 3D CNN** for point-source detection on the Square Kilometre Array (SKA) Science Data Challenge, with a custom noise-aware loss recovering faint sources from a **1 TB** radio datacube."
 
       - company: French Alternative Energies and Atomic Energy Commission (CEA)
         url: https://www.cea.fr/
