@@ -22,33 +22,43 @@ sounds:
   - slide: 4
     file: eq-blur-and-edges.m4a
     label: "A loop, then low-passed (the blur), then high-passed (the edges)"
+    parts: ["Original", "Blur", "Edges"]
   - slide: 5
     file: compression.m4a
     label: "Loud and soft notes, then compressed: pulled closer together"
+    parts: ["Original", "Compressed"]
   - slide: 6
     file: room-reverb.m4a
     label: "A dry clap, then the same clap smeared by a room"
+    parts: ["Dry", "In a room"]
   - slide: 7
     file: saturation.m4a
     label: "A clean tone, softly saturated, then bit-crushed into steps"
+    parts: ["Clean", "Saturated", "Bit-crushed"]
   - slide: 8
     file: chorus.m4a
     label: "A dry synth line, then chorused: wobbling, slightly late copies"
+    parts: ["Dry", "Chorused"]
   - slide: 9
     file: flanger.m4a
     label: "Noise, then drums, through a flanger: notches sweeping"
+    parts: ["Flanged noise", "Flanged drums"]
   - slide: 10
     file: echoes.m4a
     label: "A pluck, then the same pluck with fading echoes"
+    parts: ["Dry", "With echoes"]
   - slide: 11
     file: mid-side.m4a
     label: "A stereo mix, then mid only (centre), then side only (width)"
+    parts: ["Stereo", "Mid only", "Side only"]
   - slide: 12
     file: foldover.m4a
     label: "A rising saw, clean, then with harmonics folding back as fake notes"
+    parts: ["Clean", "Folding back"]
   - slide: 13
     file: four-waveforms.m4a
     label: "Sine, triangle, square, saw"
+    parts: ["Sine", "Triangle", "Square", "Saw"]
 ---
 
 Curiosity about electronic music led me to electronics engineering. From signals, I moved to images: a [PhD in astrophysics](/notes/an-optician-for-the-universe/), training AI to de-blur telescope images. That took me deeper into computer vision.

@@ -20,18 +20,22 @@ sounds:
   - slide: 3
     file: three-classes.m4a
     label: "A piano note (fades), a sung note (wobbles), a snare (a burst)"
+    parts: ["Piano", "Voice", "Snare"]
   - slide: 4
     file: piano-and-bass.m4a
     label: "Piano and bass together: every note is one box"
   - slide: 5
     file: stem-masks.m4a
     label: "A mix, then each stem alone: vocal, drums, bass"
+    parts: ["Mix", "Vocal", "Drums", "Bass"]
   - slide: 6
     file: cross-or-bounce.m4a
     label: "Two scales passing: one timbre (bounce?), then two timbres (cross)"
+    parts: ["One timbre", "Two timbres"]
   - slide: 7
     file: new-key.m4a
     label: "Twinkle in C, then in E: the same shape, moved up"
+    parts: ["In C", "In E"]
 ---
 
 Turn sound into a spectrogram and the big computer vision tasks carry over: classification names the instrument, detection finds every note, segmentation splits the stems and tracking follows each voice.

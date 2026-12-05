@@ -23,7 +23,9 @@ sounds:
   - slide: 6
     file: bit-depth.m4a
     label: "The same notes at 8 levels, then at full 16-bit"
+    parts: ["8 levels", "16-bit"]
   - slide: 8
     file: speech-16k.m4a
     label: "A voice at full quality, then as a 16 kHz speech model hears it"
+    parts: ["Full quality", "16 kHz"]
 ---

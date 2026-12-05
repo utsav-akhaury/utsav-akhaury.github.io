@@ -21,25 +21,32 @@ sounds:
   - slide: 3
     file: waveforms.m4a
     label: "Sine, square, saw"
+    parts: ["Sine", "Square", "Saw"]
   - slide: 4
     file: near-and-far.m4a
     label: "Near, then far: quieter, duller, roomier"
+    parts: ["Near", "Far"]
   - slide: 5
     file: resonance-q.m4a
     label: "A filter sweep at low Q, then with Q turned up"
+    parts: ["Low Q", "High Q"]
   - slide: 6
     file: detune.m4a
     label: "Two tones 3 Hz apart, then a supersaw"
+    parts: ["3 Hz apart", "Supersaw"]
   - slide: 7
     file: doppler-and-leslie.m4a
     label: "A siren driving past, then a spinning Leslie horn"
+    parts: ["Siren passing", "Leslie horn"]
   - slide: 8
     file: plucked-string.m4a
     label: "A plucked string made from a delay loop"
   - slide: 9
     file: drift.m4a
     label: "A steady oscillator, then one that drifts"
+    parts: ["Steady", "Drifting"]
   - slide: 11
     file: chaos-lfo.m4a
     label: "A regular LFO, then a chaotic one that never repeats"
+    parts: ["Regular", "Chaotic"]
 ---

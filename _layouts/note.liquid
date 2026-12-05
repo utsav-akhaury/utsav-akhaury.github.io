@@ -59,19 +59,32 @@ layout: default
     justify-content: center;
     margin: 1rem 0 1.5rem;
   }
-  /* "Hear this" clips: only the active slide's clips show, under the carousel. */
+  /* "Hear this" clips: only the active slide's clips show, under the carousel.
+     Each clip is a group: one button for the whole clip, then a chip per part. */
   .note-sounds {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
     max-width: 540px;
     margin: -0.5rem auto 1.25rem;
   }
   .note-sounds[hidden],
-  .note-sound[hidden],
+  .note-sound-group[hidden],
   .note-sounds-hint[hidden] {
     display: none;
+  }
+  .note-sound-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .note-sound-parts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
   }
   .note-sounds-hint {
     margin: 0;
@@ -95,6 +108,30 @@ layout: default
   .note-sound[aria-pressed='true'] {
     background: var(--global-theme-color);
     color: var(--global-bg-color);
+  }
+  .note-sound-part {
+    padding: 1px 10px;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 999px;
+    background: var(--global-bg-color);
+    color: var(--global-text-color-light);
+    font-size: 0.78em;
+    line-height: 1.5;
+    cursor: pointer;
+  }
+  .note-sound-part:hover,
+  .note-sound-part:focus-visible {
+    border-color: var(--global-theme-color);
+    color: var(--global-theme-color);
+  }
+  .note-sound-part[aria-pressed='true'] {
+    border-color: var(--global-theme-color);
+    background: var(--global-theme-color);
+    color: var(--global-bg-color);
+  }
+  .note-sound-part.note-sound-failed {
+    opacity: 0.6;
+    text-decoration: line-through;
   }
   /* Previous / Next topic links at the bottom of the page. */
   .note-pager {
@@ -194,17 +231,34 @@ layout: default
       <p class="note-sounds-hint" hidden>
         <i class="fa-solid fa-volume-high" aria-hidden="true"></i> This note has sound on {{ page.sound_slides }}.
       </p>
+      {% assign sound_dir = '/assets/audio/notes/' | append: page.slug | append: '/' %}
       {% for clip in page.sounds %}
-        <button
-          type="button"
-          class="note-sound"
-          data-slide="{{ clip.slide }}"
-          data-src="{{ '/assets/audio/notes/' | append: page.slug | append: '/' | append: clip.file | relative_url }}"
-          aria-pressed="false"
-          hidden
-        >
-          <i class="fa-solid fa-volume-high" aria-hidden="true"></i><span>{{ clip.label }}</span>
-        </button>
+        {% assign stem = clip.file | replace: '.m4a', '' %}
+        <div class="note-sound-group" data-slide="{{ clip.slide }}" hidden>
+          <button
+            type="button"
+            class="note-sound"
+            data-src="{{ sound_dir | append: clip.file | relative_url }}"
+            aria-pressed="false"
+          >
+            <i class="fa-solid fa-volume-high" aria-hidden="true"></i><span>{{ clip.label }}</span>
+          </button>
+          {% if clip.parts %}
+            <div class="note-sound-parts" role="group" aria-label="Play one part">
+              {% for part in clip.parts %}
+                <button
+                  type="button"
+                  class="note-sound-part"
+                  data-src="{{ sound_dir | append: stem | append: '.' | append: forloop.index | append: '.m4a' | relative_url }}"
+                  aria-pressed="false"
+                  title="Play just this part"
+                >
+                  {{ part }}
+                </button>
+              {% endfor %}
+            </div>
+          {% endif %}
+        </div>
       {% endfor %}
     </div>
     <script>
@@ -213,7 +267,9 @@ layout: default
         var slides = document.querySelector('swiper-container.note-slides');
         if (!box || !slides) return;
         var hint = box.querySelector('.note-sounds-hint');
-        var buttons = Array.prototype.slice.call(box.querySelectorAll('.note-sound'));
+        var groups = Array.prototype.slice.call(box.querySelectorAll('.note-sound-group'));
+        // The whole-clip buttons and the part chips share one player.
+        var buttons = Array.prototype.slice.call(box.querySelectorAll('button[data-src]'));
         var audio = new Audio();
         audio.preload = 'none';
         var playing = null;
@@ -221,7 +277,7 @@ layout: default
         function setPlaying(button, on) {
           button.setAttribute('aria-pressed', String(on));
           var icon = button.querySelector('i');
-          icon.className = on ? 'fa-solid fa-pause' : 'fa-solid fa-volume-high';
+          if (icon) icon.className = on ? 'fa-solid fa-pause' : 'fa-solid fa-volume-high';
         }
         function stop() {
           audio.pause();
@@ -234,7 +290,9 @@ layout: default
           var b = playing;
           stop();
           if (!b) return;
-          b.querySelector('i').className = 'fa-solid fa-volume-xmark';
+          var icon = b.querySelector('i');
+          if (icon) icon.className = 'fa-solid fa-volume-xmark';
+          b.classList.add('note-sound-failed');
           b.title = "This browser can't play the clip";
         }
         // Show only the clips for the slide on screen (slides are numbered from 1);
@@ -242,9 +300,9 @@ layout: default
         function showSlide(index) {
           stop();
           var any = false;
-          buttons.forEach(function (b) {
-            var on = Number(b.dataset.slide) === index + 1;
-            b.hidden = !on;
+          groups.forEach(function (g) {
+            var on = Number(g.dataset.slide) === index + 1;
+            g.hidden = !on;
             if (on) any = true;
           });
           if (hint) {

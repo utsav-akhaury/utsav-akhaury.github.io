@@ -2,10 +2,12 @@
 """Generate the "Hear this" clips for Notes topics.
 
 Everything is synthesised in plain Python (standard library only), then encoded
-to AAC (.m4a) with macOS's built-in `afconvert`. Speech comes from `say`; the MP3
-demos round-trip through ffmpeg (LAME). Output: assets/audio/notes/<slug>/<name>.m4a.
-The CLIPS table at the bottom is the single list of clips: slide, file, label.
-Run from the repo root:
+to AAC (.m4a) with macOS's built-in `afconvert`. Speech comes from `say` (the US
+English voice in VOICE); the MP3 demos round-trip through ffmpeg (LAME).
+Output: assets/audio/notes/<slug>/<name>.m4a, plus <name>.1.m4a, <name>.2.m4a …
+for the parts of the clip that get their own small buttons ("chips").
+The CLIPS table at the bottom is the single list of clips: slide, file, label and
+part labels. Run from the repo root:
 
     python3 tools/notes_audio.py                    # all clips, in parallel
     python3 tools/notes_audio.py negative-harmony   # one topic (or any clip-name match); several allowed
@@ -14,6 +16,7 @@ Run from the repo root:
 
 import cmath
 import functools
+import glob
 import math
 import os
 import random
@@ -28,9 +31,28 @@ from concurrent.futures import ProcessPoolExecutor
 SR = 44100
 OUT = os.path.join("assets", "audio", "notes")
 TAU = 2 * math.pi
+VOICE = "Samantha"  # standard American English, installed on every Mac
 
 
 # ---------------------------------------------------------------- building blocks
+
+class Seq(list):
+    """Samples that remember the pieces they were joined from (`parts`), so each piece can
+    also be written on its own, for the chips under a clip's button. concat() and chords()
+    make these; gain(), level(), fade() and pad_to() keep them; anything that reshapes the
+    sound (mix, filters, effects) returns a plain list, which has no parts."""
+    parts = ()
+
+
+def _keep(src, out, scale=None):
+    """`out` is `src` with every sample scaled (or padded): carry the parts over."""
+    ps = getattr(src, "parts", ())
+    if not ps:
+        return out
+    out = Seq(out)
+    out.parts = tuple(gain(p, scale) for p in ps) if scale is not None else ps
+    return out
+
 
 def silence(sec):
     return [0.0] * int(SR * sec)
@@ -55,7 +77,7 @@ def mix(*tracks):
 
 
 def gain(x, g):
-    return [v * g for v in x]
+    return _keep(x, [v * g for v in x], g)
 
 
 def rms(x):
@@ -69,11 +91,12 @@ def level(x, target=0.2):
 
 
 def concat(*parts, gap=0.4):
-    out = []
+    out = Seq()
     for i, p in enumerate(parts):
         if i:
             out += silence(gap)
         out += p
+    out.parts = parts
     return out
 
 
@@ -207,19 +230,46 @@ def pluck_env(sec, decay=4.0):
     return [math.exp(-decay * i / SR) for i in range(int(SR * sec))]
 
 
-def finish(x, rms_db=-18.0, peak_db=-1.0):
-    """Normalise a whole clip: aim for a common loudness without clipping."""
-    if isinstance(x, tuple):  # stereo (L, R): one gain for both channels
+def clip_gain(x, rms_db=-18.0, peak_db=-1.0):
+    """The gain that brings a whole clip to a common loudness without clipping. Stereo
+    (L, R) gets one gain for both channels."""
+    chans = x if isinstance(x, tuple) else (x,)
+    n = max(len(c) for c in chans)
+    r = math.sqrt(sum(v * v for c in chans for v in c) / (len(chans) * max(1, n)))
+    p = max(max(map(abs, c)) for c in chans) or 1.0
+    return min(10 ** (rms_db / 20) / r if r else 1.0, 10 ** (peak_db / 20) / p)
+
+
+def finish(x):
+    """Normalise a whole clip (see clip_gain) and soften its two ends."""
+    g = clip_gain(x)
+    if isinstance(x, tuple):
         n = max(len(x[0]), len(x[1]))
-        L, R = (c + [0.0] * (n - len(c)) for c in x)
-        r = math.sqrt((sum(v * v for v in L) + sum(v * v for v in R)) / (2 * max(1, n)))
-        p = max(max(map(abs, L)), max(map(abs, R))) or 1.0
-        g = min(10 ** (rms_db / 20) / r if r else 1.0, 10 ** (peak_db / 20) / p)
-        return (fade(gain(L, g), 10), fade(gain(R, g), 10))
-    r = rms(x)
-    p = max(abs(v) for v in x) or 1.0
-    g = min(10 ** (rms_db / 20) / r if r else 1.0, 10 ** (peak_db / 20) / p)
-    return fade(gain(x, g), 10)
+        return tuple(fade([v * g for v in c] + [0.0] * (n - len(c)), 10) for c in x)
+    return fade([v * g for v in x], 10)
+
+
+def finish_part(x, g, peak_db=-1.0, floor_db=-70.0):
+    """One chip's clip: the same gain the part has inside the whole clip, a breath of
+    silence first, trailing silence trimmed, a short fade at the end."""
+    chans = list(x) if isinstance(x, tuple) else [x]
+    n = max(len(c) for c in chans)
+    chans = [silence(0.02) + [v * g for v in c] + [0.0] * (n - len(c)) for c in chans]
+    p = max(max(map(abs, c)) for c in chans) or 1.0
+    if p > 10 ** (peak_db / 20):  # notes that overlap in the whole clip can partly cancel there
+        chans = [gain(c, 10 ** (peak_db / 20) / p) for c in chans]
+    floor, m = 10 ** (floor_db / 20), len(chans[0])
+    last = next((i for i in range(m - 1, -1, -1) if any(abs(c[i]) > floor for c in chans)), m - 1)
+    end = min(m, last + int(SR * 0.15))
+    chans = [fade_out(c[:end], 10) for c in chans]
+    return tuple(chans) if isinstance(x, tuple) else chans[0]
+
+
+def fade_out(x, ms=10):
+    k = min(int(SR * ms / 1000), len(x) // 2)
+    for i in range(k):
+        x[-1 - i] *= i / k
+    return x
 
 
 def read_wav(path):
@@ -256,8 +306,7 @@ def write_m4a(x, path):
 
 
 # ------------------------------------------------------------ more building blocks
-# Added for the rest of the topics. The functions above are unchanged, so the
-# first 17 clips still render exactly as before.
+# Added for the rest of the topics.
 
 def white(sec, seed=1, amp=1.0):
     rnd = random.Random(seed)
@@ -277,7 +326,8 @@ def place(track, clip, t, g=1.0):
 
 def pad_to(x, sec):
     n = int(round(SR * sec))
-    return x[:n] + [0.0] * max(0, n - len(x))
+    out = x[:n] + [0.0] * max(0, n - len(x))
+    return _keep(x, out) if n >= len(x) else out  # cutting it short would cut the last part
 
 
 def trim(x, floor=0.003):
@@ -534,10 +584,10 @@ def scramble_phase(x, seed=8):
 
 
 def speak(text, rate=None):
-    """Speech from macOS `say`, trimmed of silence at both ends."""
+    """Speech from macOS `say` in VOICE, trimmed of silence at both ends."""
     with tempfile.TemporaryDirectory() as tmp:
         aiff, wav = os.path.join(tmp, "v.aiff"), os.path.join(tmp, "v.wav")
-        cmd = ["say", "-o", aiff] + (["-r", str(rate)] if rate else [])
+        cmd = ["say", "-v", VOICE, "-o", aiff] + (["-r", str(rate)] if rate else [])
         subprocess.run(cmd + [text], check=True)
         subprocess.run(["afconvert", "-f", "WAVE", "-d", f"LEI16@{SR}", "-c", "1", aiff, wav], check=True)
         return trim(read_wav(wav))
@@ -603,7 +653,7 @@ def slevel(pair, target=0.2):
 
 
 def sfade(pair, ms=15):
-    return (fade(list(pair[0]), ms), fade(list(pair[1]), ms))
+    return tuple(_keep(c, fade(list(c), ms)) for c in pair)
 
 
 def reverb2(x, wet=0.35, room=0.84, damp=0.3, tail=1.6):
@@ -908,11 +958,13 @@ def chord(names, dur, vel=0.6, roll=0.012):
 def chords(*steps, vel=0.6):
     """('G2 F3 B3 D4', 1.4), ('C3 E3 G3 C4', 2.2), … played back to back.
     A step may carry its own loudness: ('C3 E3 G3', 2.0, 0.8)."""
-    out, t = [], 0.0
+    out, t, pieces = Seq(), 0.0, []
     for step in steps:
         names, dur = step[0], step[1]
-        place(out, chord(names, dur, step[2] if len(step) > 2 else vel), t)
+        pieces.append(chord(names, dur, step[2] if len(step) > 2 else vel))
+        place(out, pieces[-1], t)
         t += dur
+    out.parts = tuple(pieces)  # each chord with its natural ring-out
     return out
 
 
@@ -1059,7 +1111,7 @@ def sr_speech():
         full = os.path.join(tmp, "full.wav")
         low = os.path.join(tmp, "low.wav")
         back = os.path.join(tmp, "back.wav")
-        subprocess.run(["say", "-o", aiff, text], check=True)
+        subprocess.run(["say", "-v", VOICE, "-o", aiff, text], check=True)
         subprocess.run(["afconvert", "-f", "WAVE", "-d", f"LEI16@{SR}", "-c", "1", aiff, full], check=True)
         subprocess.run(["afconvert", "-f", "WAVE", "-d", "LEI16@16000", "-c", "1", full, low], check=True)
         subprocess.run(["afconvert", "-f", "WAVE", "-d", f"LEI16@{SR}", "-c", "1", low, back], check=True)
@@ -1469,11 +1521,9 @@ def ai_bands():
     m = m + m
     centres = (120, 300, 750, 1800, 4200, 9000)
     seg = int(SR * 0.95)
-    out = []
-    for k, fc in enumerate(centres):
-        band = bp(bp(m, fc, 1.4), fc, 1.4)
-        out += level(fade(band[k * seg:(k + 1) * seg], 20))
-    return fade(out + level(fade(m[len(centres) * seg:], 20)), 20)
+    pieces = [level(fade(bp(bp(m, fc, 1.4), fc, 1.4)[k * seg:(k + 1) * seg], 20)) for k, fc in enumerate(centres)]
+    pieces.append(level(fade(m[len(centres) * seg:], 20)))
+    return fade(concat(*pieces, gap=0), 20)  # back to back: each band takes over where the last stopped
 
 
 # --------------------------------------------------- Diffusion models are filter sweeps
@@ -1726,7 +1776,7 @@ def ms_eq_match():
 def ms_normalise():
     tracks = [fade(mixdown(song(v, 112))[: int(SR * 2.1)]) for v in (0, 1, 2)]
     uneven = [level(t, 0.2 * 10 ** (db / 20)) for t, db in zip(tracks, (-14, 0, -8))]
-    return concat(*uneven, *[level(t, 0.2) for t in tracks], gap=0.3)
+    return concat(concat(*uneven, gap=0.3), concat(*[level(t, 0.2) for t in tracks], gap=0.3), gap=0.3)
 
 
 def ms_dither():
@@ -2154,8 +2204,9 @@ def ng_twins():
 
 
 def ng_progression():
-    return chords((HOME, 0.95), ("A2 A3 C4 E4", 0.95), ("F2 A3 C4 F4", 0.95), ("G2 G3 B3 D4", 1.2),
-                  ("C3 G3 C4 Eb4", 0.95), ("Eb3 G3 Bb3 Eb4", 0.95), ("G2 G3 Bb3 D4", 0.95), ("F2 Ab3 C4 F4", 1.2), (HOME, 2.2))
+    major = chords((HOME, 0.95), ("A2 A3 C4 E4", 0.95), ("F2 A3 C4 F4", 0.95), ("G2 G3 B3 D4", 1.2))
+    mirrored = chords(("C3 G3 C4 Eb4", 0.95), ("Eb3 G3 Bb3 Eb4", 0.95), ("G2 G3 Bb3 D4", 0.95), ("F2 Ab3 C4 F4", 1.2), (HOME, 2.2))
+    return concat(major, mirrored, gap=0.0)  # the G rings out, then the mirror image begins
 
 
 # --------------------------------------------------------------------------------- Two mirrors
@@ -2375,218 +2426,366 @@ def lv_tritone():
 
 # ------------------------------------------------------------------------- the clips
 
-# topic slug → [(slide, file name, generator, label shown on the button)]
+# topic slug → [(slide, file name, generator, label shown on the button, part labels)]
+# Part labels name the pieces the clip is joined from, in order (see Seq); each becomes a
+# chip that plays just that piece. None skips a piece (e.g. a repeat). Clips that are one
+# continuous sound have no part labels.
 CLIPS = {
     "how-sound-taught-me-pixels": [
-        (4, "eq-blur-and-edges", px_eq, "A loop, then low-passed (the blur), then high-passed (the edges)"),
-        (5, "compression", px_compression, "Loud and soft notes, then compressed: pulled closer together"),
-        (6, "room-reverb", px_reverb, "A dry clap, then the same clap smeared by a room"),
-        (7, "saturation", px_saturation, "A clean tone, softly saturated, then bit-crushed into steps"),
-        (8, "chorus", px_chorus, "A dry synth line, then chorused: wobbling, slightly late copies"),
-        (9, "flanger", px_flanger, "Noise, then drums, through a flanger: notches sweeping"),
-        (10, "echoes", px_echoes, "A pluck, then the same pluck with fading echoes"),
-        (11, "mid-side", px_mid_side, "A stereo mix, then mid only (centre), then side only (width)"),
-        (12, "foldover", px_foldover, "A rising saw, clean, then with harmonics folding back as fake notes"),
-        (13, "four-waveforms", px_waveforms, "Sine, triangle, square, saw"),
+        (4, "eq-blur-and-edges", px_eq, "A loop, then low-passed (the blur), then high-passed (the edges)",
+         ("Original", "Blur", "Edges")),
+        (5, "compression", px_compression, "Loud and soft notes, then compressed: pulled closer together",
+         ("Original", "Compressed")),
+        (6, "room-reverb", px_reverb, "A dry clap, then the same clap smeared by a room",
+         ("Dry", "In a room")),
+        (7, "saturation", px_saturation, "A clean tone, softly saturated, then bit-crushed into steps",
+         ("Clean", "Saturated", "Bit-crushed")),
+        (8, "chorus", px_chorus, "A dry synth line, then chorused: wobbling, slightly late copies",
+         ("Dry", "Chorused")),
+        (9, "flanger", px_flanger, "Noise, then drums, through a flanger: notches sweeping",
+         ("Flanged noise", "Flanged drums")),
+        (10, "echoes", px_echoes, "A pluck, then the same pluck with fading echoes",
+         ("Dry", "With echoes")),
+        (11, "mid-side", px_mid_side, "A stereo mix, then mid only (centre), then side only (width)",
+         ("Stereo", "Mid only", "Side only")),
+        (12, "foldover", px_foldover, "A rising saw, clean, then with harmonics folding back as fake notes",
+         ("Clean", "Folding back")),
+        (13, "four-waveforms", px_waveforms, "Sine, triangle, square, saw",
+         ("Sine", "Triangle", "Square", "Saw")),
     ],
     "if-astrophysicists-built-guitar-pedals": [
-        (3, "held-and-plucked", ped_held_and_plucked, "One note held like a lead, then plucked: a slow fade vs a fast one"),
-        (4, "tape-slowdown", ped_tape_slowdown, "A phrase, then slowed like tape: longer and lower"),
-        (5, "pulsar-and-gate", ped_pulsar_gate, "Ticks at the Crab pulsar’s rate (30 a second), then a trance-gated pad"),
+        (3, "held-and-plucked", ped_held_and_plucked, "One note held like a lead, then plucked: a slow fade vs a fast one",
+         ("Held", "Plucked")),
+        (4, "tape-slowdown", ped_tape_slowdown, "A phrase, then slowed like tape: longer and lower",
+         ("Normal", "Slowed")),
+        (5, "pulsar-and-gate", ped_pulsar_gate, "Ticks at the Crab pulsar’s rate (30 a second), then a trance-gated pad",
+         ("Pulsar ticks", "Gated pad")),
         (6, "tape-stop", ped_tape_stop, "A beat, then a tape stop: slowing and sinking to a halt"),
-        (7, "chirp-and-riser", ped_chirp_riser, "A merger chirp (a model, two octaves up), then a riser into a hit"),
-        (8, "light-echo", ped_light_echo, "One hit, then the same hit with a long reverb tail"),
-        (9, "multi-tap", ped_multitap, "A note, then a multi-tap delay: copies at set gaps and levels"),
+        (7, "chirp-and-riser", ped_chirp_riser, "A merger chirp (a model, two octaves up), then a riser into a hit",
+         ("Merger chirps", "Riser and hit")),
+        (8, "light-echo", ped_light_echo, "One hit, then the same hit with a long reverb tail",
+         ("Dry hit", "Long tail")),
+        (9, "multi-tap", ped_multitap, "A note, then a multi-tap delay: copies at set gaps and levels",
+         ("One note", "Multi-tap")),
         (10, "microlensing-swell", ped_microlensing, "A pad swelling in the shape of a microlensing light curve"),
-        (11, "dispersion-and-spring", ped_dispersion_spring, "A click, then dispersed into a falling sweep, then a spring reverb"),
-        (12, "resonators", ped_resonators, "Noise bursts, then the same bursts through resonators tuned to C, E, G"),
-        (13, "de-reverb", ped_de_reverb, "A clap in a big room, then de-reverbed: just the dry clap"),
+        (11, "dispersion-and-spring", ped_dispersion_spring, "A click, then dispersed into a falling sweep, then a spring reverb",
+         ("Click", "Dispersed", "Spring reverb")),
+        (12, "resonators", ped_resonators, "Noise bursts, then the same bursts through resonators tuned to C, E, G",
+         ("Noise bursts", "Resonators")),
+        (13, "de-reverb", ped_de_reverb, "A clap in a big room, then de-reverbed: just the dry clap",
+         ("Big room", "De-reverbed")),
     ],
     "physics-did-it-first": [
-        (3, "waveforms", phys_waveforms, "Sine, square, saw"),
-        (4, "near-and-far", phys_distance, "Near, then far: quieter, duller, roomier"),
-        (5, "resonance-q", phys_resonance, "A filter sweep at low Q, then with Q turned up"),
-        (6, "detune", phys_detune, "Two tones 3 Hz apart, then a supersaw"),
-        (7, "doppler-and-leslie", phys_doppler, "A siren driving past, then a spinning Leslie horn"),
+        (3, "waveforms", phys_waveforms, "Sine, square, saw",
+         ("Sine", "Square", "Saw")),
+        (4, "near-and-far", phys_distance, "Near, then far: quieter, duller, roomier",
+         ("Near", "Far")),
+        (5, "resonance-q", phys_resonance, "A filter sweep at low Q, then with Q turned up",
+         ("Low Q", "High Q")),
+        (6, "detune", phys_detune, "Two tones 3 Hz apart, then a supersaw",
+         ("3 Hz apart", "Supersaw")),
+        (7, "doppler-and-leslie", phys_doppler, "A siren driving past, then a spinning Leslie horn",
+         ("Siren passing", "Leslie horn")),
         (8, "plucked-string", phys_karplus, "A plucked string made from a delay loop"),
-        (9, "drift", phys_drift, "A steady oscillator, then one that drifts"),
-        (11, "chaos-lfo", phys_chaos_lfo, "A regular LFO, then a chaotic one that never repeats"),
+        (9, "drift", phys_drift, "A steady oscillator, then one that drifts",
+         ("Steady", "Drifting")),
+        (11, "chaos-lfo", phys_chaos_lfo, "A regular LFO, then a chaotic one that never repeats",
+         ("Regular", "Chaotic")),
     ],
     "how-music-taught-me-gradient-descent": [
-        (2, "home", gd_home, "The C major chord: home"),
-        (3, "distance-from-home", gd_distance, "C, Am, F, then G7: each a step further from home"),
-        (5, "deceptive-cadence", gd_deceptive, "C, G7, then Am: it rests, but not at home"),
-        (6, "saddle-point", gd_saddle, "Ddim7 tipping four ways: to C, E flat, G flat, then A"),
-        (7, "global-minimum", gd_global, "C, G7, then C: B rises to C and F falls to E"),
-        (8, "mirror-paths", gd_mirror, "G7 to C, then its mirror, Fm6, to C"),
-        (9, "three-slopes", gd_three_slopes, "G7, Fm6, then B flat, each landing on C"),
-        (11, "small-and-tall-hill", gd_hills, "A small hill (C, G, C), then a tall one that lands harder"),
+        (2, "home", gd_home, "The C major chord: home",
+         ("One by one", "As a chord")),
+        (3, "distance-from-home", gd_distance, "C, Am, F, then G7: each a step further from home",
+         ("C", "Am", "F", "G7")),
+        (5, "deceptive-cadence", gd_deceptive, "C, G7, then Am: it rests, but not at home",
+         ("C", "G7", "Am")),
+        (6, "saddle-point", gd_saddle, "Ddim7 tipping four ways: to C, E flat, G flat, then A",
+         ("To C", "To E flat", "To G flat", "To A")),
+        (7, "global-minimum", gd_global, "C, G7, then C: B rises to C and F falls to E",
+         ("C", "G7", "C")),
+        (8, "mirror-paths", gd_mirror, "G7 to C, then its mirror, Fm6, to C",
+         ("G7 to C", "Fm6 to C")),
+        (9, "three-slopes", gd_three_slopes, "G7, Fm6, then B flat, each landing on C",
+         ("G7 to C", "Fm6 to C", "B flat to C")),
+        (11, "small-and-tall-hill", gd_hills, "A small hill (C, G, C), then a tall one that lands harder",
+         ("Small hill", "Tall hill")),
     ],
     "how-jazz-taught-me-multi-resolution-analysis": [
-        (4, "skeleton-then-jazz", jz_skeleton, "The plain chords, then the jazz version of the same path"),
-        (5, "inside-and-outside", jz_colours, "G13 to C (colours from the key), then G7alt to C (from outside)"),
-        (6, "two-five-one", jz_two_five_one, "Dm7, G7, Cmaj7: the ii-V-I"),
-        (7, "circle-of-fifths", jz_circle, "E7, A7, D7, G7, then C: down the circle of fifths"),
-        (8, "zoomed-out", jz_zoom_out, "The busy version, then zoomed out: just the roots walking home"),
+        (4, "skeleton-then-jazz", jz_skeleton, "The plain chords, then the jazz version of the same path",
+         ("Plain", "Jazz")),
+        (5, "inside-and-outside", jz_colours, "G13 to C (colours from the key), then G7alt to C (from outside)",
+         ("G13 to C", "G7alt to C")),
+        (6, "two-five-one", jz_two_five_one, "Dm7, G7, Cmaj7: the ii-V-I",
+         ("Dm7", "G7", "Cmaj7")),
+        (7, "circle-of-fifths", jz_circle, "E7, A7, D7, G7, then C: down the circle of fifths",
+         ("E7", "A7", "D7", "G7", "C")),
+        (8, "zoomed-out", jz_zoom_out, "The busy version, then zoomed out: just the roots walking home",
+         ("Busy", "Zoomed out")),
     ],
     "attention-is-all-your-bass-needs": [
-        (2, "sidechain-pump", at_pump, "Kick and bass, then with sidechain ducking: the bass pumps"),
-        (3, "kick-and-bass-overlap", at_overlap, "A kick, a bass, then both crowding the same lows (headphones help)"),
-        (4, "gate-dimmer", at_gate, "A pad, then multiplied by a gate that opens and closes"),
+        (2, "sidechain-pump", at_pump, "Kick and bass, then with sidechain ducking: the bass pumps",
+         ("No ducking", "Pumping")),
+        (3, "kick-and-bass-overlap", at_overlap, "A kick, a bass, then both crowding the same lows (headphones help)",
+         ("Kick", "Bass", "Both")),
+        (4, "gate-dimmer", at_gate, "A pad, then multiplied by a gate that opens and closes",
+         ("Pad", "Gated")),
         (5, "voice-ducking", at_voice_duck, "Music that ducks while a voice speaks, then comes back"),
-        (6, "multiband-ducking", at_multiband, "The whole mix ducking, then only its low band (highs stay put)"),
+        (6, "multiband-ducking", at_multiband, "The whole mix ducking, then only its low band (highs stay put)",
+         ("Whole mix", "Low band only")),
     ],
     "your-ai-audio-tools-have-image-twins": [
-        (3, "stems", ai_stems, "A mix, then pulled apart: the drums alone, then the rest"),
-        (4, "spectral-repair", ai_repair, "A voice with a cough-like burst over it, then repaired"),
+        (3, "stems", ai_stems, "A mix, then pulled apart: the drums alone, then the rest",
+         ("Mix", "Drums", "The rest")),
+        (4, "spectral-repair", ai_repair, "A voice with a cough-like burst over it, then repaired",
+         ("With the burst", "Repaired")),
         (5, "noise-to-tone", ai_noise_to_tone, "Noise, filtered tighter and tighter until a pitch emerges"),
-        (6, "restored-highs", ai_restore_highs, "A track missing its highs, then with them restored"),
-        (7, "tape-vs-stretch", ai_stretch, "A phrase, slowed like tape (lower), then time-stretched (same pitch)"),
-        (8, "voice-to-violin", ai_timbre, "One melody sung ‘ah’, then played as a violin"),
-        (9, "one-band-at-a-time", ai_bands, "A loop through one band at a time, low to high, then all of it"),
+        (6, "restored-highs", ai_restore_highs, "A track missing its highs, then with them restored",
+         ("Missing highs", "Restored")),
+        (7, "tape-vs-stretch", ai_stretch, "A phrase, slowed like tape (lower), then time-stretched (same pitch)",
+         ("Original", "Slowed like tape", "Time-stretched")),
+        (8, "voice-to-violin", ai_timbre, "One melody sung ‘ah’, then played as a violin",
+         ("Sung", "Violin")),
+        (9, "one-band-at-a-time", ai_bands, "A loop through one band at a time, low to high, then all of it",
+         ("120 Hz", "300 Hz", "750 Hz", "1.8 kHz", "4.2 kHz", "9 kHz", "All of it")),
     ],
     "diffusion-models-are-filter-sweeps": [
         (2, "white-noise", df_white, "White noise: every frequency at the same strength"),
-        (3, "filter-denoise", df_denoise, "A melody under hiss, then low-passed: most of the hiss is gone"),
+        (3, "filter-denoise", df_denoise, "A melody under hiss, then low-passed: most of the hiss is gone",
+         ("Under hiss", "Low-passed")),
         (4, "opening-sweep", df_sweep, "A chord behind a filter that opens: from blur to full detail"),
-        (5, "envelope-schedules", df_envelopes, "One note, three filter envelopes: fast, medium, slow"),
-        (6, "three-seeds", df_seeds, "One patch, three random seeds: three different hits"),
-        (7, "three-patches", df_patches, "One noise source, three patches: wind, surf, then hi-hats"),
+        (5, "envelope-schedules", df_envelopes, "One note, three filter envelopes: fast, medium, slow",
+         ("Fast", "Medium", "Slow")),
+        (6, "three-seeds", df_seeds, "One patch, three random seeds: three different hits",
+         ("Seed 1", "Seed 2", "Seed 3")),
+        (7, "three-patches", df_patches, "One noise source, three patches: wind, surf, then hi-hats",
+         ("Wind", "Surf", "Hi-hats")),
         (8, "noise-to-melody", df_denoise_steps, "Pure noise, denoised step by step until a melody appears"),
     ],
     "music-through-computer-vision": [
         (2, "twinkle", cv_twinkle, "Twinkle Twinkle, the tune drawn in the spectrogram"),
-        (3, "three-classes", cv_classes, "A piano note (fades), a sung note (wobbles), a snare (a burst)"),
+        (3, "three-classes", cv_classes, "A piano note (fades), a sung note (wobbles), a snare (a burst)",
+         ("Piano", "Voice", "Snare")),
         (4, "piano-and-bass", cv_piano_bass, "Piano and bass together: every note is one box"),
-        (5, "stem-masks", cv_masks, "A mix, then each stem alone: vocal, drums, bass"),
-        (6, "cross-or-bounce", cv_cross, "Two scales passing: one timbre (bounce?), then two timbres (cross)"),
-        (7, "new-key", cv_transpose, "Twinkle in C, then in E: the same shape, moved up"),
+        (5, "stem-masks", cv_masks, "A mix, then each stem alone: vocal, drums, bass",
+         ("Mix", "Vocal", "Drums", "Bass")),
+        (6, "cross-or-bounce", cv_cross, "Two scales passing: one timbre (bounce?), then two timbres (cross)",
+         ("One timbre", "Two timbres")),
+        (7, "new-key", cv_transpose, "Twinkle in C, then in E: the same shape, moved up",
+         ("In C", "In E")),
     ],
     "sample-rate-is-resolution": [
         (4, "aliasing-sweep", sr_aliasing, "A rising tone recorded at 8 kHz: past 4 kHz it folds back down"),
         (5, "filtered-sweep", sr_filtered, "Filtered first: past 4 kHz it simply fades out"),
-        (6, "bit-depth", sr_bit_depth, "The same notes at 8 levels, then at full 16-bit"),
-        (8, "speech-16k", sr_speech, "A voice at full quality, then as a 16 kHz speech model hears it"),
+        (6, "bit-depth", sr_bit_depth, "The same notes at 8 levels, then at full 16-bit",
+         ("8 levels", "16-bit")),
+        (8, "speech-16k", sr_speech, "A voice at full quality, then as a 16 kHz speech model hears it",
+         ("Full quality", "16 kHz")),
     ],
     "every-mix-is-a-3d-scene": [
-        (2, "ear-delay", sc_ear_delay, "Clicks reaching the left ear 0.66 ms early, then the right (headphones)"),
-        (3, "panning", sc_panning, "Guitar left, vocal centre, keys right, then all three"),
-        (4, "near-and-far", sc_distance, "A voice near, then far: quieter, duller, more room"),
-        (6, "moving-sound", sc_moving, "One sound moving left to right, then away into the distance"),
+        (2, "ear-delay", sc_ear_delay, "Clicks reaching the left ear 0.66 ms early, then the right (headphones)",
+         ("Left first", "Right first")),
+        (3, "panning", sc_panning, "Guitar left, vocal centre, keys right, then all three",
+         ("Guitar", "Vocal", "Keys", "All three")),
+        (4, "near-and-far", sc_distance, "A voice near, then far: quieter, duller, more room",
+         ("Near", "Far")),
+        (6, "moving-sound", sc_moving, "One sound moving left to right, then away into the distance",
+         ("Left to right", "Into the distance")),
         (7, "staged-mix", sc_staged, "A mix in depth: vocal close, drums and keys behind, pad far back"),
     ],
     "mastering-is-photo-editing": [
-        (2, "compression", ms_compression, "A quiet bar and a loud one, then compressed: closer together"),
-        (3, "clipping", ms_clipping, "A clean loop, then clipped flat at 0 dBFS: harsh and crunchy"),
-        (4, "eq-matching", ms_eq_match, "Three tracks: dark, harsh, boomy, then EQ’d to match"),
-        (5, "normalisation", ms_normalise, "Three tracks at uneven loudness, then normalised to one level"),
-        (6, "dither", ms_dither, "A fading note cut to a few levels: gritty steps, then dithered"),
-        (7, "squashed-master", ms_squash, "A punchy mix, then squashed loud: the hits lose their snap"),
+        (2, "compression", ms_compression, "A quiet bar and a loud one, then compressed: closer together",
+         ("Original", "Compressed")),
+        (3, "clipping", ms_clipping, "A clean loop, then clipped flat at 0 dBFS: harsh and crunchy",
+         ("Clean", "Clipped")),
+        (4, "eq-matching", ms_eq_match, "Three tracks: dark, harsh, boomy, then EQ’d to match",
+         ("Dark", "Harsh", "Boomy", "Dark, EQ’d", "Harsh, EQ’d", "Boomy, EQ’d")),
+        (5, "normalisation", ms_normalise, "Three tracks at uneven loudness, then normalised to one level",
+         ("Uneven", "Normalised")),
+        (6, "dither", ms_dither, "A fading note cut to a few levels: gritty steps, then dithered",
+         ("Steps", "Dithered")),
+        (7, "squashed-master", ms_squash, "A punchy mix, then squashed loud: the hits lose their snap",
+         ("Punchy", "Squashed")),
     ],
     "how-mp3-taught-me-jpeg": [
-        (2, "mp3-quality", mp_quality, "A loop, then a good MP3 (sounds the same), then a tiny one (doesn’t)"),
+        (2, "mp3-quality", mp_quality, "A loop, then a good MP3 (sounds the same), then a tiny one (doesn’t)",
+         ("Original", "Good MP3", "Tiny MP3")),
         (3, "built-from-frequencies", mp_build_up, "A tone built up from its frequencies, one at a time"),
-        (4, "flac-residual", mp_residual, "A loop, then only the prediction errors FLAC stores (turned up)"),
-        (5, "pre-echo", mp_pre_echo, "Sharp hits, then squeezed MP3-style: noise smears in before each hit"),
-        (6, "14-bands", mp_bands14, "A voice, then rebuilt from just 14 band levels"),
-        (7, "masking", mp_masking, "A soft beep, then the same beep under a loud sound: it vanishes"),
-        (8, "dither", mp_dither_steps, "A tone at a few levels: gritty steps, then dithered: smooth hiss"),
-        (9, "scrambled-phase", mp_phase, "A drum loop, then the same frequencies with scrambled phase: a wash"),
+        (4, "flac-residual", mp_residual, "A loop, then only the prediction errors FLAC stores (turned up)",
+         ("Original", "Prediction errors")),
+        (5, "pre-echo", mp_pre_echo, "Sharp hits, then squeezed MP3-style: noise smears in before each hit",
+         ("Original", "Squeezed")),
+        (6, "14-bands", mp_bands14, "A voice, then rebuilt from just 14 band levels",
+         ("Voice", "14 bands")),
+        (7, "masking", mp_masking, "A soft beep, then the same beep under a loud sound: it vanishes",
+         ("Beep alone", "Under the noise")),
+        (8, "dither", mp_dither_steps, "A tone at a few levels: gritty steps, then dithered: smooth hiss",
+         ("Steps", "Dithered")),
+        (9, "scrambled-phase", mp_phase, "A drum loop, then the same frequencies with scrambled phase: a wash",
+         ("Drums", "Scrambled phase")),
     ],
     "your-favourite-edm-is-full-of-beats": [
-        (3, "beats-440-444", edm_beats, "440 Hz, then 444 Hz, then both: 4 pulses a second"),
-        (4, "supersaw", edm_supersaw, "One saw wave, then seven detuned saws"),
-        (5, "detune-octaves", edm_detune_octaves, "The same 10-cent detune at A2, A3, A4, A5: the pulse speeds up"),
-        (7, "kick-and-bass", edm_kick_bass, "Kick and bass 3 Hz apart, then in tune (headphones help)"),
-        (8, "tempered-fifth", edm_piano_fifth, "A piano’s fifth (slow beat), then a pure fifth (still)"),
+        (3, "beats-440-444", edm_beats, "440 Hz, then 444 Hz, then both: 4 pulses a second",
+         ("440 Hz", "444 Hz", "Both")),
+        (4, "supersaw", edm_supersaw, "One saw wave, then seven detuned saws",
+         ("One saw", "Seven saws")),
+        (5, "detune-octaves", edm_detune_octaves, "The same 10-cent detune at A2, A3, A4, A5: the pulse speeds up",
+         ("A2", "A3", "A4", "A5")),
+        (7, "kick-and-bass", edm_kick_bass, "Kick and bass 3 Hz apart, then in tune (headphones help)",
+         ("3 Hz apart", "In tune")),
+        (8, "tempered-fifth", edm_piano_fifth, "A piano’s fifth (slow beat), then a pure fifth (still)",
+         ("Piano fifth", "Pure fifth")),
     ],
     "the-vocoder-started-as-a-phone-trick": [
-        (2, "synth-talks", vc_synth_talks, "A voice, a synth chord, then the chord speaking the voice’s words"),
-        (3, "ten-bands", vc_phone_line, "A voice, then rebuilt from 10 band levels on a buzz"),
+        (2, "synth-talks", vc_synth_talks, "A voice, a synth chord, then the chord speaking the voice’s words",
+         ("Voice", "Synth chord", "Vocoded")),
+        (3, "ten-bands", vc_phone_line, "A voice, then rebuilt from 10 band levels on a buzz",
+         ("Voice", "10 bands")),
         (4, "voder-vowels", vc_voder, "A Voder-style buzz: band levels set by hand into vowels"),
         (10, "vocoder", vc_robot, "Vocoder: a voice’s band levels on a synth chord"),
         (10, "talk-box", vc_talkbox, "Talk box: a synth shaped by a moving mouth"),
-        (10, "auto-tune", vc_autotune, "A sung line, then hard Auto-Tune snapping it to the notes"),
+        (10, "auto-tune", vc_autotune, "A sung line, then hard Auto-Tune snapping it to the notes",
+         ("Natural", "Auto-Tuned")),
     ],
     "the-universe-plays-in-tune": [
         (2, "kepler-orbit", un_kepler, "An elliptical orbit as pitch: highest when fast, near the Sun"),
-        (3, "string-ratios", un_string, "1×, 2× and 3× a string’s note, then 2:1 (octave) and 3:2 (fifth)"),
-        (4, "jupiter-moons", un_jupiter, "Io, Europa, Ganymede as beats, then as notes: near-perfect octaves"),
-        (5, "neptune-pluto", un_neptune_pluto, "Pluto, then Neptune, sped up into notes, then together: a fifth"),
+        (3, "string-ratios", un_string, "1×, 2× and 3× a string’s note, then 2:1 (octave) and 3:2 (fifth)",
+         ("1×", "2×", "3×", "2:1 octave", "3:2 fifth")),
+        (4, "jupiter-moons", un_jupiter, "Io, Europa, Ganymede as beats, then as notes: near-perfect octaves",
+         ("As beats", "As notes")),
+        (5, "neptune-pluto", un_neptune_pluto, "Pluto, then Neptune, sped up into notes, then together: a fifth",
+         ("Pluto", "Neptune", "Together")),
         (6, "trappist-1", un_trappist, "TRAPPIST-1’s seven planets as notes, added from the outermost in"),
         (7, "three-against-two", un_polyrhythm, "Neptune’s 3 against Pluto’s 2: two drums meeting on beat one"),
         (8, "first-chord", un_first_chord, "A low note, then tones near 2× and 3× join: the first chord"),
-        (9, "ratios-realign", un_ratios, "2:1, 3:2, then 8:5 as rhythms: they realign every 2, 3 and 8 beats"),
+        (9, "ratios-realign", un_ratios, "2:1, 3:2, then 8:5 as rhythms: they realign every 2, 3 and 8 beats",
+         ("2:1", "3:2", "8:5")),
     ],
     "8-flavours-of-major-and-minor": [
-        (2, "major-then-minor", hm_major_minor, "C major, then with the 3rd, 6th and 7th flattened: C minor"),
-        (4, "four-majors", hm_four_majors, "The 4 majors: major, Mixolydian, harmonic major, melodic major"),
-        (4, "four-minors", hm_four_minors, "The 4 minors: melodic minor, Dorian, harmonic minor, natural minor"),
-        (5, "one-switch-walk", hm_one_switch, "Major, Mixolydian, Dorian, natural minor: one note changes each time"),
-        (6, "opposite-corners", hm_twins, "Twins: major and natural minor, melodic minor and melodic major"),
-        (7, "modulate", hm_modulate, "Major to harmonic major, then minor to melodic major to Mixolydian"),
+        (2, "major-then-minor", hm_major_minor, "C major, then with the 3rd, 6th and 7th flattened: C minor",
+         ("Major", "Minor")),
+        (4, "four-majors", hm_four_majors, "The 4 majors: major, Mixolydian, harmonic major, melodic major",
+         ("Major", "Mixolydian", "Harmonic major", "Melodic major")),
+        (4, "four-minors", hm_four_minors, "The 4 minors: melodic minor, Dorian, harmonic minor, natural minor",
+         ("Melodic minor", "Dorian", "Harmonic minor", "Natural minor")),
+        (5, "one-switch-walk", hm_one_switch, "Major, Mixolydian, Dorian, natural minor: one note changes each time",
+         ("Major", "Mixolydian", "Dorian", "Natural minor")),
+        (6, "opposite-corners", hm_twins, "Twins: major and natural minor, melodic minor and melodic major",
+         ("Major", "Natural minor", "Melodic minor", "Melodic major")),
+        (7, "modulate", hm_modulate, "Major to harmonic major, then minor to melodic major to Mixolydian",
+         ("Major", "Harmonic major", "Natural minor", "Melodic major", "Mixolydian")),
     ],
     "negative-harmony": [
-        (3, "c-major-mirrored", ng_mirror_chord, "C major, then mirrored: E becomes E flat, so C minor"),
-        (4, "g7-and-fm6", ng_g7_fm6, "G7, then its mirror image, Fm6"),
-        (5, "same-pull", ng_same_pull, "G7 to C (B rises), then Fm6 to C (A flat falls)"),
-        (6, "key-flips", ng_key_flip, "C major going up, then mirrored: C minor coming down"),
-        (7, "chord-twins", ng_twins, "Six chords, each followed by its mirror twin"),
-        (8, "progression-mirrored", ng_progression, "C, Am, F, G, then mirrored: Cm, E flat, Gm, Fm, and home to C"),
+        (3, "c-major-mirrored", ng_mirror_chord, "C major, then mirrored: E becomes E flat, so C minor",
+         ("C major", "C minor")),
+        (4, "g7-and-fm6", ng_g7_fm6, "G7, then its mirror image, Fm6",
+         ("G7", "Fm6")),
+        (5, "same-pull", ng_same_pull, "G7 to C (B rises), then Fm6 to C (A flat falls)",
+         ("G7 to C", "Fm6 to C")),
+        (6, "key-flips", ng_key_flip, "C major going up, then mirrored: C minor coming down",
+         ("C major, up", "Mirrored, down")),
+        (7, "chord-twins", ng_twins, "Six chords, each followed by its mirror twin",
+         ("C / Cm", "Dm / B flat", "Em / A flat", "F / Gm", "G / Fm", "Am / E flat")),
+        (8, "progression-mirrored", ng_progression, "C, Am, F, G, then mirrored: Cm, E flat, Gm, Fm, and home to C",
+         ("C, Am, F, G", "Cm, E flat, Gm, Fm, C")),
     ],
     "two-mirrors": [
-        (4, "where-they-agree", tm_agree, "Pairs both mirrors agree on: major/minor, melodic minor/melodic major"),
-        (5, "where-they-split", tm_split, "Harmonic major, then its two mirrors: Dorian, then harmonic minor"),
+        (4, "where-they-agree", tm_agree, "Pairs both mirrors agree on: major/minor, melodic minor/melodic major",
+         ("Major", "Natural minor", "Melodic minor", "Melodic major")),
+        (5, "where-they-split", tm_split, "Harmonic major, then its two mirrors: Dorian, then harmonic minor",
+         ("Harmonic major", "Dorian", "Harmonic minor")),
     ],
     "4-doors-into-c": [
-        (2, "dim7-inversions", dr_inversions, "Ddim7 in four inversions: each is another diminished 7th"),
-        (3, "lower-one-note", dr_lower_one, "Ddim7, then one note lowered: G7, B flat 7, D flat 7, E7"),
-        (4, "front-door", dr_front, "G7 to C: B rises to C, F falls to E"),
-        (5, "side-door", dr_side, "D flat 7 to C: every note slides a half step"),
-        (6, "back-door", dr_back, "B flat 7 to C: A flat falls to G, B flat climbs to C"),
-        (7, "secret-door", dr_secret, "E7 to C: G sharp falls to G, B rises to C"),
-        (8, "four-homes", dr_four_homes, "One dominant, four homes: G7 to C, E flat, G flat, then A"),
-        (9, "three-dim7s", dr_three_dims, "Cdim7, C sharp dim7, Ddim7, then E flat dim7: Cdim7 again"),
+        (2, "dim7-inversions", dr_inversions, "Ddim7 in four inversions: each is another diminished 7th",
+         ("Root position", "1st inversion", "2nd inversion", "3rd inversion")),
+        (3, "lower-one-note", dr_lower_one, "Ddim7, then one note lowered: G7, B flat 7, D flat 7, E7",
+         ("To G7", "To B flat 7", "To D flat 7", "To E7")),
+        (4, "front-door", dr_front, "G7 to C: B rises to C, F falls to E",
+         ("G7", "C")),
+        (5, "side-door", dr_side, "D flat 7 to C: every note slides a half step",
+         ("D flat 7", "C")),
+        (6, "back-door", dr_back, "B flat 7 to C: A flat falls to G, B flat climbs to C",
+         ("B flat 7", "C")),
+        (7, "secret-door", dr_secret, "E7 to C: G sharp falls to G, B rises to C",
+         ("E7", "C")),
+        (8, "four-homes", dr_four_homes, "One dominant, four homes: G7 to C, E flat, G flat, then A",
+         ("To C", "To E flat", "To G flat", "To A")),
+        (9, "three-dim7s", dr_three_dims, "Cdim7, C sharp dim7, Ddim7, then E flat dim7: Cdim7 again",
+         ("Cdim7", "C sharp dim7", "Ddim7", "E flat dim7")),
     ],
     "the-brightness-ladder": [
-        (2, "white-key-modes", br_white_keys, "The white keys from each starting note: C Ionian to B Locrian"),
-        (3, "brightest", br_brightest, "C Lydian, Ionian, then Mixolydian: a little darker each time"),
-        (4, "darkest", br_darkest, "C Dorian, Aeolian, Phrygian, then Locrian: darker still"),
-        (5, "fingerprints", br_fingerprints, "Each mode’s fingerprint over C: sharp 4, flat 7, natural 6, flat 2, flat 5"),
-        (6, "loops-to-lydian", br_loop, "C Locrian, then flatten its C: B Lydian, bright again"),
+        (2, "white-key-modes", br_white_keys, "The white keys from each starting note: C Ionian to B Locrian",
+         ("C Ionian", "D Dorian", "E Phrygian", "F Lydian", "G Mixolydian", "A Aeolian", "B Locrian")),
+        (3, "brightest", br_brightest, "C Lydian, Ionian, then Mixolydian: a little darker each time",
+         ("Lydian", "Ionian", "Mixolydian")),
+        (4, "darkest", br_darkest, "C Dorian, Aeolian, Phrygian, then Locrian: darker still",
+         ("Dorian", "Aeolian", "Phrygian", "Locrian")),
+        (5, "fingerprints", br_fingerprints, "Each mode’s fingerprint over C: sharp 4, flat 7, natural 6, flat 2, flat 5",
+         ("Lydian", "Mixolydian", "Dorian", "Phrygian", "Locrian")),
+        (6, "loops-to-lydian", br_loop, "C Locrian, then flatten its C: B Lydian, bright again",
+         ("C Locrian", "B Lydian")),
     ],
     "harmonic-minors-ladder": [
-        (2, "one-raised-note", hl_raise, "C natural minor, then harmonic minor: B flat raised to B"),
-        (3, "seven-rotations", hl_rotations, "C harmonic minor started on each of its seven notes"),
-        (4, "brightest", hl_brightest, "C Lydian sharp 2, Ionian sharp 5, then Dorian sharp 4"),
-        (5, "darkest", hl_darkest, "C harmonic minor, Phrygian dominant, Locrian natural 6, Ultralocrian"),
+        (2, "one-raised-note", hl_raise, "C natural minor, then harmonic minor: B flat raised to B",
+         ("Natural minor", "Harmonic minor")),
+        (3, "seven-rotations", hl_rotations, "C harmonic minor started on each of its seven notes",
+         ("Harmonic minor", "Locrian natural 6", "Ionian sharp 5", "Dorian sharp 4", "Phrygian dominant", "Lydian sharp 2", "Ultralocrian")),
+        (4, "brightest", hl_brightest, "C Lydian sharp 2, Ionian sharp 5, then Dorian sharp 4",
+         ("Lydian sharp 2", "Ionian sharp 5", "Dorian sharp 4")),
+        (5, "darkest", hl_darkest, "C harmonic minor, Phrygian dominant, Locrian natural 6, Ultralocrian",
+         ("Harmonic minor", "Phrygian dominant", "Locrian natural 6", "Ultralocrian")),
         (6, "phrygian-dominant", hl_star, "A phrase in C Phrygian dominant: Phrygian with a major 3rd"),
     ],
     "i-accidentally-discovered-a-scale": [
-        (2, "locrian-flat-4", ds_locrian_b4, "C Locrian, then with F lowered: C Locrian flat 4"),
-        (3, "every-note-flat", ds_all_flat, "C major, then every note but C flattened"),
-        (4, "same-notes", ds_db_melodic, "D flat melodic minor, then the same notes from C: the altered scale"),
-        (5, "c7-to-c7alt", ds_c7alt, "C7, then C7alt: flat 9, sharp 9, sharp 11 and flat 13 added"),
-        (6, "c7alt-to-f", ds_resolve, "C7alt to F: every tension slides a half step into F"),
-        (7, "snap-home", ds_snap, "C7 to F, then C7alt to F: further out, harder landing"),
+        (2, "locrian-flat-4", ds_locrian_b4, "C Locrian, then with F lowered: C Locrian flat 4",
+         ("Locrian", "Locrian flat 4")),
+        (3, "every-note-flat", ds_all_flat, "C major, then every note but C flattened",
+         ("Major", "All flattened")),
+        (4, "same-notes", ds_db_melodic, "D flat melodic minor, then the same notes from C: the altered scale",
+         ("D flat melodic minor", "Altered, from C")),
+        (5, "c7-to-c7alt", ds_c7alt, "C7, then C7alt: flat 9, sharp 9, sharp 11 and flat 13 added",
+         ("C7", "C7alt")),
+        (6, "c7alt-to-f", ds_resolve, "C7alt to F: every tension slides a half step into F",
+         ("C7alt", "F")),
+        (7, "snap-home", ds_snap, "C7 to F, then C7alt to F: further out, harder landing",
+         ("C7 to F", "C7alt to F")),
     ],
     "8-things-that-make-me-love-a-song-instantly": [
         (2, "seven-eight", lv_seven_eight, "7/8, counted 2+2+3"),
         (2, "three-against-four", lv_three_four, "3 against 4: they line up only on beat one"),
-        (3, "odd-groups", lv_odd_groups, "12 counted 2-2-3, 2-3, then 16 counted 3-2-2, 3-2-2-2"),
-        (4, "call-and-response", lv_call_response, "A rising call on piano, then a falling answer from a voice"),
+        (3, "odd-groups", lv_odd_groups, "12 counted 2-2-3, 2-3, then 16 counted 3-2-2, 3-2-2-2",
+         ("12 beats", "16 beats")),
+        (4, "call-and-response", lv_call_response, "A rising call on piano, then a falling answer from a voice",
+         ("Call", "Response", None, None)),
         (5, "contrary-motion", lv_contrary, "Melody climbs while the bass falls, then the reverse, closing on C"),
-        (6, "chromatic-line", lv_cliche, "C, Cmaj7, C7, F: the top note slides C, B, B flat, A"),
-        (7, "borrowed-notes", lv_borrowed, "C major, then C minor: E flat, A flat and B flat to borrow"),
-        (8, "minor-plagal", lv_minor_plagal, "F to C, then Fm to C: A flat falls onto G"),
-        (9, "mario-cadence", lv_mario, "A flat, B flat, C: every voice climbs a step into C"),
-        (10, "colour-notes", lv_colour_notes, "Phrygian flat 2, Lydian sharp 4, then Aeolian flat 6, over C"),
-        (11, "suspension", lv_suspension, "Gsus4, G, then C minor: the C hangs, falls to B, rises home"),
-        (12, "secondary-dominant", lv_secondary, "D7 to G7 to C: V of V"),
-        (13, "tritone-sub", lv_tritone, "D7, D flat 7, then C: the tritone sub slides home"),
+        (6, "chromatic-line", lv_cliche, "C, Cmaj7, C7, F: the top note slides C, B, B flat, A",
+         ("C", "Cmaj7", "C7", "F")),
+        (7, "borrowed-notes", lv_borrowed, "C major, then C minor: E flat, A flat and B flat to borrow",
+         ("C major", "C minor")),
+        (8, "minor-plagal", lv_minor_plagal, "F to C, then Fm to C: A flat falls onto G",
+         ("F to C", "Fm to C")),
+        (9, "mario-cadence", lv_mario, "A flat, B flat, C: every voice climbs a step into C",
+         ("A flat", "B flat", "C")),
+        (10, "colour-notes", lv_colour_notes, "Phrygian flat 2, Lydian sharp 4, then Aeolian flat 6, over C",
+         ("Phrygian", "Lydian", "Aeolian")),
+        (11, "suspension", lv_suspension, "Gsus4, G, then C minor: the C hangs, falls to B, rises home",
+         ("Gsus4", "G", "C minor")),
+        (12, "secondary-dominant", lv_secondary, "D7 to G7 to C: V of V",
+         ("D7", "G7", "C")),
+        (13, "tritone-sub", lv_tritone, "D7, D flat 7, then C: the tritone sub slides home",
+         ("D7", "D flat 7", "C")),
     ],
 }
-MAKERS = {(slug, name): make for slug, clips in CLIPS.items() for _, name, make, _ in clips}
+def entries(clips):
+    """CLIPS rows as (slide, name, make, label, part labels or ())."""
+    for row in clips:
+        yield row if len(row) == 5 else (*row, ())
+
+
+MAKERS = {(slug, name): (make, parts) for slug, clips in CLIPS.items() for _, name, make, _, parts in entries(clips)}
+
+
+def yaml_str(s):
+    return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
 def write_front_matter():
@@ -2604,28 +2803,52 @@ def write_front_matter():
                 j += 1
             lines = lines[:i] + lines[j:]
         block = ["sounds:"]
-        for slide, name, _, label in clips:
-            label = label.replace("\\", "\\\\").replace('"', '\\"')
-            block += [f"  - slide: {slide}", f"    file: {name}.m4a", f'    label: "{label}"']
+        for slide, name, _, label, parts in entries(clips):
+            block += [f"  - slide: {slide}", f"    file: {name}.m4a", f"    label: {yaml_str(label)}"]
+            chips = [p for p in parts if p]
+            if chips:  # files <name>.1.m4a, <name>.2.m4a … in this order
+                block.append(f"    parts: [{', '.join(yaml_str(p) for p in chips)}]")
         with open(path, "w", encoding="utf-8") as f:
             f.write("---\n" + "\n".join(lines + block) + text[end:])
         print(f"{path}: {len(clips)} clips")
 
 
+def parts_of(x, n):
+    """The n pieces a clip was joined from: its top-level parts or, if that count is off,
+    their parts in turn (e.g. two pairs of scales → four scales). Stereo pairs up L and R."""
+    if isinstance(x, tuple):
+        return list(zip(parts_of(x[0], n), parts_of(x[1], n)))
+    ps = list(getattr(x, "parts", ()))
+    if len(ps) == n:
+        return ps
+    if ps and all(getattr(p, "parts", ()) for p in ps) and sum(len(p.parts) for p in ps) == n:
+        return [q for p in ps for q in p.parts]
+    inner = "+".join(str(len(getattr(p, "parts", ()))) for p in ps)
+    raise ValueError(f"{n} part labels, but the clip has {len(ps)} parts" + (f" ({inner} one level down)" if ps else ""))
+
+
 def render(job):
     slug, name = job
-    samples = finish(MAKERS[job]())
+    make, labels = MAKERS[job]
+    raw = make()
+    pieces = [p for p, label in zip(parts_of(raw, len(labels)), labels) if label] if labels else []
     path = os.path.join(OUT, slug, f"{name}.m4a")
+    samples = finish(raw)
     write_m4a(samples, path)
+    for old in glob.glob(os.path.join(OUT, slug, f"{name}.*.m4a")):  # parts from an earlier version
+        os.remove(old)
+    g = clip_gain(raw)
+    for k, piece in enumerate(pieces, 1):
+        write_m4a(finish_part(piece, g), os.path.join(OUT, slug, f"{name}.{k}.m4a"))
     n = len(samples[0]) if isinstance(samples, tuple) else len(samples)
-    return f"{path}  {n / SR:4.1f}s  {os.path.getsize(path) // 1024} KB"
+    return f"{path}  {n / SR:4.1f}s  {os.path.getsize(path) // 1024} KB" + (f"  + {len(pieces)} parts" if pieces else "")
 
 
 def main(argv):
     if "--front-matter" in argv:
         return write_front_matter()
     only = argv[1:]  # topic slugs or parts of clip names; none = everything
-    jobs = [(slug, name) for slug, clips in CLIPS.items() for _, name, _, _ in clips
+    jobs = [(slug, name) for slug, clips in CLIPS.items() for _, name, _, _, _ in entries(clips)
             if not only or any(o == slug or o in name for o in only)]
     failed = 0
     with ProcessPoolExecutor() as pool:

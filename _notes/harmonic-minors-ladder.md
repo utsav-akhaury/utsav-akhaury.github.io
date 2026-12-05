@@ -16,15 +16,19 @@ sounds:
   - slide: 2
     file: one-raised-note.m4a
     label: "C natural minor, then harmonic minor: B flat raised to B"
+    parts: ["Natural minor", "Harmonic minor"]
   - slide: 3
     file: seven-rotations.m4a
     label: "C harmonic minor started on each of its seven notes"
+    parts: ["Harmonic minor", "Locrian natural 6", "Ionian sharp 5", "Dorian sharp 4", "Phrygian dominant", "Lydian sharp 2", "Ultralocrian"]
   - slide: 4
     file: brightest.m4a
     label: "C Lydian sharp 2, Ionian sharp 5, then Dorian sharp 4"
+    parts: ["Lydian sharp 2", "Ionian sharp 5", "Dorian sharp 4"]
   - slide: 5
     file: darkest.m4a
     label: "C harmonic minor, Phrygian dominant, Locrian natural 6, Ultralocrian"
+    parts: ["Harmonic minor", "Phrygian dominant", "Locrian natural 6", "Ultralocrian"]
   - slide: 6
     file: phrygian-dominant.m4a
     label: "A phrase in C Phrygian dominant: Phrygian with a major 3rd"

@@ -16,15 +16,19 @@ sounds:
   - slide: 2
     file: ear-delay.m4a
     label: "Clicks reaching the left ear 0.66 ms early, then the right (headphones)"
+    parts: ["Left first", "Right first"]
   - slide: 3
     file: panning.m4a
     label: "Guitar left, vocal centre, keys right, then all three"
+    parts: ["Guitar", "Vocal", "Keys", "All three"]
   - slide: 4
     file: near-and-far.m4a
     label: "A voice near, then far: quieter, duller, more room"
+    parts: ["Near", "Far"]
   - slide: 6
     file: moving-sound.m4a
     label: "One sound moving left to right, then away into the distance"
+    parts: ["Left to right", "Into the distance"]
   - slide: 7
     file: staged-mix.m4a
     label: "A mix in depth: vocal close, drums and keys behind, pad far back"

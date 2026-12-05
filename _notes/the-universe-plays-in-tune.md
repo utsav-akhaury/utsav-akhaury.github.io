@@ -21,12 +21,15 @@ sounds:
   - slide: 3
     file: string-ratios.m4a
     label: "1×, 2× and 3× a string’s note, then 2:1 (octave) and 3:2 (fifth)"
+    parts: ["1×", "2×", "3×", "2:1 octave", "3:2 fifth"]
   - slide: 4
     file: jupiter-moons.m4a
     label: "Io, Europa, Ganymede as beats, then as notes: near-perfect octaves"
+    parts: ["As beats", "As notes"]
   - slide: 5
     file: neptune-pluto.m4a
     label: "Pluto, then Neptune, sped up into notes, then together: a fifth"
+    parts: ["Pluto", "Neptune", "Together"]
   - slide: 6
     file: trappist-1.m4a
     label: "TRAPPIST-1’s seven planets as notes, added from the outermost in"
@@ -39,6 +42,7 @@ sounds:
   - slide: 9
     file: ratios-realign.m4a
     label: "2:1, 3:2, then 8:5 as rhythms: they realign every 2, 3 and 8 beats"
+    parts: ["2:1", "3:2", "8:5"]
 ---
 
 A plucked string vibrates at 1×, 2× and 3× its pitch, and those ratios are the octave and the fifth. Jupiter’s moons orbit in a 1:2:4 lock, Neptune and Pluto in a 3:2 fifth, and the seven planets of TRAPPIST-1, a small star 40 light-years away, form a whole progression. Even the early universe rang, with a fundamental and overtones.

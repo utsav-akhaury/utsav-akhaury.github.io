@@ -17,21 +17,27 @@ sounds:
   - slide: 2
     file: major-then-minor.m4a
     label: "C major, then with the 3rd, 6th and 7th flattened: C minor"
+    parts: ["Major", "Minor"]
   - slide: 4
     file: four-majors.m4a
     label: "The 4 majors: major, Mixolydian, harmonic major, melodic major"
+    parts: ["Major", "Mixolydian", "Harmonic major", "Melodic major"]
   - slide: 4
     file: four-minors.m4a
     label: "The 4 minors: melodic minor, Dorian, harmonic minor, natural minor"
+    parts: ["Melodic minor", "Dorian", "Harmonic minor", "Natural minor"]
   - slide: 5
     file: one-switch-walk.m4a
     label: "Major, Mixolydian, Dorian, natural minor: one note changes each time"
+    parts: ["Major", "Mixolydian", "Dorian", "Natural minor"]
   - slide: 6
     file: opposite-corners.m4a
     label: "Twins: major and natural minor, melodic minor and melodic major"
+    parts: ["Major", "Natural minor", "Melodic minor", "Melodic major"]
   - slide: 7
     file: modulate.m4a
     label: "Major to harmonic major, then minor to melodic major to Mixolydian"
+    parts: ["Major", "Harmonic major", "Natural minor", "Melodic major", "Mixolydian"]
 ---
 
 Keep 1, 2, 4 and 5 fixed and flip only the 3rd, 6th and 7th. ♭3 turns major to minor, ♭6 brings in the minor plagal cadence, and ♭7 gives the Mixolydian lift. Three switches, eight flavours, and each one is a scale you already know.

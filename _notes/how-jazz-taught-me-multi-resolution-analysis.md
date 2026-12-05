@@ -19,18 +19,23 @@ sounds:
   - slide: 4
     file: skeleton-then-jazz.m4a
     label: "The plain chords, then the jazz version of the same path"
+    parts: ["Plain", "Jazz"]
   - slide: 5
     file: inside-and-outside.m4a
     label: "G13 to C (colours from the key), then G7alt to C (from outside)"
+    parts: ["G13 to C", "G7alt to C"]
   - slide: 6
     file: two-five-one.m4a
     label: "Dm7, G7, Cmaj7: the ii-V-I"
+    parts: ["Dm7", "G7", "Cmaj7"]
   - slide: 7
     file: circle-of-fifths.m4a
     label: "E7, A7, D7, G7, then C: down the circle of fifths"
+    parts: ["E7", "A7", "D7", "G7", "C"]
   - slide: 8
     file: zoomed-out.m4a
     label: "The busy version, then zoomed out: just the roots walking home"
+    parts: ["Busy", "Zoomed out"]
 ---
 
 Up close, the chords feel like a string of local minima with no global minimum. Zoom out, and the roots walk the circle of fifths straight home. Jazz is multi-scale resolution: resolution in the physics sense, and in the musical one.

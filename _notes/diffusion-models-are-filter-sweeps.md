@@ -21,18 +21,22 @@ sounds:
   - slide: 3
     file: filter-denoise.m4a
     label: "A melody under hiss, then low-passed: most of the hiss is gone"
+    parts: ["Under hiss", "Low-passed"]
   - slide: 4
     file: opening-sweep.m4a
     label: "A chord behind a filter that opens: from blur to full detail"
   - slide: 5
     file: envelope-schedules.m4a
     label: "One note, three filter envelopes: fast, medium, slow"
+    parts: ["Fast", "Medium", "Slow"]
   - slide: 6
     file: three-seeds.m4a
     label: "One patch, three random seeds: three different hits"
+    parts: ["Seed 1", "Seed 2", "Seed 3"]
   - slide: 7
     file: three-patches.m4a
     label: "One noise source, three patches: wind, surf, then hi-hats"
+    parts: ["Wind", "Surf", "Hi-hats"]
   - slide: 8
     file: noise-to-melody.m4a
     label: "Pure noise, denoised step by step until a melody appears"

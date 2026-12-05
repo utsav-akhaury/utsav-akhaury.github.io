@@ -18,16 +18,21 @@ sounds:
   - slide: 3
     file: beats-440-444.m4a
     label: "440 Hz, then 444 Hz, then both: 4 pulses a second"
+    parts: ["440 Hz", "444 Hz", "Both"]
   - slide: 4
     file: supersaw.m4a
     label: "One saw wave, then seven detuned saws"
+    parts: ["One saw", "Seven saws"]
   - slide: 5
     file: detune-octaves.m4a
     label: "The same 10-cent detune at A2, A3, A4, A5: the pulse speeds up"
+    parts: ["A2", "A3", "A4", "A5"]
   - slide: 7
     file: kick-and-bass.m4a
     label: "Kick and bass 3 Hz apart, then in tune (headphones help)"
+    parts: ["3 Hz apart", "In tune"]
   - slide: 8
     file: tempered-fifth.m4a
     label: "A piano’s fifth (slow beat), then a pure fifth (still)"
+    parts: ["Piano fifth", "Pure fifth"]
 ---

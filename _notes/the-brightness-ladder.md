@@ -17,16 +17,21 @@ sounds:
   - slide: 2
     file: white-key-modes.m4a
     label: "The white keys from each starting note: C Ionian to B Locrian"
+    parts: ["C Ionian", "D Dorian", "E Phrygian", "F Lydian", "G Mixolydian", "A Aeolian", "B Locrian"]
   - slide: 3
     file: brightest.m4a
     label: "C Lydian, Ionian, then Mixolydian: a little darker each time"
+    parts: ["Lydian", "Ionian", "Mixolydian"]
   - slide: 4
     file: darkest.m4a
     label: "C Dorian, Aeolian, Phrygian, then Locrian: darker still"
+    parts: ["Dorian", "Aeolian", "Phrygian", "Locrian"]
   - slide: 5
     file: fingerprints.m4a
     label: "Each mode’s fingerprint over C: sharp 4, flat 7, natural 6, flat 2, flat 5"
+    parts: ["Lydian", "Mixolydian", "Dorian", "Phrygian", "Locrian"]
   - slide: 6
     file: loops-to-lydian.m4a
     label: "C Locrian, then flatten its C: B Lydian, bright again"
+    parts: ["C Locrian", "B Lydian"]
 ---

@@ -16,7 +16,9 @@ sounds:
   - slide: 4
     file: where-they-agree.m4a
     label: "Pairs both mirrors agree on: major/minor, melodic minor/melodic major"
+    parts: ["Major", "Natural minor", "Melodic minor", "Melodic major"]
   - slide: 5
     file: where-they-split.m4a
     label: "Harmonic major, then its two mirrors: Dorian, then harmonic minor"
+    parts: ["Harmonic major", "Dorian", "Harmonic minor"]
 ---
