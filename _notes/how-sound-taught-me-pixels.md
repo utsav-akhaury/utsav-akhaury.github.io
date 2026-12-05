@@ -45,8 +45,8 @@ sounds:
     parts: ["Noise", "Drums"]
   - slide: 10
     name: echoes
-    label: "A pluck and its fading echoes"
-    parts: ["Dry", "With echoes"]
+    label: "Delay repeats a pluck, quieter each time"
+    parts: ["Dry", "With delay"]
   - slide: 11
     name: mid-side
     label: "A stereo mix split into its centre (mid) and its width (side)"
