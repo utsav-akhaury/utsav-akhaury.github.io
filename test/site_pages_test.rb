@@ -21,63 +21,95 @@ class SitePagesTest < Minitest::Test
     YAML.safe_load(File.read(path).split(/^---\s*$/)[1], permitted_classes: [Date, Time])
   end
 
-  # Sound clips: every `sounds:` entry names a real file and a real slide,
-  # and every part label has its own file (<name>.1.m4a, <name>.2.m4a, ...).
+  # Sound clips. One that plays whole names its `file`; a split one names the stem of its
+  # parts (`name`: <name>.1.m4a, <name>.2.m4a, ...) and has no whole-clip file. Nothing else on disk.
   def test_sound_clips_point_to_real_files_on_real_slides
-    entries = 0
-    parts = 0
+    entries = split = parts = 0
+    referenced = []
     Dir.glob("_notes/*.md").each do |md|
       fm = front_matter(md)
       slug = File.basename(md, ".md")
+      dir = "assets/audio/notes/#{slug}"
       Array(fm["sounds"]).each do |s|
         entries += 1
-        assert File.exist?("assets/audio/notes/#{slug}/#{s["file"]}"), "#{slug}: #{s["file"]} missing"
         assert_includes 1..fm["alt"].size, s["slide"], "#{slug}: slide #{s["slide"]} out of range"
         refute_empty s["label"].to_s, "#{slug}: clip without a label"
-        stem = File.basename(s["file"], ".m4a")
-        Array(s["parts"]).each_with_index do |label, i|
-          parts += 1
-          refute_empty label.to_s, "#{slug}/#{stem}: part #{i + 1} without a label"
-          assert File.exist?("assets/audio/notes/#{slug}/#{stem}.#{i + 1}.m4a"), "#{slug}/#{stem}: part #{i + 1} missing"
+        if s["parts"]
+          split += 1
+          assert s["name"] && !s["file"], "#{slug}: a split clip names its parts' stem, not a file"
+          s["parts"].each_with_index do |label, i|
+            parts += 1
+            refute_empty label.to_s, "#{slug}/#{s["name"]}: part #{i + 1} without a label"
+            referenced << "#{dir}/#{s["name"]}.#{i + 1}.m4a"
+          end
+        else
+          assert s["file"] && !s["name"], "#{slug}: a whole clip names its file"
+          referenced << "#{dir}/#{s["file"]}"
         end
-        refute File.exist?("assets/audio/notes/#{slug}/#{stem}.#{Array(s["parts"]).size + 1}.m4a"),
-               "#{slug}/#{stem}: a part file without a label"
       end
     end
-    assert_equal 160, entries
-    assert_equal 370, parts
+    referenced.each { |f| assert File.exist?(f), "#{f} missing" }
+    assert_equal referenced.sort, Dir.glob("assets/audio/notes/**/*.m4a").sort, "audio files nothing points to"
+    assert_equal [160, 115, 312], [entries, split, parts]
   end
 
-  # The topic page renders one group per clip, tied to its slide and hidden until the script runs:
-  # a button for the whole clip, then a chip per part.
+  # The user's calls (2026-12-05): a clip whose idea is the flow plays whole (progressions resolving,
+  # call and response, the dim7 symmetries, Auto-Tune); parts that stand alone stay split.
+  WHOLE = {
+    "4-doors-into-c" => %w[dim7-inversions front-door side-door back-door secret-door three-dim7s],
+    "8-things-that-make-me-love-a-song-instantly" =>
+      %w[call-and-response chromatic-line mario-cadence suspension secondary-dominant tritone-sub],
+    "how-jazz-taught-me-multi-resolution-analysis" => %w[two-five-one circle-of-fifths],
+    "how-music-taught-me-gradient-descent" => %w[distance-from-home deceptive-cadence global-minimum],
+    "i-accidentally-discovered-a-scale" => %w[c7alt-to-f],
+    "negative-harmony" => %w[progression-mirrored],
+    "the-vocoder-started-as-a-phone-trick" => %w[auto-tune],
+  }.freeze
+  SPLIT = {
+    "the-universe-plays-in-tune" => %w[string-ratios],
+    "how-music-taught-me-gradient-descent" => %w[saddle-point mirror-paths],
+  }.freeze
+
+  def test_flowing_clips_play_whole_and_standalone_parts_stay_split
+    clip = lambda do |slug, name|
+      c = Array(front_matter("_notes/#{slug}.md")["sounds"]).find { |s| s["name"] == name || s["file"] == "#{name}.m4a" }
+      refute_nil c, "#{slug}/#{name} missing"
+      c
+    end
+    WHOLE.each { |slug, names| names.each { |n| assert_nil clip.call(slug, n)["parts"], "#{slug}/#{n} should play whole" } }
+    SPLIT.each { |slug, names| names.each { |n| refute_nil clip.call(slug, n)["parts"], "#{slug}/#{n} should be split" } }
+  end
+
+  # The topic page renders one group per clip, tied to its slide and hidden until the script runs.
+  # A split clip is its lead line over one button per part; there is no button for the whole.
   def test_topic_page_has_slide_synced_sound_groups
     page = html("notes/your-favourite-edm-is-full-of-beats/index.html")
     assert_match(/<div class="note-sounds"[^>]*\bhidden\b/, page)
     groups = sound_groups(page)
     assert_equal %w[3 4 5 7 8], groups.map(&:first)
-    assert(groups.all? { |_, body| body.scan('class="note-sound"').size == 1 }, "one whole-clip button per group")
-    chips = groups.first.last.scan(%r{<button[^>]*class="note-sound-part"[^>]*>\s*([^<]+?)\s*</button>}m).flatten
-    assert_equal ["440 Hz", "444 Hz", "Both"], chips
-    srcs = page.scan(%r{<button[^>]*class="note-sound(?:-part)?"[^>]*data-src="([^"]+)"}m).flatten
-    assert_equal 5 + 13, srcs.size
+    first = groups.first.last
+    assert_equal "Two notes 4 Hz apart pulse 4 times a second", first[%r{<p class="note-sound-lead"[^>]*>([^<]+)</p>}, 1]
+    assert_equal ["440 Hz", "444 Hz", "Both"], first.scan(%r{<span>([^<]+)</span>}).flatten
+    srcs = page.scan(%r{<button[^>]*class="note-sound"[^>]*data-src="([^"]+)"}m).flatten
+    assert_equal 13, srcs.size
     assert_includes srcs, "/assets/audio/notes/your-favourite-edm-is-full-of-beats/beats-440-444.3.m4a"
     srcs.each { |src| assert File.exist?("_site#{src}"), "#{src} not published" }
     refute_includes html("notes/an-optician-for-the-universe/index.html"), 'class="note-sounds"'
   end
 
-  # A clip that is one continuous sound gets no chips.
-  def test_single_sound_clips_have_no_chips
+  # A clip that plays whole is one button with its full label, and no lead line.
+  def test_whole_clips_are_one_button
     groups = sound_groups(html("notes/the-vocoder-started-as-a-phone-trick/index.html"))
     assert_equal %w[2 3 4 10 10 10], groups.map(&:first)
-    chip_counts = groups.map { |_, body| body.scan('class="note-sound-part"').size }
-    assert_equal [3, 2, 0, 0, 0, 2], chip_counts # voder, vocoder and talk box are one sound each
+    assert_equal [3, 2, 1, 1, 1, 1], groups.map { |_, g| g.scan('class="note-sound"').size }
+    assert_equal [true, true, false, false, false, false], groups.map { |_, g| g.include?('class="note-sound-lead"') }
   end
 
   # [slide, html] for each clip group in a topic page's sound box.
   def sound_groups(page)
     box = page[%r{<div class="note-sounds".*?</script>}m]
     refute_nil box, "sound box missing"
-    box.split('<div class="note-sound-group"').drop(1).map { |g| [g[/\A\s*data-slide="(\d+)"/, 1], g] }
+    box.split(/<div\s+class="note-sound-group"/).drop(1).map { |g| [g[/\A\s*data-slide="(\d+)"/, 1], g] }
   end
 
   # Slide 1 of every topic with clips says where the sound is, so nobody misses the buttons.

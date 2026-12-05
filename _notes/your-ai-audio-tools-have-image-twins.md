@@ -16,31 +16,31 @@ alt:
   - "Learned filters = EQ: a network’s first layer as band-pass filters for sound and edge detectors for images."
 sounds:
   - slide: 3
-    file: stems.m4a
-    label: "A mix, then pulled apart: the drums alone, then the rest"
+    name: stems
+    label: "A mix pulled apart"
     parts: ["Mix", "Drums", "The rest"]
   - slide: 4
-    file: spectral-repair.m4a
-    label: "A voice with a cough-like burst over it, then repaired"
+    name: spectral-repair
+    label: "Spectral repair lifts a cough-like burst off a voice"
     parts: ["With the burst", "Repaired"]
   - slide: 5
     file: noise-to-tone.m4a
     label: "Noise, filtered tighter and tighter until a pitch emerges"
   - slide: 6
-    file: restored-highs.m4a
-    label: "A track missing its highs, then with them restored"
+    name: restored-highs
+    label: "Putting back the highs a track lost"
     parts: ["Missing highs", "Restored"]
   - slide: 7
-    file: tape-vs-stretch.m4a
-    label: "A phrase, slowed like tape (lower), then time-stretched (same pitch)"
+    name: tape-vs-stretch
+    label: "Slower two ways: tape lowers the pitch, time-stretch keeps it"
     parts: ["Original", "Slowed like tape", "Time-stretched"]
   - slide: 8
-    file: voice-to-violin.m4a
-    label: "One melody sung ‘ah’, then played as a violin"
+    name: voice-to-violin
+    label: "One melody, from voice to violin"
     parts: ["Sung", "Violin"]
   - slide: 9
-    file: one-band-at-a-time.m4a
-    label: "A loop through one band at a time, low to high, then all of it"
+    name: one-band-at-a-time
+    label: "A loop heard one band at a time, low to high"
     parts: ["120 Hz", "300 Hz", "750 Hz", "1.8 kHz", "4.2 kHz", "9 kHz", "All of it"]
 ---
 

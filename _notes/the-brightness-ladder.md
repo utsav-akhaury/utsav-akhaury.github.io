@@ -15,23 +15,23 @@ alt:
   - "Engineer’s take: 7! = 5040 orders, and only one hits a mode at every click: F sharp, B, E, A, D, G, C."
 sounds:
   - slide: 2
-    file: white-key-modes.m4a
-    label: "The white keys from each starting note: C Ionian to B Locrian"
+    name: white-key-modes
+    label: "The white keys from each starting note"
     parts: ["C Ionian", "D Dorian", "E Phrygian", "F Lydian", "G Mixolydian", "A Aeolian", "B Locrian"]
   - slide: 3
-    file: brightest.m4a
-    label: "C Lydian, Ionian, then Mixolydian: a little darker each time"
+    name: brightest
+    label: "Bright modes on C, a little darker each time"
     parts: ["Lydian", "Ionian", "Mixolydian"]
   - slide: 4
-    file: darkest.m4a
-    label: "C Dorian, Aeolian, Phrygian, then Locrian: darker still"
+    name: darkest
+    label: "Dark modes on C, darker still"
     parts: ["Dorian", "Aeolian", "Phrygian", "Locrian"]
   - slide: 5
-    file: fingerprints.m4a
-    label: "Each mode’s fingerprint over C: sharp 4, flat 7, natural 6, flat 2, flat 5"
-    parts: ["Lydian", "Mixolydian", "Dorian", "Phrygian", "Locrian"]
+    name: fingerprints
+    label: "Each mode’s fingerprint note, over C"
+    parts: ["Lydian sharp 4", "Mixolydian flat 7", "Dorian natural 6", "Phrygian flat 2", "Locrian flat 5"]
   - slide: 6
-    file: loops-to-lydian.m4a
-    label: "C Locrian, then flatten its C: B Lydian, bright again"
+    name: loops-to-lydian
+    label: "Flatten C Locrian’s C and it’s bright again"
     parts: ["C Locrian", "B Lydian"]
 ---

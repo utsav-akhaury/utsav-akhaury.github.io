@@ -14,27 +14,26 @@ alt:
   - "Engineer’s take: maximum distance, then snap home. 3 notes shared with F major, 4 outside: as far as a dominant can stray."
 sounds:
   - slide: 2
-    file: locrian-flat-4.m4a
-    label: "C Locrian, then with F lowered: C Locrian flat 4"
+    name: locrian-flat-4
+    label: "Lower C Locrian’s F"
     parts: ["Locrian", "Locrian flat 4"]
   - slide: 3
-    file: every-note-flat.m4a
-    label: "C major, then every note but C flattened"
+    name: every-note-flat
+    label: "Flatten every note of C major but C"
     parts: ["Major", "All flattened"]
   - slide: 4
-    file: same-notes.m4a
-    label: "D flat melodic minor, then the same notes from C: the altered scale"
+    name: same-notes
+    label: "The same notes from a different root"
     parts: ["D flat melodic minor", "Altered, from C"]
   - slide: 5
-    file: c7-to-c7alt.m4a
-    label: "C7, then C7alt: flat 9, sharp 9, sharp 11 and flat 13 added"
+    name: c7-to-c7alt
+    label: "C7alt adds flat 9, sharp 9, sharp 11 and flat 13"
     parts: ["C7", "C7alt"]
   - slide: 6
     file: c7alt-to-f.m4a
     label: "C7alt to F: every tension slides a half step into F"
-    parts: ["C7alt", "F"]
   - slide: 7
-    file: snap-home.m4a
-    label: "C7 to F, then C7alt to F: further out, harder landing"
+    name: snap-home
+    label: "Further out, harder landing"
     parts: ["C7 to F", "C7alt to F"]
 ---

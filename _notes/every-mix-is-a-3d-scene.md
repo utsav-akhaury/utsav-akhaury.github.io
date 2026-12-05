@@ -14,20 +14,20 @@ alt:
   - "Producer’s take: a 3D scene flattened into two channels by the mix, then rebuilt in 3D by the listener’s brain."
 sounds:
   - slide: 2
-    file: ear-delay.m4a
-    label: "Clicks reaching the left ear 0.66 ms early, then the right (headphones)"
+    name: ear-delay
+    label: "Clicks reaching one ear 0.66 ms early (headphones)"
     parts: ["Left first", "Right first"]
   - slide: 3
-    file: panning.m4a
-    label: "Guitar left, vocal centre, keys right, then all three"
-    parts: ["Guitar", "Vocal", "Keys", "All three"]
+    name: panning
+    label: "Three parts placed across the stereo field"
+    parts: ["Guitar left", "Vocal centre", "Keys right", "All three"]
   - slide: 4
-    file: near-and-far.m4a
-    label: "A voice near, then far: quieter, duller, more room"
+    name: near-and-far
+    label: "A voice further away: quieter, duller, more room"
     parts: ["Near", "Far"]
   - slide: 6
-    file: moving-sound.m4a
-    label: "One sound moving left to right, then away into the distance"
+    name: moving-sound
+    label: "One sound on the move"
     parts: ["Left to right", "Into the distance"]
   - slide: 7
     file: staged-mix.m4a

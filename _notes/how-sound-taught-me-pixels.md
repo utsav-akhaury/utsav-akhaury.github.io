@@ -20,44 +20,44 @@ alt:
   - "Waveforms = stripes: sine, triangle, square and saw with their harmonics, and the same four drawn as stripes."
 sounds:
   - slide: 4
-    file: eq-blur-and-edges.m4a
-    label: "A loop, then low-passed (the blur), then high-passed (the edges)"
+    name: eq-blur-and-edges
+    label: "Low-pass blurs a loop, high-pass keeps its edges"
     parts: ["Original", "Blur", "Edges"]
   - slide: 5
-    file: compression.m4a
-    label: "Loud and soft notes, then compressed: pulled closer together"
+    name: compression
+    label: "Compression pulls loud and soft notes closer together"
     parts: ["Original", "Compressed"]
   - slide: 6
-    file: room-reverb.m4a
-    label: "A dry clap, then the same clap smeared by a room"
+    name: room-reverb
+    label: "A room smears a clap"
     parts: ["Dry", "In a room"]
   - slide: 7
-    file: saturation.m4a
-    label: "A clean tone, softly saturated, then bit-crushed into steps"
+    name: saturation
+    label: "A tone rounded off softly, then crushed into steps"
     parts: ["Clean", "Saturated", "Bit-crushed"]
   - slide: 8
-    file: chorus.m4a
-    label: "A dry synth line, then chorused: wobbling, slightly late copies"
+    name: chorus
+    label: "Chorus adds wobbling, slightly late copies of a synth line"
     parts: ["Dry", "Chorused"]
   - slide: 9
-    file: flanger.m4a
-    label: "Noise, then drums, through a flanger: notches sweeping"
-    parts: ["Flanged noise", "Flanged drums"]
+    name: flanger
+    label: "A flanger sweeps notches through noise and drums"
+    parts: ["Noise", "Drums"]
   - slide: 10
-    file: echoes.m4a
-    label: "A pluck, then the same pluck with fading echoes"
+    name: echoes
+    label: "A pluck and its fading echoes"
     parts: ["Dry", "With echoes"]
   - slide: 11
-    file: mid-side.m4a
-    label: "A stereo mix, then mid only (centre), then side only (width)"
+    name: mid-side
+    label: "A stereo mix split into its centre (mid) and its width (side)"
     parts: ["Stereo", "Mid only", "Side only"]
   - slide: 12
-    file: foldover.m4a
-    label: "A rising saw, clean, then with harmonics folding back as fake notes"
+    name: foldover
+    label: "A rising saw whose harmonics fold back as fake notes"
     parts: ["Clean", "Folding back"]
   - slide: 13
-    file: four-waveforms.m4a
-    label: "Sine, triangle, square, saw"
+    name: four-waveforms
+    label: "Four basic waveforms"
     parts: ["Sine", "Triangle", "Square", "Saw"]
 ---
 

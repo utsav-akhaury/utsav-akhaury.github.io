@@ -14,27 +14,27 @@ alt:
   - "Producer’s take: an over-cooked HDR photo beside a squashed, flat master; both lose the contrast that made them exciting."
 sounds:
   - slide: 2
-    file: compression.m4a
-    label: "A quiet bar and a loud one, then compressed: closer together"
+    name: compression
+    label: "Compression brings a quiet bar and a loud one closer"
     parts: ["Original", "Compressed"]
   - slide: 3
-    file: clipping.m4a
-    label: "A clean loop, then clipped flat at 0 dBFS: harsh and crunchy"
+    name: clipping
+    label: "Clipped flat at 0 dBFS, a loop turns harsh and crunchy"
     parts: ["Clean", "Clipped"]
   - slide: 4
-    file: eq-matching.m4a
-    label: "Three tracks: dark, harsh, boomy, then EQ’d to match"
+    name: eq-matching
+    label: "Three tracks EQ’d to match"
     parts: ["Dark", "Harsh", "Boomy", "Dark, EQ’d", "Harsh, EQ’d", "Boomy, EQ’d"]
   - slide: 5
-    file: normalisation.m4a
-    label: "Three tracks at uneven loudness, then normalised to one level"
+    name: normalisation
+    label: "Three tracks brought to one level"
     parts: ["Uneven", "Normalised"]
   - slide: 6
-    file: dither.m4a
-    label: "A fading note cut to a few levels: gritty steps, then dithered"
-    parts: ["Steps", "Dithered"]
+    name: dither
+    label: "A fading note cut to a few levels"
+    parts: ["Gritty steps", "Dithered"]
   - slide: 7
-    file: squashed-master.m4a
-    label: "A punchy mix, then squashed loud: the hits lose their snap"
+    name: squashed-master
+    label: "Squashed loud, the hits lose their snap"
     parts: ["Punchy", "Squashed"]
 ---

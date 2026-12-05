@@ -14,23 +14,23 @@ alt:
   - "Engineer’s take: four compressor knobs set by ear beside a grid of weights learned from data, and the attention formula."
 sounds:
   - slide: 2
-    file: sidechain-pump.m4a
-    label: "Kick and bass, then with sidechain ducking: the bass pumps"
+    name: sidechain-pump
+    label: "Sidechain ducking makes the bass pump"
     parts: ["No ducking", "Pumping"]
   - slide: 3
-    file: kick-and-bass-overlap.m4a
-    label: "A kick, a bass, then both crowding the same lows (headphones help)"
+    name: kick-and-bass-overlap
+    label: "Kick and bass crowd the same lows (headphones help)"
     parts: ["Kick", "Bass", "Both"]
   - slide: 4
-    file: gate-dimmer.m4a
-    label: "A pad, then multiplied by a gate that opens and closes"
+    name: gate-dimmer
+    label: "A pad multiplied by a gate that opens and closes"
     parts: ["Pad", "Gated"]
   - slide: 5
     file: voice-ducking.m4a
     label: "Music that ducks while a voice speaks, then comes back"
   - slide: 6
-    file: multiband-ducking.m4a
-    label: "The whole mix ducking, then only its low band (highs stay put)"
+    name: multiband-ducking
+    label: "Ducking everything, or only the lows so the highs stay put"
     parts: ["Whole mix", "Low band only"]
 ---
 

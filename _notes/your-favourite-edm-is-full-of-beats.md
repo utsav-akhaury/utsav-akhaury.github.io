@@ -16,23 +16,23 @@ alt:
   - "Engineer’s take: two sines add up to one tone at their average pitch, swelling in loudness at their difference."
 sounds:
   - slide: 3
-    file: beats-440-444.m4a
-    label: "440 Hz, then 444 Hz, then both: 4 pulses a second"
+    name: beats-440-444
+    label: "Two notes 4 Hz apart pulse 4 times a second"
     parts: ["440 Hz", "444 Hz", "Both"]
   - slide: 4
-    file: supersaw.m4a
-    label: "One saw wave, then seven detuned saws"
+    name: supersaw
+    label: "Seven detuned saws make a supersaw"
     parts: ["One saw", "Seven saws"]
   - slide: 5
-    file: detune-octaves.m4a
-    label: "The same 10-cent detune at A2, A3, A4, A5: the pulse speeds up"
+    name: detune-octaves
+    label: "The same 10-cent detune, higher up: the pulse speeds up"
     parts: ["A2", "A3", "A4", "A5"]
   - slide: 7
-    file: kick-and-bass.m4a
-    label: "Kick and bass 3 Hz apart, then in tune (headphones help)"
+    name: kick-and-bass
+    label: "Kick and bass (headphones help)"
     parts: ["3 Hz apart", "In tune"]
   - slide: 8
-    file: tempered-fifth.m4a
-    label: "A piano’s fifth (slow beat), then a pure fifth (still)"
+    name: tempered-fifth
+    label: "A piano’s fifth beats slowly, a pure fifth is still"
     parts: ["Piano fifth", "Pure fifth"]
 ---

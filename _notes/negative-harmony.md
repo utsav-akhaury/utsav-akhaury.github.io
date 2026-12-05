@@ -16,27 +16,26 @@ alt:
   - "Engineer’s take: it’s a reflection. f(n) = 7 minus n, mod 12, with C = 0. Reflect twice and you’re back."
 sounds:
   - slide: 3
-    file: c-major-mirrored.m4a
-    label: "C major, then mirrored: E becomes E flat, so C minor"
+    name: c-major-mirrored
+    label: "Mirrored, E becomes E flat"
     parts: ["C major", "C minor"]
   - slide: 4
-    file: g7-and-fm6.m4a
-    label: "G7, then its mirror image, Fm6"
+    name: g7-and-fm6
+    label: "A chord and its mirror image"
     parts: ["G7", "Fm6"]
   - slide: 5
-    file: same-pull.m4a
-    label: "G7 to C (B rises), then Fm6 to C (A flat falls)"
+    name: same-pull
+    label: "The same pull home: B rises, or A flat falls"
     parts: ["G7 to C", "Fm6 to C"]
   - slide: 6
-    file: key-flips.m4a
-    label: "C major going up, then mirrored: C minor coming down"
-    parts: ["C major, up", "Mirrored, down"]
+    name: key-flips
+    label: "A scale and its mirror image"
+    parts: ["C major, going up", "C minor, coming down"]
   - slide: 7
-    file: chord-twins.m4a
+    name: chord-twins
     label: "Six chords, each followed by its mirror twin"
-    parts: ["C / Cm", "Dm / B flat", "Em / A flat", "F / Gm", "G / Fm", "Am / E flat"]
+    parts: ["C and Cm", "Dm and B flat", "Em and A flat", "F and Gm", "G and Fm", "Am and E flat"]
   - slide: 8
     file: progression-mirrored.m4a
     label: "C, Am, F, G, then mirrored: Cm, E flat, Gm, Fm, and home to C"
-    parts: ["C, Am, F, G", "Cm, E flat, Gm, Fm, C"]
 ---

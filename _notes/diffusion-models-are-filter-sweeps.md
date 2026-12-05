@@ -19,23 +19,23 @@ sounds:
     file: white-noise.m4a
     label: "White noise: every frequency at the same strength"
   - slide: 3
-    file: filter-denoise.m4a
-    label: "A melody under hiss, then low-passed: most of the hiss is gone"
+    name: filter-denoise
+    label: "Low-passing a hissy melody removes most of the hiss"
     parts: ["Under hiss", "Low-passed"]
   - slide: 4
     file: opening-sweep.m4a
     label: "A chord behind a filter that opens: from blur to full detail"
   - slide: 5
-    file: envelope-schedules.m4a
-    label: "One note, three filter envelopes: fast, medium, slow"
+    name: envelope-schedules
+    label: "One note, three filter envelopes"
     parts: ["Fast", "Medium", "Slow"]
   - slide: 6
-    file: three-seeds.m4a
-    label: "One patch, three random seeds: three different hits"
+    name: three-seeds
+    label: "One patch, three random seeds, three different hits"
     parts: ["Seed 1", "Seed 2", "Seed 3"]
   - slide: 7
-    file: three-patches.m4a
-    label: "One noise source, three patches: wind, surf, then hi-hats"
+    name: three-patches
+    label: "One noise source, three patches"
     parts: ["Wind", "Surf", "Hi-hats"]
   - slide: 8
     file: noise-to-melody.m4a

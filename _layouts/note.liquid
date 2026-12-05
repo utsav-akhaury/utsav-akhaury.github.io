@@ -60,7 +60,7 @@ layout: default
     margin: 1rem 0 1.5rem;
   }
   /* "Hear this" clips: only the active slide's clips show, under the carousel.
-     Each clip is a group: one button for the whole clip, then a chip per part. */
+     A clip is one button, or a lead line over one button per part. */
   .note-sounds {
     display: flex;
     flex-direction: column;
@@ -84,12 +84,14 @@ layout: default
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 6px;
+    gap: 8px;
   }
-  .note-sounds-hint {
+  .note-sounds-hint,
+  .note-sound-lead {
     margin: 0;
     font-size: 0.85em;
     color: var(--global-text-color-light);
+    text-align: center;
   }
   .note-sound {
     display: inline-flex;
@@ -108,30 +110,6 @@ layout: default
   .note-sound[aria-pressed='true'] {
     background: var(--global-theme-color);
     color: var(--global-bg-color);
-  }
-  .note-sound-part {
-    padding: 1px 10px;
-    border: 1px solid var(--global-divider-color);
-    border-radius: 999px;
-    background: var(--global-bg-color);
-    color: var(--global-text-color-light);
-    font-size: 0.78em;
-    line-height: 1.5;
-    cursor: pointer;
-  }
-  .note-sound-part:hover,
-  .note-sound-part:focus-visible {
-    border-color: var(--global-theme-color);
-    color: var(--global-theme-color);
-  }
-  .note-sound-part[aria-pressed='true'] {
-    border-color: var(--global-theme-color);
-    background: var(--global-theme-color);
-    color: var(--global-bg-color);
-  }
-  .note-sound-part.note-sound-failed {
-    opacity: 0.6;
-    text-decoration: line-through;
   }
   /* Previous / Next topic links at the bottom of the page. */
   .note-pager {
@@ -233,32 +211,41 @@ layout: default
       </p>
       {% assign sound_dir = '/assets/audio/notes/' | append: page.slug | append: '/' %}
       {% for clip in page.sounds %}
-        {% assign stem = clip.file | replace: '.m4a', '' %}
-        <div class="note-sound-group" data-slide="{{ clip.slide }}" hidden>
-          <button
-            type="button"
-            class="note-sound"
-            data-src="{{ sound_dir | append: clip.file | relative_url }}"
-            aria-pressed="false"
+        {% if clip.parts %}
+          {% comment %} A split clip: its label leads, then one button per part (<name>.1.m4a, …). {% endcomment %}
+          <div
+            class="note-sound-group"
+            data-slide="{{ clip.slide }}"
+            role="group"
+            aria-labelledby="note-sound-lead-{{ forloop.index }}"
+            hidden
           >
-            <i class="fa-solid fa-volume-high" aria-hidden="true"></i><span>{{ clip.label }}</span>
-          </button>
-          {% if clip.parts %}
-            <div class="note-sound-parts" role="group" aria-label="Play one part">
+            <p class="note-sound-lead" id="note-sound-lead-{{ forloop.index }}">{{ clip.label }}</p>
+            <div class="note-sound-parts">
               {% for part in clip.parts %}
                 <button
                   type="button"
-                  class="note-sound-part"
-                  data-src="{{ sound_dir | append: stem | append: '.' | append: forloop.index | append: '.m4a' | relative_url }}"
+                  class="note-sound"
+                  data-src="{{ sound_dir | append: clip.name | append: '.' | append: forloop.index | append: '.m4a' | relative_url }}"
                   aria-pressed="false"
-                  title="Play just this part"
                 >
-                  {{ part }}
+                  <i class="fa-solid fa-volume-high" aria-hidden="true"></i><span>{{ part }}</span>
                 </button>
               {% endfor %}
             </div>
-          {% endif %}
-        </div>
+          </div>
+        {% else %}
+          <div class="note-sound-group" data-slide="{{ clip.slide }}" hidden>
+            <button
+              type="button"
+              class="note-sound"
+              data-src="{{ sound_dir | append: clip.file | relative_url }}"
+              aria-pressed="false"
+            >
+              <i class="fa-solid fa-volume-high" aria-hidden="true"></i><span>{{ clip.label }}</span>
+            </button>
+          </div>
+        {% endif %}
       {% endfor %}
     </div>
     <script>
@@ -268,16 +255,14 @@ layout: default
         if (!box || !slides) return;
         var hint = box.querySelector('.note-sounds-hint');
         var groups = Array.prototype.slice.call(box.querySelectorAll('.note-sound-group'));
-        // The whole-clip buttons and the part chips share one player.
-        var buttons = Array.prototype.slice.call(box.querySelectorAll('button[data-src]'));
+        var buttons = Array.prototype.slice.call(box.querySelectorAll('.note-sound'));
         var audio = new Audio();
         audio.preload = 'none';
         var playing = null;
 
         function setPlaying(button, on) {
           button.setAttribute('aria-pressed', String(on));
-          var icon = button.querySelector('i');
-          if (icon) icon.className = on ? 'fa-solid fa-pause' : 'fa-solid fa-volume-high';
+          button.querySelector('i').className = on ? 'fa-solid fa-pause' : 'fa-solid fa-volume-high';
         }
         function stop() {
           audio.pause();
@@ -290,9 +275,7 @@ layout: default
           var b = playing;
           stop();
           if (!b) return;
-          var icon = b.querySelector('i');
-          if (icon) icon.className = 'fa-solid fa-volume-xmark';
-          b.classList.add('note-sound-failed');
+          b.querySelector('i').className = 'fa-solid fa-volume-xmark';
           b.title = "This browser can't play the clip";
         }
         // Show only the clips for the slide on screen (slides are numbered from 1);

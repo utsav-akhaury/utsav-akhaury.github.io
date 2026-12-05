@@ -17,12 +17,12 @@ alt:
   - "Three robot voices: vocoder, talk box and Auto-Tune, with what each does and who used it."
 sounds:
   - slide: 2
-    file: synth-talks.m4a
-    label: "A voice, a synth chord, then the chord speaking the voice’s words"
+    name: synth-talks
+    label: "A vocoder makes a synth chord speak a voice’s words"
     parts: ["Voice", "Synth chord", "Vocoded"]
   - slide: 3
-    file: ten-bands.m4a
-    label: "A voice, then rebuilt from 10 band levels on a buzz"
+    name: ten-bands
+    label: "A voice rebuilt from 10 band levels on a buzz"
     parts: ["Voice", "10 bands"]
   - slide: 4
     file: voder-vowels.m4a
@@ -36,7 +36,6 @@ sounds:
   - slide: 10
     file: auto-tune.m4a
     label: "A sung line, then hard Auto-Tune snapping it to the notes"
-    parts: ["Natural", "Auto-Tuned"]
 ---
 
 My codec post showed the vocoder squeezing voices down phone lines. Here’s the rest of its story.

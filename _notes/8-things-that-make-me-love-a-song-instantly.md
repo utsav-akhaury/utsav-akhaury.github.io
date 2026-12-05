@@ -25,46 +25,40 @@ sounds:
     file: three-against-four.m4a
     label: "3 against 4: they line up only on beat one"
   - slide: 3
-    file: odd-groups.m4a
-    label: "12 counted 2-2-3, 2-3, then 16 counted 3-2-2, 3-2-2-2"
-    parts: ["12 beats", "16 beats"]
+    name: odd-groups
+    label: "Even bars counted in odd groups"
+    parts: ["12: 2-2-3, 2-3", "16: 3-2-2, 3-2-2-2"]
   - slide: 4
     file: call-and-response.m4a
     label: "A rising call on piano, then a falling answer from a voice"
-    parts: ["Call", "Response"]
   - slide: 5
     file: contrary-motion.m4a
     label: "Melody climbs while the bass falls, then the reverse, closing on C"
   - slide: 6
     file: chromatic-line.m4a
     label: "C, Cmaj7, C7, F: the top note slides C, B, B flat, A"
-    parts: ["C", "Cmaj7", "C7", "F"]
   - slide: 7
-    file: borrowed-notes.m4a
-    label: "C major, then C minor: E flat, A flat and B flat to borrow"
+    name: borrowed-notes
+    label: "Borrowing E flat, A flat and B flat from C minor"
     parts: ["C major", "C minor"]
   - slide: 8
-    file: minor-plagal.m4a
-    label: "F to C, then Fm to C: A flat falls onto G"
+    name: minor-plagal
+    label: "Minor plagal: A flat falls onto G"
     parts: ["F to C", "Fm to C"]
   - slide: 9
     file: mario-cadence.m4a
     label: "A flat, B flat, C: every voice climbs a step into C"
-    parts: ["A flat", "B flat", "C"]
   - slide: 10
-    file: colour-notes.m4a
-    label: "Phrygian flat 2, Lydian sharp 4, then Aeolian flat 6, over C"
-    parts: ["Phrygian", "Lydian", "Aeolian"]
+    name: colour-notes
+    label: "Colour notes over C"
+    parts: ["Phrygian flat 2", "Lydian sharp 4", "Aeolian flat 6"]
   - slide: 11
     file: suspension.m4a
     label: "Gsus4, G, then C minor: the C hangs, falls to B, rises home"
-    parts: ["Gsus4", "G", "C minor"]
   - slide: 12
     file: secondary-dominant.m4a
     label: "D7 to G7 to C: V of V"
-    parts: ["D7", "G7", "C"]
   - slide: 13
     file: tritone-sub.m4a
     label: "D7, D flat 7, then C: the tritone sub slides home"
-    parts: ["D7", "D flat 7", "C"]
 ---

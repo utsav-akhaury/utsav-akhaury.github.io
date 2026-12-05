@@ -18,36 +18,33 @@ alt:
   - "Physicist’s take: the higher the climb, the deeper the release. A tall hill releases more than a small one."
 sounds:
   - slide: 2
-    file: home.m4a
-    label: "The C major chord: home"
+    name: home
+    label: "Home: the C major chord"
     parts: ["One by one", "As a chord"]
   - slide: 3
     file: distance-from-home.m4a
     label: "C, Am, F, then G7: each a step further from home"
-    parts: ["C", "Am", "F", "G7"]
   - slide: 5
     file: deceptive-cadence.m4a
     label: "C, G7, then Am: it rests, but not at home"
-    parts: ["C", "G7", "Am"]
   - slide: 6
-    file: saddle-point.m4a
-    label: "Ddim7 tipping four ways: to C, E flat, G flat, then A"
+    name: saddle-point
+    label: "Ddim7 can tip four ways"
     parts: ["To C", "To E flat", "To G flat", "To A"]
   - slide: 7
     file: global-minimum.m4a
     label: "C, G7, then C: B rises to C and F falls to E"
-    parts: ["C", "G7", "C"]
   - slide: 8
-    file: mirror-paths.m4a
-    label: "G7 to C, then its mirror, Fm6, to C"
+    name: mirror-paths
+    label: "Two paths home, mirror images of each other"
     parts: ["G7 to C", "Fm6 to C"]
   - slide: 9
-    file: three-slopes.m4a
-    label: "G7, Fm6, then B flat, each landing on C"
+    name: three-slopes
+    label: "Three slopes down to C"
     parts: ["G7 to C", "Fm6 to C", "B flat to C"]
   - slide: 11
-    file: small-and-tall-hill.m4a
-    label: "A small hill (C, G, C), then a tall one that lands harder"
+    name: small-and-tall-hill
+    label: "The taller the hill, the harder the landing"
     parts: ["Small hill", "Tall hill"]
 ---
 

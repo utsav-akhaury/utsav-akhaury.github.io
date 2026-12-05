@@ -15,28 +15,28 @@ alt:
   - "Engineer’s take: a 3-bit code. Natural = 1, flat = 0. Major is 111, minor is 000; one switch is Hamming distance 1."
 sounds:
   - slide: 2
-    file: major-then-minor.m4a
-    label: "C major, then with the 3rd, 6th and 7th flattened: C minor"
+    name: major-then-minor
+    label: "Flatten C major’s 3rd, 6th and 7th"
     parts: ["Major", "Minor"]
   - slide: 4
-    file: four-majors.m4a
-    label: "The 4 majors: major, Mixolydian, harmonic major, melodic major"
+    name: four-majors
+    label: "The 4 majors"
     parts: ["Major", "Mixolydian", "Harmonic major", "Melodic major"]
   - slide: 4
-    file: four-minors.m4a
-    label: "The 4 minors: melodic minor, Dorian, harmonic minor, natural minor"
+    name: four-minors
+    label: "The 4 minors"
     parts: ["Melodic minor", "Dorian", "Harmonic minor", "Natural minor"]
   - slide: 5
-    file: one-switch-walk.m4a
-    label: "Major, Mixolydian, Dorian, natural minor: one note changes each time"
+    name: one-switch-walk
+    label: "One note changes at each step"
     parts: ["Major", "Mixolydian", "Dorian", "Natural minor"]
   - slide: 6
-    file: opposite-corners.m4a
-    label: "Twins: major and natural minor, melodic minor and melodic major"
+    name: opposite-corners
+    label: "Opposite corners are twin pairs"
     parts: ["Major", "Natural minor", "Melodic minor", "Melodic major"]
   - slide: 7
-    file: modulate.m4a
-    label: "Major to harmonic major, then minor to melodic major to Mixolydian"
+    name: modulate
+    label: "Modulating one switch at a time"
     parts: ["Major", "Harmonic major", "Natural minor", "Melodic major", "Mixolydian"]
 ---
 

@@ -17,24 +17,22 @@ alt:
   - "Physicist’s take: the universe, weather vs climate, and stock prices. Noise up close, laws from far away."
 sounds:
   - slide: 4
-    file: skeleton-then-jazz.m4a
-    label: "The plain chords, then the jazz version of the same path"
+    name: skeleton-then-jazz
+    label: "The same chord path, plain and jazzed up"
     parts: ["Plain", "Jazz"]
   - slide: 5
-    file: inside-and-outside.m4a
-    label: "G13 to C (colours from the key), then G7alt to C (from outside)"
+    name: inside-and-outside
+    label: "Colours from inside the key, then from outside"
     parts: ["G13 to C", "G7alt to C"]
   - slide: 6
     file: two-five-one.m4a
     label: "Dm7, G7, Cmaj7: the ii-V-I"
-    parts: ["Dm7", "G7", "Cmaj7"]
   - slide: 7
     file: circle-of-fifths.m4a
     label: "E7, A7, D7, G7, then C: down the circle of fifths"
-    parts: ["E7", "A7", "D7", "G7", "C"]
   - slide: 8
-    file: zoomed-out.m4a
-    label: "The busy version, then zoomed out: just the roots walking home"
+    name: zoomed-out
+    label: "Zoomed out, just the roots walk home"
     parts: ["Busy", "Zoomed out"]
 ---
 

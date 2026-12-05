@@ -19,34 +19,34 @@ alt:
   - "Uncertainty = window size: short and long wave packets beside spectral analysis with short and long windows."
 sounds:
   - slide: 3
-    file: waveforms.m4a
-    label: "Sine, square, saw"
+    name: waveforms
+    label: "Three basic waveforms"
     parts: ["Sine", "Square", "Saw"]
   - slide: 4
-    file: near-and-far.m4a
-    label: "Near, then far: quieter, duller, roomier"
+    name: near-and-far
+    label: "Further away: quieter, duller, roomier"
     parts: ["Near", "Far"]
   - slide: 5
-    file: resonance-q.m4a
-    label: "A filter sweep at low Q, then with Q turned up"
+    name: resonance-q
+    label: "One filter sweep at two resonance settings"
     parts: ["Low Q", "High Q"]
   - slide: 6
-    file: detune.m4a
-    label: "Two tones 3 Hz apart, then a supersaw"
-    parts: ["3 Hz apart", "Supersaw"]
+    name: detune
+    label: "Detuned tones beat against each other"
+    parts: ["Two tones 3 Hz apart", "Supersaw"]
   - slide: 7
-    file: doppler-and-leslie.m4a
-    label: "A siren driving past, then a spinning Leslie horn"
+    name: doppler-and-leslie
+    label: "The Doppler effect, on the road and in a speaker"
     parts: ["Siren passing", "Leslie horn"]
   - slide: 8
     file: plucked-string.m4a
     label: "A plucked string made from a delay loop"
   - slide: 9
-    file: drift.m4a
-    label: "A steady oscillator, then one that drifts"
+    name: drift
+    label: "Oscillator drift"
     parts: ["Steady", "Drifting"]
   - slide: 11
-    file: chaos-lfo.m4a
-    label: "A regular LFO, then a chaotic one that never repeats"
+    name: chaos-lfo
+    label: "A chaotic LFO never repeats"
     parts: ["Regular", "Chaotic"]
 ---

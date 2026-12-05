@@ -19,16 +19,16 @@ sounds:
     file: kepler-orbit.m4a
     label: "An elliptical orbit as pitch: highest when fast, near the Sun"
   - slide: 3
-    file: string-ratios.m4a
-    label: "1×, 2× and 3× a string’s note, then 2:1 (octave) and 3:2 (fifth)"
+    name: string-ratios
+    label: "A string’s overtones and the intervals they make"
     parts: ["1×", "2×", "3×", "2:1 octave", "3:2 fifth"]
   - slide: 4
-    file: jupiter-moons.m4a
-    label: "Io, Europa, Ganymede as beats, then as notes: near-perfect octaves"
+    name: jupiter-moons
+    label: "Io, Europa and Ganymede: near-perfect octaves"
     parts: ["As beats", "As notes"]
   - slide: 5
-    file: neptune-pluto.m4a
-    label: "Pluto, then Neptune, sped up into notes, then together: a fifth"
+    name: neptune-pluto
+    label: "Two orbits sped up into notes make a fifth"
     parts: ["Pluto", "Neptune", "Together"]
   - slide: 6
     file: trappist-1.m4a
@@ -40,8 +40,8 @@ sounds:
     file: first-chord.m4a
     label: "A low note, then tones near 2× and 3× join: the first chord"
   - slide: 9
-    file: ratios-realign.m4a
-    label: "2:1, 3:2, then 8:5 as rhythms: they realign every 2, 3 and 8 beats"
+    name: ratios-realign
+    label: "Ratios as rhythms realign every 2, 3 and 8 beats"
     parts: ["2:1", "3:2", "8:5"]
 ---
 

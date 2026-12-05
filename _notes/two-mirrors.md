@@ -14,11 +14,11 @@ alt:
   - "Engineer’s take: same code, different operators. Mirror 2 flips the switches and also swaps the 6th and 7th."
 sounds:
   - slide: 4
-    file: where-they-agree.m4a
-    label: "Pairs both mirrors agree on: major/minor, melodic minor/melodic major"
+    name: where-they-agree
+    label: "Pairs both mirrors agree on"
     parts: ["Major", "Natural minor", "Melodic minor", "Melodic major"]
   - slide: 5
-    file: where-they-split.m4a
-    label: "Harmonic major, then its two mirrors: Dorian, then harmonic minor"
+    name: where-they-split
+    label: "Harmonic major and its two mirrors"
     parts: ["Harmonic major", "Dorian", "Harmonic minor"]
 ---

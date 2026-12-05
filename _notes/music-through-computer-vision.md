@@ -18,23 +18,23 @@ sounds:
     file: twinkle.m4a
     label: "Twinkle Twinkle, the tune drawn in the spectrogram"
   - slide: 3
-    file: three-classes.m4a
-    label: "A piano note (fades), a sung note (wobbles), a snare (a burst)"
+    name: three-classes
+    label: "Three classes, three shapes: a fade, a wobble, a burst"
     parts: ["Piano", "Voice", "Snare"]
   - slide: 4
     file: piano-and-bass.m4a
     label: "Piano and bass together: every note is one box"
   - slide: 5
-    file: stem-masks.m4a
-    label: "A mix, then each stem alone: vocal, drums, bass"
+    name: stem-masks
+    label: "A mix and each of its stems alone"
     parts: ["Mix", "Vocal", "Drums", "Bass"]
   - slide: 6
-    file: cross-or-bounce.m4a
-    label: "Two scales passing: one timbre (bounce?), then two timbres (cross)"
+    name: cross-or-bounce
+    label: "Two scales passing: do they bounce or cross?"
     parts: ["One timbre", "Two timbres"]
   - slide: 7
-    file: new-key.m4a
-    label: "Twinkle in C, then in E: the same shape, moved up"
+    name: new-key
+    label: "Twinkle: the same shape, moved up"
     parts: ["In C", "In E"]
 ---
 
