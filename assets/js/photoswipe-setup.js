@@ -1,8 +1,1 @@
-import PhotoSwipeLightbox from "https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe-lightbox.esm.min.js";
-import PhotoSwipe from "https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.esm.min.js";
-const photoswipe = new PhotoSwipeLightbox({
-  gallery: ".pswp-gallery",
-  children: "a",
-  pswpModule: PhotoSwipe,
-});
-photoswipe.init();
+import PhotoSwipeLightbox from"https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe-lightbox.esm.min.js";const lightbox=new PhotoSwipeLightbox({gallery:".pswp-gallery",children:"a",pswpModule:()=>import("https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.esm.min.js"),bgOpacity:1});lightbox.on("uiRegister",()=>{lightbox.pswp.ui.registerElement({name:"caption",order:9,isButton:!1,appendTo:"root",onInit:(t,e)=>{e.on("change",()=>{const o=e.currSlide.data.element,i=o&&o.querySelector("figcaption");t.textContent=i?i.textContent.trim():""})}})}),lightbox.init();
