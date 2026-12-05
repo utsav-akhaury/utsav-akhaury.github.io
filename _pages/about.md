@@ -167,7 +167,7 @@ Across 6+ years, I've built, trained, and shipped ML systems from prototype to p
 
 My journey has taken me across India, Mauritius, France, and Switzerland, making me quietly obsessed with linguistics.
 
-Along the way, I've developed a creative side as a pianist and electronic music producer. I've been playing piano since the age of 8 and have performed live at venues ranging from Parisian bars to cultural events at the **United Nations, Geneva**. Check out my compositions and covers on the [music](/music/) page.
+Along the way, I've developed a creative side as a pianist and electronic music producer. I've been playing piano since the age of 8 and have performed live at venues ranging from Parisian bars to cultural events at the United Nations, Geneva. Check out my compositions and covers on the [music](/music/) page.
 
 On the [notes](/notes/) page, I share the analogies I keep finding between music, physics, math, and AI — in search of my own theory of everything.
 
