@@ -14,4 +14,20 @@ alt:
   - "Tune your kick: a kick tail and a bass note a few hertz apart beat, and the swells drift off the beat grid."
   - "Piano tuners count beats: C4’s third harmonic, 784.9 Hz, and G4’s second, 784.0 Hz, beat 0.9 times a second."
   - "Engineer’s take: two sines add up to one tone at their average pitch, swelling in loudness at their difference."
+sounds:
+  - slide: 3
+    file: beats-440-444.m4a
+    label: "440 Hz, then 444 Hz, then both: 4 pulses a second"
+  - slide: 4
+    file: supersaw.m4a
+    label: "One saw wave, then seven detuned saws"
+  - slide: 5
+    file: detune-octaves.m4a
+    label: "The same 10-cent detune at A2, A3, A4, A5: the pulse speeds up"
+  - slide: 7
+    file: kick-and-bass.m4a
+    label: "Kick and bass 3 Hz apart, then in tune (headphones help)"
+  - slide: 8
+    file: tempered-fifth.m4a
+    label: "A piano’s fifth (slow beat), then a pure fifth (still)"
 ---

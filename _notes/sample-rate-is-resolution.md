@@ -13,4 +13,17 @@ alt:
   - "Bit depth is colour depth: a wave and a gradient at 8 levels show steps and bands; at full depth both are smooth."
   - "Hi-res vs megapixels: 96 kHz reaches far past the ~20 kHz limit of hearing; a photo with fewer pixels looks the same."
   - "Engineer’s take: a speech model listens at 16 kHz, so hears up to 8 kHz; image models see photos at 224 × 224."
+sounds:
+  - slide: 4
+    file: aliasing-sweep.m4a
+    label: "A rising tone recorded at 8 kHz: past 4 kHz it folds back down"
+  - slide: 5
+    file: filtered-sweep.m4a
+    label: "Filtered first: past 4 kHz it simply fades out"
+  - slide: 6
+    file: bit-depth.m4a
+    label: "The same notes at 8 levels, then at full 16-bit"
+  - slide: 8
+    file: speech-16k.m4a
+    label: "A voice at full quality, then as a 16 kHz speech model hears it"
 ---

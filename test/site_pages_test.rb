@@ -17,6 +17,36 @@ class SitePagesTest < Minitest::Test
        .map { |md| File.basename(md, ".md") }
   end
 
+  def front_matter(path)
+    YAML.safe_load(File.read(path).split(/^---\s*$/)[1], permitted_classes: [Date, Time])
+  end
+
+  # Sound clips: every `sounds:` entry names a real file and a real slide.
+  def test_sound_clips_point_to_real_files_on_real_slides
+    entries = 0
+    Dir.glob("_notes/*.md").each do |md|
+      fm = front_matter(md)
+      slug = File.basename(md, ".md")
+      Array(fm["sounds"]).each do |s|
+        entries += 1
+        assert File.exist?("assets/audio/notes/#{slug}/#{s["file"]}"), "#{slug}: #{s["file"]} missing"
+        assert_includes 1..fm["alt"].size, s["slide"], "#{slug}: slide #{s["slide"]} out of range"
+        refute_empty s["label"].to_s, "#{slug}: clip without a label"
+      end
+    end
+    assert_equal 17, entries
+  end
+
+  # The topic page renders one button per clip, tied to its slide, hidden until the script runs.
+  def test_topic_page_has_slide_synced_sound_buttons
+    page = html("notes/your-favourite-edm-is-full-of-beats/index.html")
+    assert_match(/<div class="note-sounds"[^>]*\bhidden\b/, page)
+    buttons = page.scan(%r{<button[^>]*class="note-sound"[^>]*data-slide="(\d+)"[^>]*data-src="([^"]+)"}m)
+    assert_equal %w[3 4 5 7 8], buttons.map(&:first)
+    buttons.each { |_, src| assert File.exist?("_site#{src}"), "#{src} not published" }
+    refute_includes html("notes/negative-harmony/index.html"), 'class="note-sounds"'
+  end
+
   # 3 — About shows the first three notes (the user's curated order) as covers.
   def test_about_shows_first_three_note_covers
     about = html("index.html")

@@ -17,4 +17,29 @@ alt:
   - "Sympathy = string resonance: piano strings ringing along with a struck note beside added string resonance."
   - "Chaos = living LFOs: the Lorenz attractor beside a regular LFO and a chaotic one that never repeats."
   - "Uncertainty = window size: short and long wave packets beside spectral analysis with short and long windows."
+sounds:
+  - slide: 3
+    file: waveforms.m4a
+    label: "Sine, square, saw"
+  - slide: 4
+    file: near-and-far.m4a
+    label: "Near, then far: quieter, duller, roomier"
+  - slide: 5
+    file: resonance-q.m4a
+    label: "A filter sweep at low Q, then with Q turned up"
+  - slide: 6
+    file: detune.m4a
+    label: "Two tones 3 Hz apart, then a supersaw"
+  - slide: 7
+    file: doppler-and-leslie.m4a
+    label: "A siren driving past, then a spinning Leslie horn"
+  - slide: 8
+    file: plucked-string.m4a
+    label: "A plucked string made from a delay loop"
+  - slide: 9
+    file: drift.m4a
+    label: "A steady oscillator, then one that drifts"
+  - slide: 11
+    file: chaos-lfo.m4a
+    label: "A regular LFO, then a chaotic one that never repeats"
 ---

@@ -59,6 +59,37 @@ layout: default
     justify-content: center;
     margin: 1rem 0 1.5rem;
   }
+  /* "Hear this" clips: only the active slide's clips show, under the carousel. */
+  .note-sounds {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    max-width: 540px;
+    margin: -0.5rem auto 1.25rem;
+  }
+  .note-sounds[hidden],
+  .note-sound[hidden] {
+    display: none;
+  }
+  .note-sound {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border: 1px solid var(--global-theme-color);
+    border-radius: 999px;
+    background: var(--global-bg-color);
+    color: var(--global-theme-color);
+    font-size: 0.85em;
+    line-height: 1.4;
+    text-align: left;
+    cursor: pointer;
+  }
+  .note-sound[aria-pressed='true'] {
+    background: var(--global-theme-color);
+    color: var(--global-bg-color);
+  }
   /* Previous / Next topic links at the bottom of the page. */
   .note-pager {
     display: grid;
@@ -150,6 +181,72 @@ layout: default
         </swiper-slide>
       {% endfor %}
     </swiper-container>
+  {% endif %}
+
+  {% if page.sounds and page.slides.size > 0 %}
+    <div class="note-sounds" hidden>
+      {% for clip in page.sounds %}
+        <button
+          type="button"
+          class="note-sound"
+          data-slide="{{ clip.slide }}"
+          data-src="{{ '/assets/audio/notes/' | append: page.slug | append: '/' | append: clip.file | relative_url }}"
+          aria-pressed="false"
+          hidden
+        >
+          <i class="fa-solid fa-volume-high" aria-hidden="true"></i><span>{{ clip.label }}</span>
+        </button>
+      {% endfor %}
+    </div>
+    <script>
+      (function () {
+        var box = document.querySelector('.note-sounds');
+        var slides = document.querySelector('swiper-container.note-slides');
+        if (!box || !slides) return;
+        var buttons = Array.prototype.slice.call(box.querySelectorAll('.note-sound'));
+        var audio = new Audio();
+        audio.preload = 'none';
+        var playing = null;
+
+        function setPlaying(button, on) {
+          button.setAttribute('aria-pressed', String(on));
+          var icon = button.querySelector('i');
+          icon.className = on ? 'fa-solid fa-pause' : 'fa-solid fa-volume-high';
+        }
+        function stop() {
+          audio.pause();
+          if (playing) setPlaying(playing, false);
+          playing = null;
+        }
+        // Show only the clips for the slide on screen (slides are numbered from 1).
+        function showSlide(index) {
+          stop();
+          var any = false;
+          buttons.forEach(function (b) {
+            var on = Number(b.dataset.slide) === index + 1;
+            b.hidden = !on;
+            if (on) any = true;
+          });
+          box.hidden = !any;
+        }
+
+        buttons.forEach(function (b) {
+          b.addEventListener('click', function () {
+            if (playing === b) return stop();
+            stop();
+            audio.src = b.dataset.src;
+            audio.play();
+            playing = b;
+            setPlaying(b, true);
+          });
+        });
+        audio.addEventListener('ended', stop);
+        slides.addEventListener('swiperslidechange', function () {
+          showSlide(slides.swiper ? slides.swiper.activeIndex : 0);
+        });
+        showSlide(0);
+      })();
+    </script>
   {% endif %}
 
   {% if page.instagram or page.pdf_url %}
