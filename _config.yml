@@ -332,6 +332,7 @@ filtered_bibtex_keywords:
     html,
     inspirehep_id,
     pdf,
+    plain,
     pmid,
     poster,
     preview,

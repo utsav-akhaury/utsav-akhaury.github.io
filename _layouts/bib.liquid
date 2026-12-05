@@ -3,7 +3,7 @@
 <div class="row">
   {% if site.enable_publication_thumbnails %}
     <div class="col col-sm-2 abbr">
-      {%- if entry.abbr and entry.preview == nil -%}
+      {%- if entry.abbr and entry.preview == null -%}
         {%- if site.data.venues[entry.abbr] -%}
           {% assign venue_style = null %}
           {% if site.data.venues[entry.abbr].color != blank %}
@@ -196,6 +196,9 @@
           {%- if entry.award_name %}{{ entry.award_name }}{% else %}Awarded{% endif -%}
         </a>
       {% endif %}
+      {% if entry.plain %}
+        <a href="{{ entry.plain | relative_url }}" class="btn btn-sm z-depth-0" role="button">Plain-language version</a>
+      {% endif %}
       {% if entry.abstract %}
         <a class="abstract btn btn-sm z-depth-0" role="button">Abs</a>
       {% endif %}
@@ -248,7 +251,7 @@
         <a href="{{ entry.code }}" class="btn btn-sm z-depth-0" role="button">Code</a>
       {% endif %}
       {% if entry.poster %}
-        {% if entry.poster == true or entry.poster == "true" %}
+        {% if entry.poster == true or entry.poster == 'true' %}
           <a class="btn btn-sm z-depth-0" role="button">Poster</a>
         {% elsif entry.poster contains '://' %}
           <a href="{{ entry.poster }}" class="btn btn-sm z-depth-0" role="button">Poster</a>

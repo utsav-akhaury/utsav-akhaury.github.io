@@ -31,7 +31,7 @@ I'm an engineer with a long-standing passion for AI/ML and computer vision — o
 
 I now apply that foundation as an **AI Software Engineer** at [Spot AI](https://spot.ai), working on _Agentic Vision_ — AI that sees, reasons, and acts on real-time video.
 
-I hold a **PhD in Physics** from École Polytechnique Fédérale de Lausanne (EPFL). My [thesis](https://infoscience.epfl.ch/entities/publication/bc2e9888-d73a-47f6-bdd6-630621730fec) focused on deep learning–based image enhancement, working with data from flagship NASA and European Space Agency (ESA) missions like _Hubble_, _James Webb_, and _Euclid_. For the plain-language version, see: [An optician for the universe](/notes/an-optician-for-the-universe/).
+I hold a **PhD in Physics** from École Polytechnique Fédérale de Lausanne (EPFL). My [thesis](https://infoscience.epfl.ch/entities/publication/bc2e9888-d73a-47f6-bdd6-630621730fec) focused on deep learning–based image enhancement, working with data from flagship NASA and European Space Agency (ESA) missions like _Hubble_, _James Webb_, and _Euclid_.
 
 Across 6+ years, I've built, trained, and shipped ML systems from prototype to production, with deep experience in HPC environments (multi-node GPU training, distributed data pipelines). In 2021, I was a [Google Summer of Code](https://summerofcode.withgoogle.com/archive/2021/projects/5922912141312000) contributor, building ML surrogates for physics-based simulation.
 
@@ -111,6 +111,20 @@ Across 6+ years, I've built, trained, and shipped ML systems from prototype to p
   @media (max-width: 575.98px) {
     .profile { margin-bottom: 1.75rem; }
   }
+
+  .notes-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    max-width: 560px;
+    margin: 0.25rem 0 1rem;
+  }
+  .notes-strip figure { margin: 0; }
+  .notes-strip img { aspect-ratio: 4 / 5; object-fit: cover; }
+  .notes-strip-card { display: block; transition: transform 150ms ease; }
+  @media (hover: hover) {
+    .notes-strip-card:hover { transform: translateY(-3px); }
+  }
 </style>
 
 <script>
@@ -170,5 +184,17 @@ My journey has taken me across India, Mauritius, France, and Switzerland, making
 Along the way, I've developed a creative side as a pianist and electronic music producer. I've been playing piano since the age of 8 and have performed live at venues ranging from Parisian bars to cultural events at the United Nations, Geneva. Check out my compositions and covers on the [music](/music/) page.
 
 On the [notes](/notes/) page, I share the analogies I keep finding between music, physics, math, and AI — in search of my own theory of everything.
+
+<div class="notes-strip">
+  {% assign strip_notes = site.notes | sort: 'order', 'last' %}
+  {% for note in strip_notes limit: 3 %}
+    {% if note.slides.size > 0 %}
+      {% assign cover = note.slides.first %}
+      <a class="notes-strip-card" href="{{ note.url | relative_url }}">
+        {% include figure.liquid path=cover.path alt=cover.alt sizes="(min-width: 768px) 180px, 30vw" class="img-fluid rounded z-depth-1" %}
+      </a>
+    {% endif %}
+  {% endfor %}
+</div>
 
 <!-- The best way to reach me is by email. -->

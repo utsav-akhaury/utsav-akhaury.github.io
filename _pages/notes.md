@@ -102,6 +102,42 @@ og_image: https://utsav-akhaury.github.io/assets/img/og/notes.jpg
     opacity: 0.6;
     margin-left: 2px;
   }
+  .note-card {
+    position: relative;
+  }
+  /* Labels sit on the cover's bottom edge and fade in on hover (devices with a mouse only). */
+  .note-card-tags {
+    position: absolute;
+    left: 8px;
+    bottom: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 150ms ease;
+  }
+  .note-card-tag {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    font-size: 0.75em;
+    line-height: 1.5;
+  }
+  @media (hover: hover) {
+    .note-card {
+      transition: transform 150ms ease;
+    }
+    .note-card:hover,
+    .note-card:focus-visible {
+      transform: translateY(-4px);
+    }
+    .note-card:hover .note-card-tags,
+    .note-card:focus-visible .note-card-tags {
+      opacity: 1;
+    }
+  }
   .note-card-fallback {
     display: flex;
     align-items: center;
@@ -146,6 +182,15 @@ og_image: https://utsav-akhaury.github.io/assets/img/og/notes.jpg
       {% else %}
         <div class="note-card-fallback">{{ note.title }}</div>
       {% endif %}
+      {% assign note_lenses = note.category | join: ' ' | split: ' ' %}
+      <span class="note-card-tags" aria-hidden="true">
+        {%- for f in page.music_filters -%}
+          {%- if note.music == f.key -%}<span class="note-card-tag">{{ f.label }}</span>{%- endif -%}
+        {%- endfor -%}
+        {%- for f in page.lenses -%}
+          {%- if note_lenses contains f.key -%}<span class="note-card-tag">{{ f.label }}</span>{%- endif -%}
+        {%- endfor -%}
+      </span>
     </a>
   {% endfor %}
 </div>
