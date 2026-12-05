@@ -14,6 +14,28 @@ alt:
   - "Prompt = patch: synth knobs shaping a filter beside a text prompt steering an image."
   - "Full circle: a spectrogram played back as sound beside noise denoised into a spectrogram."
   - "Where it breaks: one fixed filter curve beside a large learned network."
+sounds:
+  - slide: 2
+    file: white-noise.m4a
+    label: "White noise: every frequency at the same strength"
+  - slide: 3
+    file: filter-denoise.m4a
+    label: "A melody under hiss, then low-passed: most of the hiss is gone"
+  - slide: 4
+    file: opening-sweep.m4a
+    label: "A chord behind a filter that opens: from blur to full detail"
+  - slide: 5
+    file: envelope-schedules.m4a
+    label: "One note, three filter envelopes: fast, medium, slow"
+  - slide: 6
+    file: three-seeds.m4a
+    label: "One patch, three random seeds: three different hits"
+  - slide: 7
+    file: three-patches.m4a
+    label: "One noise source, three patches: wind, surf, then hi-hats"
+  - slide: 8
+    file: noise-to-melody.m4a
+    label: "Pure noise, denoised step by step until a melody appears"
 ---
 
 Noise drowns an image’s fine detail first, so a diffusion model tends to rebuild coarse structure first and fine detail last. Researchers describe this as approximate spectral autoregression: generation that moves from low to high frequencies.

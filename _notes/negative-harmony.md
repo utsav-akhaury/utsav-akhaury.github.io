@@ -14,4 +14,23 @@ alt:
   - "Every chord has a twin: I and i, ii and flat VII, iii and flat VI, IV and v, V and iv, vi and flat III."
   - "Try it: C, Am, F, G mirrors to Cm, E flat, Gm, Fm. End on C for a minor plagal cadence."
   - "Engineer’s take: it’s a reflection. f(n) = 7 minus n, mod 12, with C = 0. Reflect twice and you’re back."
+sounds:
+  - slide: 3
+    file: c-major-mirrored.m4a
+    label: "C major, then mirrored: E becomes E flat, so C minor"
+  - slide: 4
+    file: g7-and-fm6.m4a
+    label: "G7, then its mirror image, Fm6"
+  - slide: 5
+    file: same-pull.m4a
+    label: "G7 to C (B rises), then Fm6 to C (A flat falls)"
+  - slide: 6
+    file: key-flips.m4a
+    label: "C major going up, then mirrored: C minor coming down"
+  - slide: 7
+    file: chord-twins.m4a
+    label: "Six chords, each followed by its mirror twin"
+  - slide: 8
+    file: progression-mirrored.m4a
+    label: "C, Am, F, G, then mirrored: Cm, E flat, Gm, Fm, and home to C"
 ---

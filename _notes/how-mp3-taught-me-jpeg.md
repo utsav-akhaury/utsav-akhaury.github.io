@@ -14,6 +14,31 @@ alt:
   - "Masking = hidden detail: a loud note hiding a quiet one beside a sky and grass compressed with the same setting."
   - "Dither = dithering: four-level steps and dithered steps, in a sine wave and in a gradient."
   - "Phase holds the shape: drum hits melting into a wash beside two photos with their phases swapped."
+sounds:
+  - slide: 2
+    file: mp3-quality.m4a
+    label: "A loop, then a good MP3 (sounds the same), then a tiny one (doesn’t)"
+  - slide: 3
+    file: built-from-frequencies.m4a
+    label: "A tone built up from its frequencies, one at a time"
+  - slide: 4
+    file: flac-residual.m4a
+    label: "A loop, then only the prediction errors FLAC stores (turned up)"
+  - slide: 5
+    file: pre-echo.m4a
+    label: "Sharp hits, then squeezed MP3-style: noise smears in before each hit"
+  - slide: 6
+    file: 14-bands.m4a
+    label: "A voice, then rebuilt from just 14 band levels"
+  - slide: 7
+    file: masking.m4a
+    label: "A soft beep, then the same beep under a loud sound: it vanishes"
+  - slide: 8
+    file: dither.m4a
+    label: "A tone at a few levels: gritty steps, then dithered: smooth hiss"
+  - slide: 9
+    file: scrambled-phase.m4a
+    label: "A drum loop, then the same frequencies with scrambled phase: a wash"
 ---
 
 MP3 is JPEG, FLAC is PNG, a vocoder is a mosaic. Here are 7 codec twins.

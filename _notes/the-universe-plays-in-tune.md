@@ -14,6 +14,31 @@ alt:
   - "Resonance = polyrhythm: Pluto hits twice while Neptune hits three times, landing together on the first beat."
   - "The first chord: a sketch of early-universe sound peaks, a fundamental, then peaks near 2 and 3 times its scale."
   - "Physicist’s take: frequency ratios are inverse period ratios; 2:1, 3:2 and 8:5 realign every 2, 3 and 8 beats."
+sounds:
+  - slide: 2
+    file: kepler-orbit.m4a
+    label: "An elliptical orbit as pitch: highest when fast, near the Sun"
+  - slide: 3
+    file: string-ratios.m4a
+    label: "1×, 2× and 3× a string’s note, then 2:1 (octave) and 3:2 (fifth)"
+  - slide: 4
+    file: jupiter-moons.m4a
+    label: "Io, Europa, Ganymede as beats, then as notes: near-perfect octaves"
+  - slide: 5
+    file: neptune-pluto.m4a
+    label: "Pluto, then Neptune, sped up into notes, then together: a fifth"
+  - slide: 6
+    file: trappist-1.m4a
+    label: "TRAPPIST-1’s seven planets as notes, added from the outermost in"
+  - slide: 7
+    file: three-against-two.m4a
+    label: "Neptune’s 3 against Pluto’s 2: two drums meeting on beat one"
+  - slide: 8
+    file: first-chord.m4a
+    label: "A low note, then tones near 2× and 3× join: the first chord"
+  - slide: 9
+    file: ratios-realign.m4a
+    label: "2:1, 3:2, then 8:5 as rhythms: they realign every 2, 3 and 8 beats"
 ---
 
 A plucked string vibrates at 1×, 2× and 3× its pitch, and those ratios are the octave and the fifth. Jupiter’s moons orbit in a 1:2:4 lock, Neptune and Pluto in a 3:2 fifth, and the seven planets of TRAPPIST-1, a small star 40 light-years away, form a whole progression. Even the early universe rang, with a fundamental and overtones.

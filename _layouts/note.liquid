@@ -69,8 +69,14 @@ layout: default
     margin: -0.5rem auto 1.25rem;
   }
   .note-sounds[hidden],
-  .note-sound[hidden] {
+  .note-sound[hidden],
+  .note-sounds-hint[hidden] {
     display: none;
+  }
+  .note-sounds-hint {
+    margin: 0;
+    font-size: 0.85em;
+    color: var(--global-text-color-light);
   }
   .note-sound {
     display: inline-flex;
@@ -185,6 +191,9 @@ layout: default
 
   {% if page.sounds and page.slides.size > 0 %}
     <div class="note-sounds" hidden>
+      <p class="note-sounds-hint" hidden>
+        <i class="fa-solid fa-volume-high" aria-hidden="true"></i> This note has sound on {{ page.sound_slides }}.
+      </p>
       {% for clip in page.sounds %}
         <button
           type="button"
@@ -203,6 +212,7 @@ layout: default
         var box = document.querySelector('.note-sounds');
         var slides = document.querySelector('swiper-container.note-slides');
         if (!box || !slides) return;
+        var hint = box.querySelector('.note-sounds-hint');
         var buttons = Array.prototype.slice.call(box.querySelectorAll('.note-sound'));
         var audio = new Audio();
         audio.preload = 'none';
@@ -218,7 +228,17 @@ layout: default
           if (playing) setPlaying(playing, false);
           playing = null;
         }
-        // Show only the clips for the slide on screen (slides are numbered from 1).
+        // A browser without the AAC decoder (VS Code's preview, some Linux builds)
+        // can't play the clip: reset the button and say so instead of a stuck pause icon.
+        function failed() {
+          var b = playing;
+          stop();
+          if (!b) return;
+          b.querySelector('i').className = 'fa-solid fa-volume-xmark';
+          b.title = "This browser can't play the clip";
+        }
+        // Show only the clips for the slide on screen (slides are numbered from 1);
+        // slide 1 also says which slides have sound.
         function showSlide(index) {
           stop();
           var any = false;
@@ -227,6 +247,10 @@ layout: default
             b.hidden = !on;
             if (on) any = true;
           });
+          if (hint) {
+            hint.hidden = index !== 0;
+            if (index === 0) any = true;
+          }
           box.hidden = !any;
         }
 
@@ -235,12 +259,18 @@ layout: default
             if (playing === b) return stop();
             stop();
             audio.src = b.dataset.src;
-            audio.play();
             playing = b;
             setPlaying(b, true);
+            var started = audio.play();
+            if (started && started.catch) {
+              started.catch(function (err) {
+                if (err && err.name !== 'AbortError') failed();
+              });
+            }
           });
         });
         audio.addEventListener('ended', stop);
+        audio.addEventListener('error', failed);
         slides.addEventListener('swiperslidechange', function () {
           showSlide(slides.swiper ? slides.swiper.activeIndex : 0);
         });

@@ -56,6 +56,17 @@ class NotesSlidesTest < Minitest::Test
     assert_equal [], NotesSlides.slides_for("d", 0, "D", nil)
   end
 
+  # The slide-1 hint names the slides that have sound, the way a person would write them.
+  def test_slide_list_reads_like_a_sentence
+    assert_equal "slide 3", NotesSlides.slide_list([3])
+    assert_equal "slide 4", NotesSlides.slide_list([4, 4])
+    assert_equal "slides 3 and 4", NotesSlides.slide_list([4, 3])
+    assert_equal "slides 3–5, 7 and 8", NotesSlides.slide_list([3, 4, 5, 7, 8])
+    assert_equal "slides 3, 4, 6 and 8", NotesSlides.slide_list([3, 4, 6, 8])
+    assert_equal "slides 2–13", NotesSlides.slide_list((2..13).to_a)
+    assert_equal "", NotesSlides.slide_list([])
+  end
+
   def test_slides_for_escapes_quotes_for_html_attributes
     slides = NotesSlides.slides_for("d", 2, 'My "deck"', ['The word "aliasing"'])
     assert_equal "The word &quot;aliasing&quot;", slides[0]["alt"]

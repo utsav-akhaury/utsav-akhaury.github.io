@@ -12,4 +12,11 @@ alt:
   - "Where they split: harmonic major becomes Dorian under mirror 1, but harmonic minor under mirror 2."
   - "Two symmetries: mirror 1 is a point reflection through the cube’s centre; mirror 2 is a half-turn about an axis."
   - "Engineer’s take: same code, different operators. Mirror 2 flips the switches and also swaps the 6th and 7th."
+sounds:
+  - slide: 4
+    file: where-they-agree.m4a
+    label: "Pairs both mirrors agree on: major/minor, melodic minor/melodic major"
+  - slide: 5
+    file: where-they-split.m4a
+    label: "Harmonic major, then its two mirrors: Dorian, then harmonic minor"
 ---

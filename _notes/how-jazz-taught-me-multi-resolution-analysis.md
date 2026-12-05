@@ -15,6 +15,22 @@ alt:
   - "Lower the resolution and it resolves: the restless curve with a smooth dashed trend line landing at home."
   - "Engineer’s take: one wavelet at three scales. Scale 1 is high frequency, scale 2 mid, scale 3 low."
   - "Physicist’s take: the universe, weather vs climate, and stock prices. Noise up close, laws from far away."
+sounds:
+  - slide: 4
+    file: skeleton-then-jazz.m4a
+    label: "The plain chords, then the jazz version of the same path"
+  - slide: 5
+    file: inside-and-outside.m4a
+    label: "G13 to C (colours from the key), then G7alt to C (from outside)"
+  - slide: 6
+    file: two-five-one.m4a
+    label: "Dm7, G7, Cmaj7: the ii-V-I"
+  - slide: 7
+    file: circle-of-fifths.m4a
+    label: "E7, A7, D7, G7, then C: down the circle of fifths"
+  - slide: 8
+    file: zoomed-out.m4a
+    label: "The busy version, then zoomed out: just the roots walking home"
 ---
 
 Up close, the chords feel like a string of local minima with no global minimum. Zoom out, and the roots walk the circle of fifths straight home. Jazz is multi-scale resolution: resolution in the physics sense, and in the musical one.

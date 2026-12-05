@@ -19,6 +19,40 @@ alt:
   - "Starquake = resonator: the Sun and its five-minute oscillations beside a resonator ringing at chosen pitches."
   - "My PhD = deconvolution: a blurred galaxy sharpened by AI beside a de-reverb plugin removing a clap’s echo."
   - "Sources: the LIGO and COSMOGRAIL data, my SUNet paper, and credits for every image in the carousel."
+sounds:
+  - slide: 3
+    file: held-and-plucked.m4a
+    label: "One note held like a lead, then plucked: a slow fade vs a fast one"
+  - slide: 4
+    file: tape-slowdown.m4a
+    label: "A phrase, then slowed like tape: longer and lower"
+  - slide: 5
+    file: pulsar-and-gate.m4a
+    label: "Ticks at the Crab pulsar’s rate (30 a second), then a trance-gated pad"
+  - slide: 6
+    file: tape-stop.m4a
+    label: "A beat, then a tape stop: slowing and sinking to a halt"
+  - slide: 7
+    file: chirp-and-riser.m4a
+    label: "A merger chirp (a model, two octaves up), then a riser into a hit"
+  - slide: 8
+    file: light-echo.m4a
+    label: "One hit, then the same hit with a long reverb tail"
+  - slide: 9
+    file: multi-tap.m4a
+    label: "A note, then a multi-tap delay: copies at set gaps and levels"
+  - slide: 10
+    file: microlensing-swell.m4a
+    label: "A pad swelling in the shape of a microlensing light curve"
+  - slide: 11
+    file: dispersion-and-spring.m4a
+    label: "A click, then dispersed into a falling sweep, then a spring reverb"
+  - slide: 12
+    file: resonators.m4a
+    label: "Noise bursts, then the same bursts through resonators tuned to C, E, G"
+  - slide: 13
+    file: de-reverb.m4a
+    label: "A clap in a big room, then de-reverbed: just the dry clap"
 ---
 
 During my PhD, my colleagues and I talked about turning astrophysics into guitar pedals. Turns out space already applies the effects: a supernova is a transient shaper, a pulsar is a trance gate, a black hole is a tape stop. Here are 10 of them.

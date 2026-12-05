@@ -17,4 +17,44 @@ alt:
   - "7. Suspensions: Gsus4 to G to C minor. The C hangs on, falls to B, then B rises home to C."
   - "8. Secondary dominants, aka V of V: D7 to G7 to C on three keyboards."
   - "Tritone sub: D7 to D flat 7 to C. D flat 7 shares G7’s F and B, so it pulls home the same way."
+sounds:
+  - slide: 2
+    file: seven-eight.m4a
+    label: "7/8, counted 2+2+3"
+  - slide: 2
+    file: three-against-four.m4a
+    label: "3 against 4: they line up only on beat one"
+  - slide: 3
+    file: odd-groups.m4a
+    label: "12 counted 2-2-3, 2-3, then 16 counted 3-2-2, 3-2-2-2"
+  - slide: 4
+    file: call-and-response.m4a
+    label: "A rising call on piano, then a falling answer from a voice"
+  - slide: 5
+    file: contrary-motion.m4a
+    label: "Melody climbs while the bass falls, then the reverse, closing on C"
+  - slide: 6
+    file: chromatic-line.m4a
+    label: "C, Cmaj7, C7, F: the top note slides C, B, B flat, A"
+  - slide: 7
+    file: borrowed-notes.m4a
+    label: "C major, then C minor: E flat, A flat and B flat to borrow"
+  - slide: 8
+    file: minor-plagal.m4a
+    label: "F to C, then Fm to C: A flat falls onto G"
+  - slide: 9
+    file: mario-cadence.m4a
+    label: "A flat, B flat, C: every voice climbs a step into C"
+  - slide: 10
+    file: colour-notes.m4a
+    label: "Phrygian flat 2, Lydian sharp 4, then Aeolian flat 6, over C"
+  - slide: 11
+    file: suspension.m4a
+    label: "Gsus4, G, then C minor: the C hangs, falls to B, rises home"
+  - slide: 12
+    file: secondary-dominant.m4a
+    label: "D7 to G7 to C: V of V"
+  - slide: 13
+    file: tritone-sub.m4a
+    label: "D7, D flat 7, then C: the tritone sub slides home"
 ---

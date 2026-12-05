@@ -18,6 +18,37 @@ alt:
   - "Mid/side = luma/chroma: left/right become mid (shared) and side (width); an image becomes sharp brightness, blocky colour."
   - "Foldover = moiré: harmonics above the Nyquist limit fold back as fake notes; aliased rings; wheels spinning backwards."
   - "Waveforms = stripes: sine, triangle, square and saw with their harmonics, and the same four drawn as stripes."
+sounds:
+  - slide: 4
+    file: eq-blur-and-edges.m4a
+    label: "A loop, then low-passed (the blur), then high-passed (the edges)"
+  - slide: 5
+    file: compression.m4a
+    label: "Loud and soft notes, then compressed: pulled closer together"
+  - slide: 6
+    file: room-reverb.m4a
+    label: "A dry clap, then the same clap smeared by a room"
+  - slide: 7
+    file: saturation.m4a
+    label: "A clean tone, softly saturated, then bit-crushed into steps"
+  - slide: 8
+    file: chorus.m4a
+    label: "A dry synth line, then chorused: wobbling, slightly late copies"
+  - slide: 9
+    file: flanger.m4a
+    label: "Noise, then drums, through a flanger: notches sweeping"
+  - slide: 10
+    file: echoes.m4a
+    label: "A pluck, then the same pluck with fading echoes"
+  - slide: 11
+    file: mid-side.m4a
+    label: "A stereo mix, then mid only (centre), then side only (width)"
+  - slide: 12
+    file: foldover.m4a
+    label: "A rising saw, clean, then with harmonics folding back as fake notes"
+  - slide: 13
+    file: four-waveforms.m4a
+    label: "Sine, triangle, square, saw"
 ---
 
 Curiosity about electronic music led me to electronics engineering. From signals, I moved to images: a [PhD in astrophysics](/notes/an-optician-for-the-universe/), training AI to de-blur telescope images. That took me deeper into computer vision.

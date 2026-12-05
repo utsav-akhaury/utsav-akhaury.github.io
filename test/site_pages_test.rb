@@ -34,7 +34,7 @@ class SitePagesTest < Minitest::Test
         refute_empty s["label"].to_s, "#{slug}: clip without a label"
       end
     end
-    assert_equal 17, entries
+    assert_equal 160, entries
   end
 
   # The topic page renders one button per clip, tied to its slide, hidden until the script runs.
@@ -44,7 +44,21 @@ class SitePagesTest < Minitest::Test
     buttons = page.scan(%r{<button[^>]*class="note-sound"[^>]*data-slide="(\d+)"[^>]*data-src="([^"]+)"}m)
     assert_equal %w[3 4 5 7 8], buttons.map(&:first)
     buttons.each { |_, src| assert File.exist?("_site#{src}"), "#{src} not published" }
-    refute_includes html("notes/negative-harmony/index.html"), 'class="note-sounds"'
+    refute_includes html("notes/an-optician-for-the-universe/index.html"), 'class="note-sounds"'
+  end
+
+  # Slide 1 of every topic with clips says where the sound is, so nobody misses the buttons.
+  def test_first_slide_says_which_slides_have_sound
+    page = html("notes/your-favourite-edm-is-full-of-beats/index.html")
+    hint = page[%r{<p class="note-sounds-hint".*?</p>}m]
+    refute_nil hint, "slide-1 sound hint missing"
+    assert_includes hint, "This note has sound on slides 3–5, 7 and 8."
+    Dir.glob("_notes/*.md").each do |md|
+      next unless front_matter(md)["sounds"]
+      slug = File.basename(md, ".md")
+      assert_includes html("notes/#{slug}/index.html"), 'class="note-sounds-hint"', "#{slug}: no sound hint"
+    end
+    refute_includes html("notes/an-optician-for-the-universe/index.html"), 'class="note-sounds-hint"'
   end
 
   # 3 — About shows the first three notes (the user's curated order) as covers.

@@ -12,4 +12,23 @@ alt:
   - "Normalisation is auto-exposure: four tracks turned to about −14 LUFS, like four photos evened out to one exposure."
   - "Dithering is dithering: a sky and a sine wave cut to a few levels show steps; with a little noise first, they turn to grain."
   - "Producer’s take: an over-cooked HDR photo beside a squashed, flat master; both lose the contrast that made them exciting."
+sounds:
+  - slide: 2
+    file: compression.m4a
+    label: "A quiet bar and a loud one, then compressed: closer together"
+  - slide: 3
+    file: clipping.m4a
+    label: "A clean loop, then clipped flat at 0 dBFS: harsh and crunchy"
+  - slide: 4
+    file: eq-matching.m4a
+    label: "Three tracks: dark, harsh, boomy, then EQ’d to match"
+  - slide: 5
+    file: normalisation.m4a
+    label: "Three tracks at uneven loudness, then normalised to one level"
+  - slide: 6
+    file: dither.m4a
+    label: "A fading note cut to a few levels: gritty steps, then dithered"
+  - slide: 7
+    file: squashed-master.m4a
+    label: "A punchy mix, then squashed loud: the hits lose their snap"
 ---

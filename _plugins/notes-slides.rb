@@ -121,6 +121,19 @@ module NotesSlides
     end
   end
 
+  # "slides 3–5, 7 and 8": which slides have sound clips, for the hint on slide 1.
+  # Runs of three or more become a range; shorter runs are listed one by one.
+  def slide_list(numbers)
+    nums = numbers.map(&:to_i).uniq.sort
+    return "" if nums.empty?
+
+    parts = nums.slice_when { |a, b| b != a + 1 }.flat_map do |run|
+      run.size >= 3 ? ["#{run.first}–#{run.last}"] : run.map(&:to_s)
+    end
+    list = parts.size == 1 ? parts.first : "#{parts[0..-2].join(', ')} and #{parts.last}"
+    "#{nums.size == 1 ? 'slide' : 'slides'} #{list}"
+  end
+
   # Attaches slide data to each notes doc and keeps PDFs out of _site
   # unless the topic opts in with `download: true`.
   def attach(site)
@@ -140,6 +153,8 @@ module NotesSlides
         warn("#{slug}: #{alts.size} alt texts but #{count} slides; extra alt texts are ignored.")
       end
       doc.data["slides"] = slides_for(slug, count, doc.data["title"], alts)
+      sounds = doc.data["sounds"]
+      doc.data["sound_slides"] = slide_list(sounds.map { |s| s["slide"] }) if sounds.is_a?(Array) && !sounds.empty?
       if count.positive?
         image = File.exist?(File.join(site.source, "assets", "img", "notes", slug, SHARE)) ? SHARE : "01.jpg"
         doc.data["og_image"] = "#{site.config['url']}#{site.config['baseurl']}/assets/img/notes/#{slug}/#{image}"

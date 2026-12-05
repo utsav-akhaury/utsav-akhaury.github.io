@@ -15,4 +15,29 @@ alt:
   - "A 4 by 4 grid: every dominant reaches C, E flat, G flat and A, using each door once per row and column."
   - "Only 3 distinct dim7 chords: Cdim7, C sharp dim7, Ddim7. Each opens four homes; together they cover all 12 keys."
   - "Engineer’s take: a Cartesian product. 4 dominants x 4 homes = 16 resolutions; 3 dim7 chords x 4 = 12 keys."
+sounds:
+  - slide: 2
+    file: dim7-inversions.m4a
+    label: "Ddim7 in four inversions: each is another diminished 7th"
+  - slide: 3
+    file: lower-one-note.m4a
+    label: "Ddim7, then one note lowered: G7, B flat 7, D flat 7, E7"
+  - slide: 4
+    file: front-door.m4a
+    label: "G7 to C: B rises to C, F falls to E"
+  - slide: 5
+    file: side-door.m4a
+    label: "D flat 7 to C: every note slides a half step"
+  - slide: 6
+    file: back-door.m4a
+    label: "B flat 7 to C: A flat falls to G, B flat climbs to C"
+  - slide: 7
+    file: secret-door.m4a
+    label: "E7 to C: G sharp falls to G, B rises to C"
+  - slide: 8
+    file: four-homes.m4a
+    label: "One dominant, four homes: G7 to C, E flat, G flat, then A"
+  - slide: 9
+    file: three-dim7s.m4a
+    label: "Cdim7, C sharp dim7, Ddim7, then E flat dim7: Cdim7 again"
 ---

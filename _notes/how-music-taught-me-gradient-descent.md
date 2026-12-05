@@ -16,6 +16,31 @@ alt:
   - "Same valley, different slopes: G7 and Fm6 drop a half step, B flat climbs a whole step; all land on C."
   - "Engineer’s take: your ear expects steps downhill, but songs climb on purpose before the final drop home."
   - "Physicist’s take: the higher the climb, the deeper the release. A tall hill releases more than a small one."
+sounds:
+  - slide: 2
+    file: home.m4a
+    label: "The C major chord: home"
+  - slide: 3
+    file: distance-from-home.m4a
+    label: "C, Am, F, then G7: each a step further from home"
+  - slide: 5
+    file: deceptive-cadence.m4a
+    label: "C, G7, then Am: it rests, but not at home"
+  - slide: 6
+    file: saddle-point.m4a
+    label: "Ddim7 tipping four ways: to C, E flat, G flat, then A"
+  - slide: 7
+    file: global-minimum.m4a
+    label: "C, G7, then C: B rises to C and F falls to E"
+  - slide: 8
+    file: mirror-paths.m4a
+    label: "G7 to C, then its mirror, Fm6, to C"
+  - slide: 9
+    file: three-slopes.m4a
+    label: "G7, Fm6, then B flat, each landing on C"
+  - slide: 11
+    file: small-and-tall-hill.m4a
+    label: "A small hill (C, G, C), then a tall one that lands harder"
 ---
 
 Tension is distance from home (the tonic). A song is a ball rolling over a landscape: deceptive cadences are local minima, diminished 7ths are saddle points, and V7 → I is the global minimum. And your ear is basically running gradient descent.

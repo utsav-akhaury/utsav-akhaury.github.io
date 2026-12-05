@@ -12,6 +12,22 @@ alt:
   - "Height from ear shape: sounds from above, ahead and below hit the outer ear’s folds, which colour each one differently."
   - "Sounds as 3D objects: vocal, guitar, drums and pad placed in a room, rendered for headphones, 7.1.4, a soundbar or a cinema."
   - "Producer’s take: a 3D scene flattened into two channels by the mix, then rebuilt in 3D by the listener’s brain."
+sounds:
+  - slide: 2
+    file: ear-delay.m4a
+    label: "Clicks reaching the left ear 0.66 ms early, then the right (headphones)"
+  - slide: 3
+    file: panning.m4a
+    label: "Guitar left, vocal centre, keys right, then all three"
+  - slide: 4
+    file: near-and-far.m4a
+    label: "A voice near, then far: quieter, duller, more room"
+  - slide: 6
+    file: moving-sound.m4a
+    label: "One sound moving left to right, then away into the distance"
+  - slide: 7
+    file: staged-mix.m4a
+    label: "A mix in depth: vocal close, drums and keys behind, pad far back"
 ---
 
 Your ears rebuild a 3D scene from two signals, the way your eyes rebuild depth from two images. Producers fake every cue: level for left and right, reverb and dull highs for distance.

@@ -13,4 +13,20 @@ alt:
   - "Then it loops: flatten C Locrian’s root and you get B Lydian, the brightest step again, a half step lower."
   - "Engineer’s take: a 7-dial lock. Lydian to Ionian to Mixolydian, each click turning exactly one dial."
   - "Engineer’s take: 7! = 5040 orders, and only one hits a mode at every click: F sharp, B, E, A, D, G, C."
+sounds:
+  - slide: 2
+    file: white-key-modes.m4a
+    label: "The white keys from each starting note: C Ionian to B Locrian"
+  - slide: 3
+    file: brightest.m4a
+    label: "C Lydian, Ionian, then Mixolydian: a little darker each time"
+  - slide: 4
+    file: darkest.m4a
+    label: "C Dorian, Aeolian, Phrygian, then Locrian: darker still"
+  - slide: 5
+    file: fingerprints.m4a
+    label: "Each mode’s fingerprint over C: sharp 4, flat 7, natural 6, flat 2, flat 5"
+  - slide: 6
+    file: loops-to-lydian.m4a
+    label: "C Locrian, then flatten its C: B Lydian, bright again"
 ---

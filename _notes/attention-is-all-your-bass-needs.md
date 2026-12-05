@@ -12,6 +12,22 @@ alt:
   - "Ducking is attention: while a voice speaks, its share of a fixed budget grows and the music’s shrinks; shares add up to 1."
   - "Multiband is channel attention: a kick turns only the low band down to 30%; eight network channels each get a 0–1 weight."
   - "Engineer’s take: four compressor knobs set by ear beside a grid of weights learned from data, and the attention formula."
+sounds:
+  - slide: 2
+    file: sidechain-pump.m4a
+    label: "Kick and bass, then with sidechain ducking: the bass pumps"
+  - slide: 3
+    file: kick-and-bass-overlap.m4a
+    label: "A kick, a bass, then both crowding the same lows (headphones help)"
+  - slide: 4
+    file: gate-dimmer.m4a
+    label: "A pad, then multiplied by a gate that opens and closes"
+  - slide: 5
+    file: voice-ducking.m4a
+    label: "Music that ducks while a voice speaks, then comes back"
+  - slide: 6
+    file: multiband-ducking.m4a
+    label: "The whole mix ducking, then only its low band (highs stay put)"
 ---
 
 Every kick turns the bass down for a moment so the two can share the low end. Neural networks do the same with gates, attention weights and channel scores: one signal decides how much of another gets through.
