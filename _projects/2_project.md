@@ -8,7 +8,7 @@ img: assets/img/proj2.jpg
 github: https://github.com/Thomas-debug-creator/LauzHack
 ---
 
-Built in **24 hours at [LauzHack 2022](https://lauzhack.com/)** with *Martin Zwifl* and *Thomas Rimbot*: a framework for scheduling room heating in EPFL buildings based on actual occupancy, designed to reduce energy use while preserving comfort.
+Built in **24 hours at [LauzHack 2022](https://lauzhack.com/)** with _Martin Zwifl_ and _Thomas Rimbot_: a framework for scheduling room heating in EPFL buildings based on actual occupancy, designed to reduce energy use while preserving comfort.
 
 ## The problem
 

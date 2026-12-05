@@ -8,14 +8,14 @@ img: assets/img/proj1.png
 github: https://github.com/utsav-akhaury/Identity-Recognition
 ---
 
-A multi-modal identity recognition system that classifies 49 individuals from facial images and audio. Built as a group project with my classmates *Frédéric Dux* and *Louis Suter*. The focus: aggressive model compression without giving up accuracy.
+A multi-modal identity recognition system that classifies 49 individuals from facial images and audio. Built as a group project with my classmates _Frédéric Dux_ and _Louis Suter_. The focus: aggressive model compression without giving up accuracy.
 
 ## Multi-modal pipeline
 
 Two parallel encoders produce embeddings that are concatenated and passed to a small dense classifier:
 
 - **Images** — `dlib` face detection → cropped face → Inception-ResNet-v2 (a 54M-parameter CNN that combines Inception modules with residual connections) → 49-D unit vector
-- **Audio** — Mel-frequency cepstral analysis (MFCC, chroma, mel, contrast via *librosa*) → time-averaged coefficients → dense audio clusterer → 40-D vector
+- **Audio** — Mel-frequency cepstral analysis (MFCC, chroma, mel, contrast via _librosa_) → time-averaged coefficients → dense audio clusterer → 40-D vector
 
 Both encoders are trained in two stages: first with **cross-entropy** loss for class separation (~80% on images), then fine-tuned with **triplet loss** (`D_positive − D_negative + 2`) to tighten the identity clusters (~94% on images, ~78% on audio).
 
@@ -45,12 +45,12 @@ Replaced standard convolutions in the image encoder with **2D depthwise-separabl
 
 Custom metric: `accuracy − (parameters / 10⁷)`. Rewards accuracy while penalising parameter count.
 
-| Backbone | Image Accuracy | Combined Accuracy | Params |
-|---|---|---|---|
-| ResNet50 + SeparableConv | 90.1% | 93.7% | 13.6M |
-| Inception-ResNet-v2 *(baseline)* | 94.2% | 96.7% | 54.4M |
-| Inception-ResNet-v2 + SeparableConv | 94.0% | 96.6% | 40.6M |
-| **Truncated Inception-ResNet-v2 + SeparableConv** | **93.2%** | **95.4%** | **11.9M** |
+| Backbone                                          | Image Accuracy | Combined Accuracy | Params    |
+| ------------------------------------------------- | -------------- | ----------------- | --------- |
+| ResNet50 + SeparableConv                          | 90.1%          | 93.7%             | 13.6M     |
+| Inception-ResNet-v2 _(baseline)_                  | 94.2%          | 96.7%             | 54.4M     |
+| Inception-ResNet-v2 + SeparableConv               | 94.0%          | 96.6%             | 40.6M     |
+| **Truncated Inception-ResNet-v2 + SeparableConv** | **93.2%**      | **95.4%**         | **11.9M** |
 
 ## Result
 
