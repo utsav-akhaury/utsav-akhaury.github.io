@@ -11,7 +11,7 @@ images:
   photoswipe: true
 ---
 
-A chance encounter led me to the piano at the age of 8. What began as curiosity soon blossomed into an unbreakable bond with the keys. Every melody in the air became a puzzle for my fingers to decode. Over the years, my ear learnt to keep up, sharpening into near-perfect pitch. This bond has had me playing everywhere from Parisian bars to cultural events at the United Nations.
+A chance encounter led me to the piano at the age of 8. What began as curiosity soon blossomed into an unbreakable bond with the keys. Every melody in the air became a puzzle for my fingers to decode. Over the years, my ear learnt to keep up, sharpening into near-perfect pitch. This bond has had me playing everywhere from bars in Paris and Crete to cultural events at the United Nations.
 
 My background in Electronics Engineering and Astrophysics eventually found their way into my music. Signal processing shapes the way I produce, and a lifelong fascination with outer space shapes what I write.
 
