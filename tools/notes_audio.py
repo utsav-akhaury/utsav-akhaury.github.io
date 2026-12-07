@@ -2620,7 +2620,7 @@ CLIPS = {
         (4, "skeleton-then-jazz", jz_skeleton, "The same chord path, plain and jazzed up",
          ("Plain", "Jazz")),
         (5, "inside-and-outside", jz_colours, "Colours from inside the key, then from outside",
-         ("G13 to C", "G7alt to C")),
+         ("G13 to Cmaj9", "G7alt to Cmaj9")),
         (6, "two-five-one", jz_two_five_one, "Dm7, G7, Cmaj7: the ii-V-I"),
         (7, "circle-of-fifths", jz_circle, "E7, A7, D7, G7, then C: down the circle of fifths"),
         (8, "zoomed-out", jz_zoom_out, "Zoomed out, just the roots walk home",
@@ -2842,7 +2842,7 @@ CLIPS = {
          ("C7", "C7alt")),
         (6, "c7alt-to-f", ds_resolve, "C7alt to F: every tension slides a half step into F"),
         (7, "snap-home", ds_snap, "Further out, harder landing",
-         ("C7 to F", "C7alt to F")),
+         ("C9 to F", "C7alt to F")),
     ],
     "8-things-that-make-me-love-a-song-instantly": [
         (2, "seven-eight", lv_seven_eight, "7/8, counted 2+2+3"),

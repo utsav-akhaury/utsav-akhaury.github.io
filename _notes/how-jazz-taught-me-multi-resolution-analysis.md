@@ -23,7 +23,7 @@ sounds:
   - slide: 5
     name: inside-and-outside
     label: "Colours from inside the key, then from outside"
-    parts: ["G13 to C", "G7alt to C"]
+    parts: ["G13 to Cmaj9", "G7alt to Cmaj9"]
   - slide: 6
     file: two-five-one.m4a
     label: "Dm7, G7, Cmaj7: the ii-V-I"

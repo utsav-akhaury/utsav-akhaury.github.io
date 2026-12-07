@@ -35,5 +35,5 @@ sounds:
   - slide: 7
     name: snap-home
     label: "Further out, harder landing"
-    parts: ["C7 to F", "C7alt to F"]
+    parts: ["C9 to F", "C7alt to F"]
 ---
