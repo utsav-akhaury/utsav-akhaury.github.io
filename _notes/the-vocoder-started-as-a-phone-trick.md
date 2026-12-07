@@ -26,13 +26,13 @@ sounds:
     parts: ["Voice", "10 bands"]
   - slide: 4
     file: voder-vowels.m4a
-    label: "A Voder-style buzz: band levels set by hand into vowels"
+    label: "A Voder-style buzz"
   - slide: 10
     file: vocoder.m4a
-    label: "Vocoder: a voice’s band levels on a synth chord"
+    label: "Vocoder"
   - slide: 10
     file: talk-box.m4a
-    label: "Talk box: a synth shaped by a moving mouth"
+    label: "Talk box"
   - slide: 10
     file: auto-tune.m4a
     label: "A sung line, then hard Auto-Tune snapping it to the notes"

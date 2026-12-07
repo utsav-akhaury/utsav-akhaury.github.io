@@ -15,21 +15,21 @@ alt:
 sounds:
   - slide: 2
     name: one-raised-note
-    label: "Raise C minor’s B flat to B"
+    label: "Raise C minor’s B♭ to B"
     parts: ["Natural minor", "Harmonic minor"]
   - slide: 3
     name: seven-rotations
     label: "C harmonic minor started on each of its notes"
-    parts: ["Harmonic minor", "Locrian natural 6", "Ionian sharp 5", "Dorian sharp 4", "Phrygian dominant", "Lydian sharp 2", "Ultralocrian"]
+    parts: ["Harmonic minor", "Locrian ♮6", "Ionian ♯5", "Dorian ♯4", "Phrygian dominant", "Lydian ♯2", "Ultralocrian"]
   - slide: 4
     name: brightest
     label: "The three brightest, on C"
-    parts: ["Lydian sharp 2", "Ionian sharp 5", "Dorian sharp 4"]
+    parts: ["Lydian ♯2", "Ionian ♯5", "Dorian ♯4"]
   - slide: 5
     name: darkest
     label: "The four darkest, on C"
-    parts: ["Harmonic minor", "Phrygian dominant", "Locrian natural 6", "Ultralocrian"]
+    parts: ["Harmonic minor", "Phrygian dominant", "Locrian ♮6", "Ultralocrian"]
   - slide: 6
     file: phrygian-dominant.m4a
-    label: "A phrase in C Phrygian dominant: Phrygian with a major 3rd"
+    label: "A phrase in C Phrygian dominant"
 ---

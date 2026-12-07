@@ -23,7 +23,7 @@ sounds:
     parts: ["Guitar left", "Vocal centre", "Keys right", "All three"]
   - slide: 4
     name: near-and-far
-    label: "A voice further away: quieter, duller, more room"
+    label: "A voice further away"
     parts: ["Near", "Far"]
   - slide: 6
     name: moving-sound
@@ -31,7 +31,7 @@ sounds:
     parts: ["Left to right", "Into the distance"]
   - slide: 7
     file: staged-mix.m4a
-    label: "A mix in depth: vocal close, drums and keys behind, pad far back"
+    label: "A mix in depth"
 ---
 
 Your ears rebuild a 3D scene from two signals, the way your eyes rebuild depth from two images. Producers fake every cue: level for left and right, reverb and dull highs for distance.

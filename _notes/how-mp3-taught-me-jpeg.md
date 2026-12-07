@@ -40,11 +40,11 @@ sounds:
     parts: ["Beep alone", "Under the noise"]
   - slide: 8
     name: dither
-    label: "A tone at only a few levels: dither trades the steps for smooth hiss"
+    label: "A tone at only a few levels"
     parts: ["Steps", "Dithered"]
   - slide: 9
     name: scrambled-phase
-    label: "Same frequencies, scrambled phase: the drums become a wash"
+    label: "Same frequencies, scrambled phase"
     parts: ["Drums", "Scrambled phase"]
 ---
 

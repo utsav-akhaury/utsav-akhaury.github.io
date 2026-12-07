@@ -18,28 +18,28 @@ alt:
 sounds:
   - slide: 2
     file: dim7-inversions.m4a
-    label: "Ddim7 in four inversions: each is another diminished 7th"
+    label: "Ddim7 in four inversions"
   - slide: 3
     name: lower-one-note
     label: "Ddim7 with one note lowered"
-    parts: ["To G7", "To B flat 7", "To D flat 7", "To E7"]
+    parts: ["To G7", "To B♭7", "To D♭7", "To E7"]
   - slide: 4
     file: front-door.m4a
-    label: "G7 to C: B rises to C, F falls to E"
+    label: "G7 to C"
   - slide: 5
     file: side-door.m4a
-    label: "D flat 7 to C: every note slides a half step"
+    label: "D♭7 to C"
   - slide: 6
     file: back-door.m4a
-    label: "B flat 7 to C: A flat falls to G, B flat climbs to C"
+    label: "B♭7 to C"
   - slide: 7
     file: secret-door.m4a
-    label: "E7 to C: G sharp falls to G, B rises to C"
+    label: "E7 to C"
   - slide: 8
     name: four-homes
     label: "One dominant, four homes"
-    parts: ["To C", "To E flat", "To G flat", "To A"]
+    parts: ["To C", "To E♭", "To G♭", "To A"]
   - slide: 9
     file: three-dim7s.m4a
-    label: "Cdim7, C sharp dim7, Ddim7, then E flat dim7: Cdim7 again"
+    label: "Cdim7, C♯dim7, Ddim7, then E♭dim7"
 ---

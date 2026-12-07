@@ -29,7 +29,7 @@ sounds:
   - slide: 5
     name: fingerprints
     label: "Each mode’s fingerprint note, over C"
-    parts: ["Lydian sharp 4", "Mixolydian flat 7", "Dorian natural 6", "Phrygian flat 2", "Locrian flat 5"]
+    parts: ["Lydian ♯4", "Mixolydian ♭7", "Dorian ♮6", "Phrygian ♭2", "Locrian ♭5"]
   - slide: 6
     name: loops-to-lydian
     label: "Flatten C Locrian’s C and it’s bright again"

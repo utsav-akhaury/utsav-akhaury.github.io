@@ -32,7 +32,7 @@ sounds:
     parts: ["Missing highs", "Restored"]
   - slide: 7
     name: tape-vs-stretch
-    label: "Slower two ways: tape lowers the pitch, time-stretch keeps it"
+    label: "Slower two ways"
     parts: ["Original", "Slowed like tape", "Time-stretched"]
   - slide: 8
     name: voice-to-violin

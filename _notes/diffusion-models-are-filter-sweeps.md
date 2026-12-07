@@ -17,14 +17,14 @@ alt:
 sounds:
   - slide: 2
     file: white-noise.m4a
-    label: "White noise: every frequency at the same strength"
+    label: "White noise"
   - slide: 3
     name: filter-denoise
     label: "Low-passing a hissy melody removes most of the hiss"
     parts: ["Under hiss", "Low-passed"]
   - slide: 4
     file: opening-sweep.m4a
-    label: "A chord behind a filter that opens: from blur to full detail"
+    label: "A chord behind a filter that opens"
   - slide: 5
     name: envelope-schedules
     label: "One note, three filter envelopes"

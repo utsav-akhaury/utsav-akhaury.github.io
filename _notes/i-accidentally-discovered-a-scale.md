@@ -16,7 +16,7 @@ sounds:
   - slide: 2
     name: locrian-flat-4
     label: "Lower C Locrian’s F"
-    parts: ["Locrian", "Locrian flat 4"]
+    parts: ["Locrian", "Locrian ♭4"]
   - slide: 3
     name: every-note-flat
     label: "Flatten every note of C major but C"
@@ -24,14 +24,14 @@ sounds:
   - slide: 4
     name: same-notes
     label: "The same notes from a different root"
-    parts: ["D flat melodic minor", "Altered, from C"]
+    parts: ["D♭ melodic minor", "Altered, from C"]
   - slide: 5
     name: c7-to-c7alt
-    label: "C7alt adds flat 9, sharp 9, sharp 11 and flat 13"
+    label: "C7alt adds ♭9, ♯9, ♯11 and ♭13"
     parts: ["C7", "C7alt"]
   - slide: 6
     file: c7alt-to-f.m4a
-    label: "C7alt to F: every tension slides a half step into F"
+    label: "C7alt to F"
   - slide: 7
     name: snap-home
     label: "Further out, harder landing"

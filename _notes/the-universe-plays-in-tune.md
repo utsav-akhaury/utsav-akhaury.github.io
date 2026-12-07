@@ -17,14 +17,14 @@ alt:
 sounds:
   - slide: 2
     file: kepler-orbit.m4a
-    label: "An elliptical orbit as pitch: highest when fast, near the Sun"
+    label: "An elliptical orbit as pitch"
   - slide: 3
     name: string-ratios
     label: "A string’s overtones and the intervals they make"
     parts: ["1×", "2×", "3×", "2:1 octave", "3:2 fifth"]
   - slide: 4
     name: jupiter-moons
-    label: "Io, Europa and Ganymede: near-perfect octaves"
+    label: "Io, Europa and Ganymede"
     parts: ["As beats", "As notes"]
   - slide: 5
     name: neptune-pluto
@@ -35,10 +35,10 @@ sounds:
     label: "TRAPPIST-1’s seven planets as notes, added from the outermost in"
   - slide: 7
     file: three-against-two.m4a
-    label: "Neptune’s 3 against Pluto’s 2: two drums meeting on beat one"
+    label: "Neptune’s 3 against Pluto’s 2"
   - slide: 8
     file: first-chord.m4a
-    label: "A low note, then tones near 2× and 3× join: the first chord"
+    label: "A low note, then tones near 2× and 3× join"
   - slide: 9
     name: ratios-realign
     label: "Ratios as rhythms realign every 2, 3 and 8 beats"

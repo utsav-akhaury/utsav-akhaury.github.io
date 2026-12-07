@@ -25,7 +25,7 @@ sounds:
     parts: ["One saw", "Seven saws"]
   - slide: 5
     name: detune-octaves
-    label: "The same 10-cent detune, higher up: the pulse speeds up"
+    label: "The same 10-cent detune, higher up"
     parts: ["A2", "A3", "A4", "A5"]
   - slide: 7
     name: kick-and-bass

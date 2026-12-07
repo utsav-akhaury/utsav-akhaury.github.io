@@ -23,7 +23,7 @@ sounds:
     label: "7/8, counted 2+2+3"
   - slide: 2
     file: three-against-four.m4a
-    label: "3 against 4: they line up only on beat one"
+    label: "3 against 4"
   - slide: 3
     name: odd-groups
     label: "Even bars counted in odd groups"
@@ -36,29 +36,29 @@ sounds:
     label: "Melody climbs while the bass falls, then the reverse, closing on C"
   - slide: 6
     file: chromatic-line.m4a
-    label: "C, Cmaj7, C7, F: the top note slides C, B, B flat, A"
+    label: "C, Cmaj7, C7, F"
   - slide: 7
     name: borrowed-notes
-    label: "Borrowing E flat, A flat and B flat from C minor"
+    label: "Borrowing E♭, A♭ and B♭ from C minor"
     parts: ["C major", "C minor"]
   - slide: 8
     name: minor-plagal
-    label: "Minor plagal: A flat falls onto G"
+    label: "Minor plagal"
     parts: ["F to C", "Fm to C"]
   - slide: 9
     file: mario-cadence.m4a
-    label: "A flat, B flat, C: every voice climbs a step into C"
+    label: "A♭, B♭, C"
   - slide: 10
     name: colour-notes
     label: "Colour notes over C"
-    parts: ["Phrygian flat 2", "Lydian sharp 4", "Aeolian flat 6"]
+    parts: ["Phrygian ♭2", "Lydian ♯4", "Aeolian ♭6"]
   - slide: 11
     file: suspension.m4a
-    label: "Gsus4, G, then C minor: the C hangs, falls to B, rises home"
+    label: "Gsus4, G, then C minor"
   - slide: 12
     file: secondary-dominant.m4a
-    label: "D7 to G7 to C: V of V"
+    label: "D7 to G7 to C"
   - slide: 13
     file: tritone-sub.m4a
-    label: "D7, D flat 7, then C: the tritone sub slides home"
+    label: "D7, D♭7, then C"
 ---

@@ -30,11 +30,11 @@ sounds:
     parts: ["Normal", "Slowed"]
   - slide: 5
     name: pulsar-and-gate
-    label: "Steady pulses: the Crab pulsar’s rate (30 a second) and a trance gate"
+    label: "Steady pulses"
     parts: ["Pulsar ticks", "Gated pad"]
   - slide: 6
     file: tape-stop.m4a
-    label: "A beat, then a tape stop: slowing and sinking to a halt"
+    label: "A beat, then a tape stop"
   - slide: 7
     name: chirp-and-riser
     label: "Rising sweeps (the merger chirp is a model, two octaves up)"
@@ -45,7 +45,7 @@ sounds:
     parts: ["Dry hit", "Long tail"]
   - slide: 9
     name: multi-tap
-    label: "A multi-tap delay: copies at set gaps and levels"
+    label: "A multi-tap delay"
     parts: ["One note", "Multi-tap"]
   - slide: 10
     file: microlensing-swell.m4a

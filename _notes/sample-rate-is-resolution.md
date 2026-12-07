@@ -16,10 +16,10 @@ alt:
 sounds:
   - slide: 4
     file: aliasing-sweep.m4a
-    label: "A rising tone recorded at 8 kHz: past 4 kHz it folds back down"
+    label: "A rising tone recorded at 8 kHz"
   - slide: 5
     file: filtered-sweep.m4a
-    label: "Filtered first: past 4 kHz it simply fades out"
+    label: "Filtered first"
   - slide: 6
     name: bit-depth
     label: "The same notes at two bit depths"

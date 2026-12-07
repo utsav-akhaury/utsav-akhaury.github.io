@@ -4,6 +4,19 @@
 
 @use "variables" as v;
 
+// Roboto has no ♭ ♯ ♮, so browsers borrow a wide system glyph ("B ♭ 7"). These three come
+// from a 1 KB cut of Noto Sans Math (OFL) that sets them tight, as chord symbols: B♭7, C♯dim7.
+@font-face {
+  font-family: "Accidentals";
+  src: url("../fonts/accidentals.woff2") format("woff2");
+  unicode-range: U+266D-266F;
+  font-display: swap;
+}
+
+body {
+  font-family: Roboto, "Accidentals", sans-serif;
+}
+
 p,
 h1,
 h2,

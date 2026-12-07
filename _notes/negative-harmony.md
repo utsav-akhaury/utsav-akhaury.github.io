@@ -17,7 +17,7 @@ alt:
 sounds:
   - slide: 3
     name: c-major-mirrored
-    label: "Mirrored, E becomes E flat"
+    label: "Mirrored, E becomes E♭"
     parts: ["C major", "C minor"]
   - slide: 4
     name: g7-and-fm6
@@ -25,7 +25,7 @@ sounds:
     parts: ["G7", "Fm6"]
   - slide: 5
     name: same-pull
-    label: "The same pull home: B rises, or A flat falls"
+    label: "The same pull home"
     parts: ["G7 to C", "Fm6 to C"]
   - slide: 6
     name: key-flips
@@ -34,8 +34,8 @@ sounds:
   - slide: 7
     name: chord-twins
     label: "Six chords, each followed by its mirror twin"
-    parts: ["C and Cm", "Dm and B flat", "Em and A flat", "F and Gm", "G and Fm", "Am and E flat"]
+    parts: ["C and Cm", "Dm and B♭", "Em and A♭", "F and Gm", "G and Fm", "Am and E♭"]
   - slide: 8
     file: progression-mirrored.m4a
-    label: "C, Am, F, G, then mirrored: Cm, E flat, Gm, Fm, and home to C"
+    label: "C, Am, F, G, then mirrored"
 ---

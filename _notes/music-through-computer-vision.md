@@ -19,22 +19,22 @@ sounds:
     label: "Twinkle Twinkle, the tune drawn in the spectrogram"
   - slide: 3
     name: three-classes
-    label: "Three classes, three shapes: a fade, a wobble, a burst"
+    label: "Three classes, three shapes"
     parts: ["Piano", "Voice", "Snare"]
   - slide: 4
     file: piano-and-bass.m4a
-    label: "Piano and bass together: every note is one box"
+    label: "Piano and bass together"
   - slide: 5
     name: stem-masks
     label: "A mix and each of its stems alone"
     parts: ["Mix", "Vocal", "Drums", "Bass"]
   - slide: 6
     name: cross-or-bounce
-    label: "Two scales passing: do they bounce or cross?"
+    label: "Two scales passing"
     parts: ["One timbre", "Two timbres"]
   - slide: 7
     name: new-key
-    label: "Twinkle: the same shape, moved up"
+    label: "Twinkle"
     parts: ["In C", "In E"]
 ---
 

@@ -24,7 +24,7 @@ sounds:
     parts: ["Sine", "Square", "Saw"]
   - slide: 4
     name: near-and-far
-    label: "Further away: quieter, duller, roomier"
+    label: "Further away"
     parts: ["Near", "Far"]
   - slide: 5
     name: resonance-q

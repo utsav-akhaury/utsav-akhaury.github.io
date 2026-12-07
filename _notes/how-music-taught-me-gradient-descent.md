@@ -19,21 +19,21 @@ alt:
 sounds:
   - slide: 2
     name: home
-    label: "Home: the C major chord"
+    label: "Home"
     parts: ["One by one", "As a chord"]
   - slide: 3
     file: distance-from-home.m4a
-    label: "C, Am, F, then G7: each a step further from home"
+    label: "C, Am, F, then G7"
   - slide: 5
     file: deceptive-cadence.m4a
-    label: "C, G7, then Am: it rests, but not at home"
+    label: "C, G7, then Am"
   - slide: 6
     name: saddle-point
     label: "Ddim7 can tip four ways"
-    parts: ["To C", "To E flat", "To G flat", "To A"]
+    parts: ["To C", "To E♭", "To G♭", "To A"]
   - slide: 7
     file: global-minimum.m4a
-    label: "C, G7, then C: B rises to C and F falls to E"
+    label: "C, G7, then C"
   - slide: 8
     name: mirror-paths
     label: "Two paths home, mirror images of each other"
@@ -41,7 +41,7 @@ sounds:
   - slide: 9
     name: three-slopes
     label: "Three slopes down to C"
-    parts: ["G7 to C", "Fm6 to C", "B flat to C"]
+    parts: ["G7 to C", "Fm6 to C", "B♭ to C"]
   - slide: 11
     name: small-and-tall-hill
     label: "The taller the hill, the harder the landing"

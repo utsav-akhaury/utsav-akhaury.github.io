@@ -26,10 +26,10 @@ sounds:
     parts: ["G13 to Cmaj9", "G7alt to Cmaj9"]
   - slide: 6
     file: two-five-one.m4a
-    label: "Dm7, G7, Cmaj7: the ii-V-I"
+    label: "Dm7, G7, Cmaj7"
   - slide: 7
     file: circle-of-fifths.m4a
-    label: "E7, A7, D7, G7, then C: down the circle of fifths"
+    label: "E7, A7, D7, G7, then C"
   - slide: 8
     name: zoomed-out
     label: "Zoomed out, just the roots walk home"
