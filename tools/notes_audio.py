@@ -10,7 +10,10 @@ A clip with part labels is published only as its parts, <name>.1.m4a, <name>.2.m
 clip whole when its idea is the flow (a progression resolving, a call and its
 answer); split it when each part stands on its own (overtones, modes, dry vs wet).
 The CLIPS table at the bottom is the single list of clips: slide, name, label and
-part labels. Run from the repo root:
+part labels. Levels: each clip gets one gain (its parts share it) for -14 LUFS on a
+plain meter (-11 as heard on two speakers; see TARGET_LUFS), true peak under -1.1 dBTP
+in the encoded file, with up to 3 dB of limiting except on the dynamics and transient
+demos (NO_LIMITER). Run from the repo root:
 
     python3 tools/notes_audio.py                    # all clips, in parallel
     python3 tools/notes_audio.py negative-harmony   # one topic (or any clip-name match); several allowed
@@ -29,6 +32,7 @@ import subprocess
 import sys
 import tempfile
 import wave
+from collections import deque
 from concurrent.futures import ProcessPoolExecutor
 
 SR = 44100
@@ -233,34 +237,137 @@ def pluck_env(sec, decay=4.0):
     return [math.exp(-decay * i / SR) for i in range(int(SR * sec))]
 
 
-def clip_gain(x, rms_db=-18.0, peak_db=-1.0):
-    """The gain that brings a whole clip to a common loudness without clipping. Stereo
-    (L, R) gets one gain for both channels."""
-    chans = x if isinstance(x, tuple) else (x,)
+# Loudness. Every clip is set to TARGET_LUFS as heard: the page plays a mono file on both
+# speakers, which BS.1770 counts as 3 dB louder than the one channel a meter reads by
+# default, so a mono clip reads -14 LUFS on a plain meter and a stereo one reads -11.
+# The published file's true peak stays under CEILING_DBTP (checked after AAC encoding,
+# which adds its own overshoot). Reaching the target may take up to LIMIT_DB of peak
+# limiting; past that the clip stays quieter. The demos whose peaks are the point get none.
+TARGET_LUFS = -11.0
+CEILING_DBTP = -1.1
+LIMIT_DB = 3.0
+NO_LIMITER = {
+    "compression", "squashed-master", "clipping", "normalisation", "dither", "masking",  # dynamics
+    "pre-echo", "ear-delay", "plucked-string",  # transients
+}
+
+
+def meter(paths):
+    """(Integrated loudness as heard in LUFS, true peak in dBTP) of audio files played one
+    after another, by ffmpeg's EBU R128 meter (a mono file counts as dual mono)."""
+    ins = [a for p in paths for a in ("-i", p)]
+    chain = "ebur128=peak=true:dualmono=true"
+    if len(paths) > 1:
+        flt = ["-filter_complex", "".join(f"[{k}:a]" for k in range(len(paths)))
+               + f"concat=n={len(paths)}:v=0:a=1,{chain}"]
+    else:
+        flt = ["-af", chain]
+    err = subprocess.run(["ffmpeg", "-nostats", "-hide_banner", *ins, *flt, "-f", "null", "-"],
+                         capture_output=True, text=True, check=True).stderr
+    summary = err[err.rindex("Summary:"):]
+    i = re.search(r"I:\s+(-?[\d.]+|-inf) LUFS", summary).group(1)
+    tp = re.search(r"Peak:\s+(-?[\d.]+|-inf) dBFS", summary).group(1)
+    return float(i), float(tp)
+
+
+def _chans(x):
+    return list(x) if isinstance(x, tuple) else [x]
+
+
+def meter_samples(clips):
+    """meter() for samples: they're written at a safe level, measured, and scaled back."""
+    peak = max(abs(v) for x in clips for c in _chans(x) for v in c) or 1.0
+    s = 0.5 / peak
+    with tempfile.TemporaryDirectory() as tmp:
+        paths = []
+        for k, x in enumerate(clips):
+            paths.append(os.path.join(tmp, f"{k}.wav"))
+            write_wav(tuple(gain(c, s) for c in x) if isinstance(x, tuple) else gain(x, s), paths[-1])
+        i, tp = meter(paths)
+    d = 20 * math.log10(s)
+    return i - d, tp - d
+
+
+def _sliding_min(x, r):
+    """min(x[i - r : i + r + 1]) for every i."""
+    out, q, n = [0.0] * len(x), deque(), len(x)
+    for j in range(n + r):
+        if j < n:
+            while q and x[q[-1]] >= x[j]:
+                q.pop()
+            q.append(j)
+        i = j - r
+        if i >= 0:
+            while q[0] < i - r:
+                q.popleft()
+            out[i] = x[q[0]]
+    return out
+
+
+_ISP_TAPS = 8  # half-width of the interpolator that finds peaks between samples
+_ISP = [[(math.sin(math.pi * t) / (math.pi * t) if t else 1.0) * 0.5 * (1 + math.cos(math.pi * t / (_ISP_TAPS + 0.5)))
+         for t in (f - j for j in range(-_ISP_TAPS + 1, _ISP_TAPS + 1))] for f in (0.25, 0.5, 0.75)]
+
+
+def limit(x, ceiling, lookahead_ms=1.5, release_ms=60):
+    """True-peak limiter: the gain eases down just before the waveform would pass `ceiling`
+    (linear), including the peaks a bright sound makes between samples (found at 4x), and
+    recovers over `release_ms`. Stereo pairs share one gain."""
+    chans = _chans(x)
     n = max(len(c) for c in chans)
-    r = math.sqrt(sum(v * v for c in chans for v in c) / (len(chans) * max(1, n)))
-    p = max(max(map(abs, c)) for c in chans) or 1.0
-    return min(10 ** (rms_db / 20) / r if r else 1.0, 10 ** (peak_db / 20) / p)
+    need = [1.0] * n
+    reach = max(sum(map(abs, h)) for h in _ISP)  # the most an in-between value can be, per unit of its taps
+    for c in chans:
+        m = len(c)
+        # Loudest sample within the interpolator's reach: where that can't make it past the
+        # ceiling, nothing between samples can either.
+        wmax = [-v for v in _sliding_min([-abs(v) for v in c], _ISP_TAPS)]
+        for i, v in enumerate(c):
+            if abs(v) > ceiling:
+                need[i] = min(need[i], ceiling / abs(v))
+            if i + 1 < m and wmax[i] * reach > ceiling:
+                lo = i - _ISP_TAPS + 1
+                for h in _ISP:
+                    s = sum(c[lo + k] * w for k, w in enumerate(h) if 0 <= lo + k < m)
+                    if abs(s) > ceiling:
+                        g = ceiling / abs(s)
+                        need[i], need[i + 1] = min(need[i], g), min(need[i + 1], g)
+    r = max(1, int(SR * lookahead_ms / 1000))
+    # Each sample's window minimum, averaged over the same window: it ramps instead of
+    # stepping, and is never above what any sample in reach needs.
+    m = _sliding_min(need, r)
+    avg, acc = [0.0] * n, 0.0
+    for i in range(n + r):
+        if i < n:
+            acc += m[i]
+        if i - 2 * r - 1 >= 0:
+            acc -= m[i - 2 * r - 1]
+        k = i - r
+        if k >= 0:
+            lo, hi = max(0, k - r), min(n - 1, k + r)
+            avg[k] = acc / (hi - lo + 1)
+    a, g, out = 1 - math.exp(-1 / (SR * release_ms / 1000)), 1.0, [0.0] * n
+    for i in range(n):
+        g = min(avg[i], g + a * (1 - g))
+        out[i] = g
+    chans = [[v * out[i] for i, v in enumerate(c)] for c in chans]
+    return tuple(chans) if isinstance(x, tuple) else chans[0]
 
 
-def finish(x):
-    """Normalise a whole clip (see clip_gain) and soften its two ends."""
-    g = clip_gain(x)
+def finish(x, g):
+    """A whole clip at gain `g`, its two ends softened."""
     if isinstance(x, tuple):
         n = max(len(x[0]), len(x[1]))
         return tuple(fade([v * g for v in c] + [0.0] * (n - len(c)), 10) for c in x)
     return fade([v * g for v in x], 10)
 
 
-def finish_part(x, g, peak_db=-1.0, floor_db=-70.0):
-    """One chip's clip: the same gain the part has inside the whole clip, a breath of
-    silence first, trailing silence trimmed, a short fade at the end."""
-    chans = list(x) if isinstance(x, tuple) else [x]
+def finish_part(x, g, floor_db=-70.0):
+    """One chip's clip at the clip's shared gain `g`: a breath of silence first, trailing
+    silence trimmed, a short fade at the end."""
+    chans = _chans(x)
     n = max(len(c) for c in chans)
     chans = [silence(0.02) + [v * g for v in c] + [0.0] * (n - len(c)) for c in chans]
-    p = max(max(map(abs, c)) for c in chans) or 1.0
-    if p > 10 ** (peak_db / 20):  # notes that overlap in the whole clip can partly cancel there
-        chans = [gain(c, 10 ** (peak_db / 20) / p) for c in chans]
     floor, m = 10 ** (floor_db / 20), len(chans[0])
     last = next((i for i in range(m - 1, -1, -1) if any(abs(c[i]) > floor for c in chans)), m - 1)
     end = min(m, last + int(SR * 0.15))
@@ -2820,15 +2927,36 @@ def render(job):
     for old in glob.glob(os.path.join(OUT, slug, f"{name}.*.m4a")) + ([whole] if pieces else []):
         if os.path.exists(old):  # files from an earlier version: parts of a now-whole clip, or vice versa
             os.remove(old)
-    if not pieces:
-        samples = finish(raw)
-        write_m4a(samples, whole)
-        n = len(samples[0]) if isinstance(samples, tuple) else len(samples)
-        return f"{whole}  {n / SR:4.1f}s  {os.path.getsize(whole) // 1024} KB"
-    g = clip_gain(raw)  # every part keeps the loudness it has within the whole clip
-    for k, piece in enumerate(pieces, 1):
-        write_m4a(finish_part(piece, g), os.path.join(OUT, slug, f"{name}.{k}.m4a"))
-    return f"{os.path.join(OUT, slug, name)}.1-{len(pieces)}.m4a  {len(pieces)} parts"
+    # One gain for the whole clip: every part keeps the loudness it has within it.
+    paths = [os.path.join(OUT, slug, f"{name}.{k}.m4a") for k in range(1, len(pieces) + 1)] or [whole]
+    shape = (lambda g: [finish_part(p, g) for p in pieces]) if pieces else (lambda g: [finish(raw, g)])
+    loud, peak = meter_samples(pieces or [raw])
+    budget = 0.0 if name in NO_LIMITER else LIMIT_DB
+    margin = extra = 0.0  # learnt from the encoded files: codec overshoot, loudness the limiter took
+    for _ in range(8):
+        ceiling = CEILING_DBTP - margin
+        g = TARGET_LUFS + extra - loud
+        over = peak + g - ceiling  # dB of limiting that gain would need
+        bound = over > budget
+        if bound:
+            g -= over - budget
+        outs = shape(10 ** (g / 20))
+        if over > 0 and budget:
+            outs = [limit(o, 10 ** (ceiling / 20)) for o in outs]
+        for o, p in zip(outs, paths):
+            write_m4a(o, p)
+        got, tp = meter(paths)
+        if tp > CEILING_DBTP:
+            margin += tp - CEILING_DBTP + 0.1
+        elif not bound and abs(got - TARGET_LUFS) > 0.3:
+            extra += TARGET_LUFS - got
+        else:
+            break
+    else:
+        raise ValueError(f"no level found: {got:.1f} LUFS, {tp:.1f} dBTP")
+    lim = f", limited {min(over, budget):.1f} dB" if over > 0 and budget else ""
+    what = f"{os.path.join(OUT, slug, name)}.1-{len(pieces)}.m4a" if pieces else whole
+    return f"{what}  {got:5.1f} LUFS  {tp:5.1f} dBTP{lim}{' (peak-bound)' if bound else ''}"
 
 
 def main(argv):

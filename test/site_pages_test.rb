@@ -53,6 +53,44 @@ class SitePagesTest < Minitest::Test
     assert_equal [160, 115, 312], [entries, split, parts]
   end
 
+  # Levels (tools/notes_audio.py, 2026-12-07): each clip (a split clip's parts together) at
+  # -11 LUFS as heard, i.e. -14 on a plain meter for a mono file, unless its peaks stop it
+  # first; no file's true peak over -1.1 dBTP after encoding.
+  def test_clips_are_level_and_peak_safe
+    skip "needs ffmpeg" unless system("command -v ffmpeg > /dev/null")
+    clips = Dir.glob("_notes/*.md").flat_map do |md|
+      dir = "assets/audio/notes/#{File.basename(md, ".md")}"
+      Array(front_matter(md)["sounds"]).map do |s|
+        s["parts"] ? s["parts"].each_index.map { |i| "#{dir}/#{s["name"]}.#{i + 1}.m4a" } : ["#{dir}/#{s["file"]}"]
+      end
+    end
+    todo, done = Queue.new, Queue.new
+    clips.each { |c| todo << c }
+    8.times.map { Thread.new { while (c = (todo.pop(true) rescue nil)); done << [c, loudness(c)]; end } }.each(&:join)
+    assert_equal 160, done.size
+    done.size.times do
+      files, (i, tp) = done.pop
+      name = files.first.sub(/(\.\d+)?\.m4a\z/, "")
+      assert_operator tp, :<=, -1.1, "#{name}: true peak #{tp} dBTP"
+      assert_operator i, :<=, -10.5, "#{name}: #{i} LUFS, louder than the target"
+      assert(i >= -11.5 || tp >= -1.6, "#{name}: #{i} LUFS with peaks only at #{tp} dBTP, so it could go louder")
+    end
+  end
+
+  # [integrated LUFS as heard (mono = dual mono), true peak dBTP] of files played back to back.
+  def loudness(files)
+    chain = "ebur128=peak=true:dualmono=true"
+    filt = if files.size > 1
+             ["-filter_complex", "#{files.each_index.map { |k| "[#{k}:a]" }.join}concat=n=#{files.size}:v=0:a=1,#{chain}"]
+           else
+             ["-af", chain]
+           end
+    out = IO.popen(["ffmpeg", "-nostats", "-hide_banner", *files.flat_map { |f| ["-i", f] }, *filt, "-f", "null", "-"],
+                   err: [:child, :out], &:read)
+    s = out[/Summary:.*/m]
+    [s[/I:\s+(-?[\d.]+) LUFS/, 1].to_f, s[/Peak:\s+(-?[\d.]+) dBFS/, 1].to_f]
+  end
+
   # The user's calls (2026-12-05): a clip whose idea is the flow plays whole (progressions resolving,
   # call and response, the dim7 symmetries, Auto-Tune); parts that stand alone stay split.
   WHOLE = {
