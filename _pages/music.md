@@ -121,7 +121,7 @@ A few musical moves make me love a song instantly. I break down all eight in [th
 
 ## Releases
 
-If you want to hear what I've actually finished, the originals are on Spotify, YouTube, and Apple Music. The covers, jam sessions, and mashups I can't help posting go up on Instagram. Half-baked and unfinished ideas go up on my SoundCloud.
+Finished originals are on Spotify, YouTube and Apple Music; covers and jams I can't help posting, on Instagram; half-baked ideas, on SoundCloud.
 
 <div class="d-flex flex-wrap gap-2 mb-3">
   <a class="btn btn-sm btn-outline-primary" href="https://open.spotify.com/artist/6Z4HMMabdi0YCphd4HaMus" target="_blank" rel="noopener"><i class="fa-brands fa-spotify"></i> Spotify</a>
