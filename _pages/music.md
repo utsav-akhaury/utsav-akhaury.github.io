@@ -17,7 +17,7 @@ My first sequencer had a dialpad. It was the ringtone composer on old Nokia phon
 
 In Mauritius, where I spent my early school years, [Tecktonik](https://en.wikipedia.org/wiki/Tecktonik) was everywhere. Everyone else was learning the dance moves; I was busy figuring out the sounds. I'd scroll through the presets on my Casio MA-150, trying to recreate what I heard, and that pulled me into synths and electronic music.
 
-Years later, my background in Electronics Engineering and Astrophysics found its way into my music. Signal processing shapes the way I produce, and a lifelong fascination with outer space shapes what I write. You can hear where science and music meet in my [Notes](/notes/).
+Years later, my background in Electronics Engineering and Astrophysics found its way into my music. Signal processing shapes the way I produce, and a lifelong fascination with outer space shapes what I write. You can hear where science and music meet in my [notes](/notes/).
 
 Having lived in four countries across three continents, I'm endlessly drawn to the intricate details of music from around the world. After years of experimentation, improvisation, and a bit of procrastination, I'm finally proud to share my creative journey.
 
