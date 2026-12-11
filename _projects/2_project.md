@@ -2,8 +2,8 @@
 layout: page
 title: HeatSchedule — Energy-aware heating for EPFL rooms
 description: A LauzHack 2022 build — a Python framework that schedules room heating from real occupancy data, cutting energy use without compromising comfort.
-importance: 2
-category: hackathon
+importance: 7
+category: Side projects
 img: assets/img/proj2.jpg
 github: https://github.com/Thomas-debug-creator/LauzHack
 ---

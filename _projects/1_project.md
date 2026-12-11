@@ -2,8 +2,8 @@
 layout: page
 title: Model compression for multi-modal identity recognition
 description: Inception-ResNet-v2 redesigned with 2D separable convolutions — 78% fewer parameters at 95.4% accuracy on images + audio.
-importance: 1
-category: research
+importance: 6
+category: Side projects
 img: assets/img/proj1.png
 github: https://github.com/utsav-akhaury/Identity-Recognition
 ---

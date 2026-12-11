@@ -1,4 +1,4 @@
-<div class="col">
+<div class="col project-category-card" data-project-category="{{ project.category | slugify }}">
   <a href="{% if project.redirect %}{{ project.redirect }}{% else %}{{ project.url | relative_url }}{% endif %}">
     <div class="card h-100 hoverable">
       {% if project.img %}
@@ -26,6 +26,15 @@
                   <span id="{{ project.github_stars }}-stars"></span>
                 </span>
               {% endif %}
+            </div>
+          {% endif %}
+          {% if project.website %}
+            <div class="github-icon">
+              <div class="icon" data-toggle="tooltip" title="Project website">
+                <a href="{{ project.website }}" target="_blank" rel="noopener noreferrer" aria-label="Project website">
+                  <i class="fa-solid fa-link" aria-hidden="true"></i>
+                </a>
+              </div>
             </div>
           {% endif %}
         </div>
