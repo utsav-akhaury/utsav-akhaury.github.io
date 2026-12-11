@@ -15,7 +15,7 @@ A chance encounter led me to the piano at the age of 8. What began as curiosity 
 
 My first sequencer had a dialpad. It was the ringtone composer on old Nokia phones, and it kept me busy whenever I couldn't get to my piano, like on the school bus. I remade hit songs and wrote my own, then passed them around as ringtones.
 
-Years later, my background in Electronics Engineering and Astrophysics found its way into my music. Signal processing shapes the way I produce, and a lifelong fascination with outer space shapes what I write.
+Years later, my background in Electronics Engineering and Astrophysics found its way into my music. Signal processing shapes the way I produce, and a lifelong fascination with outer space shapes what I write. You can hear where science and music meet in my [Notes](/notes/).
 
 Having lived in four countries across three continents, I'm endlessly drawn to the intricate details of music from around the world. After years of experimentation, improvisation, and a bit of procrastination, I'm finally proud to share my creative journey.
 
