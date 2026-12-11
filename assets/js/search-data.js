@@ -25,7 +25,7 @@ ninja.data = [{
           },
         },{id: "nav-projects",
           title: "Projects",
-          description: "Course projects, hackathons, and weekend experiments — engineering work that lives outside my formal research.",
+          description: "Research, open-source, and engineering projects spanning my PhD, internships, and side projects.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/projects/";
@@ -188,6 +188,36 @@ ninja.data = [{
           description: "A LauzHack 2022 build — a Python framework that schedules room heating from real occupancy data, cutting energy use without compromising comfort.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/2_project/";
+            },},{id: "projects-joint-multiband-deconvolution-for-euclid-and-rubin",
+          title: 'Joint multiband deconvolution for Euclid and Rubin',
+          description: "Jointly deconvolving Rubin r-, i-, and z-band images with Euclid VIS to recover fine structure while preserving band-specific galaxy information.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/3_project/";
+            },},{id: "projects-ground-based-deconvolution-with-swin-transformer-unet",
+          title: 'Ground-based deconvolution with Swin Transformer UNet',
+          description: "A Tikhonov-plus-Swin-UNet pipeline that recovers small galaxy structures from blurred ground-based images.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/4_project/";
+            },},{id: "projects-ml-surrogate-for-gprmax",
+          title: 'ML surrogate for gprMax',
+          description: "An automated gprMax workflow that learns to predict ground-penetrating-radar simulation outputs from randomized model parameters.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/5_project/";
+            },},{id: "projects-ska-source-detection",
+          title: 'SKA source detection',
+          description: "Extended DeepSource to 3D for the Square Kilometre Array&#39;s second Science Data Challenge, training on 60,462 radio sub-cubes.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/6_project/";
+            },},{id: "projects-shapenet-shape-aware-galaxy-deconvolution",
+          title: 'ShapeNet: shape-aware galaxy deconvolution',
+          description: "Shape-aware deep-learning deconvolution for optical and radio galaxy images, evaluated on realistic simulated telescope data.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/7_project/";
+            },},{id: "projects-sunet-deconvolution-for-gogreen",
+          title: 'SUNet deconvolution for GOGREEN',
+          description: "Instrument-specific SUNet models sharpened optical and near-infrared images of z ≈ 1 cluster galaxies for spatially resolved star-formation studies.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/8_project/";
             },},{
         id: 'social-email',
         title: 'email',
