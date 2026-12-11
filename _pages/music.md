@@ -15,7 +15,7 @@ A chance encounter led me to the piano at 8. What began as curiosity soon blosso
 
 My first sequencer had a dialpad. It was the ringtone composer on old Nokia phones, and it kept me busy whenever I couldn't get to my piano, like on the school bus. I remade hit songs, wrote my own tunes, then passed them around as ringtones.
 
-In Mauritius, where I spent my early school years, [Tecktonik](https://en.wikipedia.org/wiki/Tecktonik) was everywhere. Everyone else was learning the dance moves; I was busy figuring out the sounds. I'd scroll through the presets on my Casio MA-150, trying to recreate what I heard, and that pulled me into synths and electronic music.
+In Mauritius, where I spent my early school years, Tecktonik, an electro dance trend from Paris, had taken over the playground. Everyone else was learning the moves; I was busy figuring out the sounds. I'd scroll through the presets on my Casio MA-150, trying to recreate what I heard, and that pulled me into synths and electronic music.
 
 Years later, my background in Electronics Engineering and Astrophysics found its way into my music. Signal processing shapes the way I produce, and a lifelong fascination with outer space shapes what I write. You can hear where science and music meet in my [notes](/notes/).
 
