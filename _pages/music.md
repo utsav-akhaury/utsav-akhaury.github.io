@@ -19,7 +19,7 @@ My first sequencer had a dialpad. It was the ringtone composer on my Nokia 5200,
 
 Curiosity about electronic music led me to electronics engineering, and from signals I moved to images: a PhD in astrophysics, training AI to de-blur telescope images. The two worlds began to merge, until I found myself hearing sounds as images. I explain how in my [notes](/notes/).
 
-To raise my GPA, I took music courses at university. One of them, on Hindustani classical music, opened my eyes to my own culture, and I was hooked. I started connecting it with what I knew from the piano, taking the best of both.
+During my engineering studies, I took music courses to raise my GPA. One of them, on Hindustani classical music, opened my eyes to my own culture, and I was hooked. I started connecting it with what I knew from the piano, taking the best of both.
 
 Having lived in four countries across three continents, I'm endlessly drawn to the intricate details of music from around the world. After years of experimentation, improvisation, and a bit of procrastination, I'm finally proud to share what came out of it.
 
