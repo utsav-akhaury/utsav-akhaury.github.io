@@ -11,17 +11,15 @@ images:
   photoswipe: true
 ---
 
-A chance encounter led me to the piano at 8. What began as curiosity soon blossomed into an unbreakable bond with the keys. Every melody in the air became a puzzle for my fingers to decode. Over the years, my ear learnt to keep up, sharpening into near-perfect pitch. This bond has had me playing everywhere from bars in Paris and Crete to cultural events at the United Nations.
+When I was 8, a friend boasted that he could hear any song and play it back on the piano. I wanted to do the same. In that pursuit, every melody in the air became a puzzle for my fingers to decode, and gradually my ear sharpened into near-perfect pitch. That obsession has had me playing everywhere from bars in Paris and Crete to cultural events at the United Nations.
 
-My first sequencer had a dialpad. It was the ringtone composer on old Nokia phones, and it kept me busy whenever I couldn't get to my piano, like on the school bus. I remade hit songs, wrote my own tunes, then passed them around as ringtones.
+At school, Tecktonik, an electro dance trend from Paris, took over the playground. Everyone else was learning the moves. I was busy figuring out the sounds. I'd scroll through the presets on my Casio MA-150, trying to recreate what I heard, and that pulled me into synths and electronic music.
 
-In Mauritius, where I spent my early school years, Tecktonik, an electro dance trend from Paris, had taken over the playground. Everyone else was learning the moves; I was busy figuring out the sounds. I'd scroll through the presets on my Casio MA-150, trying to recreate what I heard, and that pulled me into synths and electronic music.
+My first sequencer had a dialpad. It was the ringtone composer on my Nokia 5200, and it kept me busy whenever I couldn't get to a piano, like on the school bus. I remade hit songs, wrote my own tunes, then passed them around as ringtones.
 
-Years later, my background in Electronics Engineering and Astrophysics found its way into my music. Signal processing shapes the way I produce, and a lifelong fascination with outer space shapes what I write. You can hear where science and music meet in my [notes](/notes/).
+Curiosity about electronic music led me to electronics engineering, and from signals I moved to images: a PhD in astrophysics, training AI to de-blur telescope images. The two worlds began to merge, until I found myself hearing sounds as images. I explain how in my [notes](/notes/).
 
-Having lived in four countries across three continents, I'm endlessly drawn to the intricate details of music from around the world. After years of experimentation, improvisation, and a bit of procrastination, I'm finally proud to share my creative journey.
-
-A few musical moves make me love a song instantly. I break down all eight in [this note](/notes/8-things-that-make-me-love-a-song-instantly/).
+Having lived in four countries across three continents, I'm endlessly drawn to the intricate details of music from around the world. After years of experimentation, improvisation, and a bit of procrastination, I'm finally proud to share what came out of it.
 
 <style>
   .post p {
