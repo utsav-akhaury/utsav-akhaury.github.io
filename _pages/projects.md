@@ -51,6 +51,22 @@ display_categories:
     opacity: 0.6;
     margin-left: 2px;
   }
+  /* Same 16:9 frame on every card. Figures keep their full content (contain);
+     a project can set img_fit / img_bg in its front matter. */
+  .projects .card-img-top {
+    aspect-ratio: 16 / 9;
+    object-fit: var(--thumb-fit, contain);
+    background: var(--thumb-bg, #fff);
+  }
+  .projects .card .card-title {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    font-size: 1.3rem;
+    line-height: 1.3;
+  }
+  .projects .card .card-text {
+    padding: 0.4rem 0;
+  }
 </style>
 
 <!-- pages/projects.md -->

@@ -1,11 +1,17 @@
 <div class="col project-category-card" data-project-category="{{ project.category | slugify }}">
   <a href="{% if project.redirect %}{{ project.redirect }}{% else %}{{ project.url | relative_url }}{% endif %}">
-    <div class="card h-100 hoverable">
+    <div
+      class="card h-100 hoverable"
+      {% if project.img_fit or project.img_bg %}
+        style="{% if project.img_fit %}--thumb-fit: {{ project.img_fit }};{% endif %}{% if project.img_bg %}--thumb-bg: {{ project.img_bg }};{% endif %}"
+      {% endif %}
+    >
       {% if project.img %}
+        {% assign card_img = project.thumb | default: project.img %}
         {%
           include figure.liquid
           loading="eager"
-          path=project.img
+          path=card_img
           sizes = "250px"
           alt="project thumbnail"
           class="card-img-top"
@@ -14,30 +20,6 @@
       <div class="card-body">
         <h2 class="card-title">{{ project.title }}</h2>
         <p class="card-text">{{ project.description }}</p>
-        <div class="row ml-1 mr-1 p-0">
-          {% if project.github %}
-            <div class="github-icon">
-              <div class="icon" data-toggle="tooltip" title="Code Repository">
-                <a href="{{ project.github }}"><i class="fa-brands fa-github gh-icon"></i></a>
-              </div>
-              {% if project.github_stars %}
-                <span class="stars" data-toggle="tooltip" title="GitHub Stars">
-                  <i class="fa-solid fa-star"></i>
-                  <span id="{{ project.github_stars }}-stars"></span>
-                </span>
-              {% endif %}
-            </div>
-          {% endif %}
-          {% if project.website %}
-            <div class="github-icon">
-              <div class="icon" data-toggle="tooltip" title="Project website">
-                <a href="{{ project.website }}" target="_blank" rel="noopener noreferrer" aria-label="Project website">
-                  <i class="fa-solid fa-link" aria-hidden="true"></i>
-                </a>
-              </div>
-            </div>
-          {% endif %}
-        </div>
       </div>
     </div>
   </a>
