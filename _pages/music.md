@@ -11,17 +11,17 @@ images:
   photoswipe: true
 ---
 
-When I was 8, a friend boasted that he could hear any song and play it back on the piano. I wanted to do the same. In that pursuit, every melody in the air became a puzzle for my fingers to decode, and gradually my ear sharpened into near-perfect pitch. That obsession has had me playing everywhere from bars in Paris and Crete to cultural events at the United Nations.
+When I was 8, a friend boasted that he could hear any song and play it back on the piano. I wanted that too, so every melody in the air became a puzzle for my fingers to decode, until my ear sharpened into near-perfect pitch.
 
-At school, Tecktonik, an electro dance trend from Paris, took over the playground. Everyone else was learning the moves. I was busy figuring out the sounds. I'd scroll through the presets on my Casio MA-150, trying to recreate what I heard, and that pulled me into synths and electronic music.
+Meanwhile, Tecktonik, an electro dance trend, took over my school playground in Mauritius. Everyone else was learning the moves. I was busy figuring out the sounds. I'd scroll through the presets on my toy Casio MA-150, trying to recreate what I'd heard, and it pulled me into synths and electronic music.
 
-My first sequencer had a dialpad. It was the ringtone composer on my Nokia 5200, and it kept me busy whenever I couldn't get to a piano, like on the school bus. I remade hit songs, wrote my own tunes, then passed them around as ringtones.
+My first sequencer had a dialpad. It was the ringtone composer on my Nokia 5200. It kept me busy whenever I couldn't get to a piano, like on the school bus. I remade hit songs, wrote my own tunes, then passed them around to friends who'd turn them into ringtones.
 
 Curiosity about electronic music led me to electronics engineering, and from signals I moved to images: a PhD in astrophysics, training AI to de-blur telescope images. The two worlds began to merge, until I found myself hearing sounds as images. I explain how in my [notes](/notes/).
 
-During my engineering studies, I took music courses to raise my GPA. One of them, on Hindustani classical music, opened my eyes to my own culture, and I was hooked. I started connecting it with what I knew from the piano, taking the best of both.
+To raise my GPA, I took music courses during my engineering studies. One of them, on Hindustani classical music, opened my eyes to my own culture, and I was hooked. I started connecting it with what I knew from the piano, taking the best of both.
 
-Having lived in four countries across three continents, I'm endlessly drawn to the intricate details of music from around the world. After years of experimentation, improvisation, and a bit of procrastination, I'm finally proud to share what came out of it.
+This musical obsession has had me playing everywhere, from bars in Paris and Crete to cultural events at the United Nations. After years of experimentation, improvisation, and a bit of procrastination, I'm finally proud to share what came out of it.
 
 <style>
   .post p {
@@ -125,7 +125,9 @@ Having lived in four countries across three continents, I'm endlessly drawn to t
 
 ## Releases
 
-Finished originals are on Spotify, YouTube and Apple Music; covers and jams I can't help posting, on Instagram; half-baked ideas, on SoundCloud.
+Finished originals are on Spotify, YouTube and Apple Music<br>
+Covers and jams I can't help posting are on Instagram<br>
+Half-baked ideas are on SoundCloud
 
 <div class="d-flex flex-wrap gap-2 mb-3">
   <a class="btn btn-sm btn-outline-primary" href="https://open.spotify.com/artist/6Z4HMMabdi0YCphd4HaMus" target="_blank" rel="noopener"><i class="fa-brands fa-spotify"></i> Spotify</a>
