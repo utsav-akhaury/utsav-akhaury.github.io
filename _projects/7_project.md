@@ -4,9 +4,8 @@ title: "ShapeNet: shape-aware galaxy deconvolution"
 description: Shape-aware deep-learning deconvolution for optical and radio galaxy images, evaluated on realistic simulated telescope data.
 importance: 4
 category: Research internships
-img: assets/img/publication_preview/nammour2022shapenet.png
+img: assets/img/proj7_thumb.png
 hero: false
-thumb: assets/img/proj7_thumb.png
 github: https://github.com/CosmoStat/ShapeDeconv
 ---
 

@@ -1,17 +1,11 @@
 <div class="col project-category-card" data-project-category="{{ project.category | slugify }}">
   <a href="{% if project.redirect %}{{ project.redirect }}{% else %}{{ project.url | relative_url }}{% endif %}">
-    <div
-      class="card h-100 hoverable"
-      {% if project.img_fit or project.img_bg %}
-        style="{% if project.img_fit %}--thumb-fit: {{ project.img_fit }};{% endif %}{% if project.img_bg %}--thumb-bg: {{ project.img_bg }};{% endif %}"
-      {% endif %}
-    >
+    <div class="card h-100 hoverable">
       {% if project.img %}
-        {% assign card_img = project.thumb | default: project.img %}
         {%
           include figure.liquid
           loading="eager"
-          path=card_img
+          path=project.img
           sizes = "250px"
           alt="project thumbnail"
           class="card-img-top"

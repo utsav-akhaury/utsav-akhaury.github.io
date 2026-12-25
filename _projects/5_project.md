@@ -4,9 +4,8 @@ title: ML surrogate for gprMax
 description: An automated gprMax workflow that learns to predict ground-penetrating-radar simulation outputs from randomized model parameters.
 importance: 5
 category: Open source
-img: assets/img/publication_preview/akhaury2021machine.png
+img: assets/img/proj5_thumb.png
 hero: false
-thumb: assets/img/proj5_thumb.png
 github: https://github.com/utsav-akhaury/gprMax/tree/devel/ML
 ---
 

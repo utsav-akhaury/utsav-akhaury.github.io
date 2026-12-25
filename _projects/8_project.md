@@ -4,9 +4,8 @@ title: SUNet deconvolution for GOGREEN
 description: Instrument-specific SUNet models sharpened optical and near-infrared images of z ≈ 1 cluster galaxies for spatially resolved star-formation studies.
 importance: 2.5
 category: PhD
-img: assets/img/publication_preview/henry2026gogreen_galaxies.jpg
+img: assets/img/proj8_best.jpg
 hero: false
-thumb: assets/img/proj8_best.jpg
 github: https://github.com/utsav-akhaury/SUNet/tree/main/Deconvolution
 ---
 

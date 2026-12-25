@@ -6,7 +6,6 @@ importance: 3
 category: Research internships
 img: assets/img/oca_deepsource_thumbnail.png
 hero: false
-img_fit: cover
 website: https://sdc2.skao.int/sdc2-challenge/data
 ---
 
