@@ -1,6 +1,6 @@
 ---
 title: Mastering is photo editing
-order: 12
+order: 14
 music: production
 category: signal-processing
 description: "Compression is tone mapping, clipping is blown highlights, EQ is colour grading, loudness normalisation is auto-exposure, and dithering is… dithering."

@@ -1,6 +1,6 @@
 ---
 title: The brightness ladder
-order: 22
+order: 30
 music: theory
 category: math
 description: "Lydian → Ionian → Mixolydian → Dorian → Aeolian → Phrygian → Locrian. Flatten Locrian’s root and you’re back at Lydian, a half step lower."

@@ -1,6 +1,6 @@
 ---
 title: How music taught me gradient descent
-order: 4
+order: 5
 music: theory
 category: ai
 description: "Why does a resolution feel like coming home? Here’s how an engineer sees it."

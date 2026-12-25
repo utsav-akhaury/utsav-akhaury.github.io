@@ -132,16 +132,16 @@ class NotesSiteTest < Minitest::Test
   end
 
   LENSES = {
-    "signal-processing" => %w[how-sound-taught-me-pixels how-jazz-taught-me-multi-resolution-analysis how-mp3-taught-me-jpeg the-vocoder-started-as-a-phone-trick sample-rate-is-resolution mastering-is-photo-editing],
+    "signal-processing" => %w[how-sound-taught-me-pixels how-jazz-taught-me-multi-resolution-analysis how-mp3-taught-me-jpeg the-vocoder-started-as-a-phone-trick sample-rate-is-resolution mastering-is-photo-editing the-bass-that-isnt-there the-endlessly-rising-tone vinyls-eq-is-gamma-correction auto-tune-came-from-oil-exploration],
     "astro" => %w[if-astrophysicists-built-guitar-pedals an-optician-for-the-universe the-universe-plays-in-tune],
-    "physics" => %w[physics-did-it-first your-favourite-edm-is-full-of-beats the-universe-plays-in-tune every-mix-is-a-3d-scene],
-    "math" => %w[8-flavours-of-major-and-minor negative-harmony two-mirrors 4-doors-into-c the-brightness-ladder harmonic-minors-ladder i-accidentally-discovered-a-scale],
+    "physics" => %w[physics-did-it-first your-favourite-edm-is-full-of-beats the-universe-plays-in-tune every-mix-is-a-3d-scene sound-plus-sound-equals-silence your-room-is-an-eq zoom-doesnt-compress-distance-does],
+    "math" => %w[8-flavours-of-major-and-minor negative-harmony two-mirrors 4-doors-into-c the-brightness-ladder harmonic-minors-ladder i-accidentally-discovered-a-scale the-circle-of-fifths-hides-a-keyboard],
     "ai" => %w[how-music-taught-me-gradient-descent your-ai-audio-tools-have-image-twins diffusion-models-are-filter-sweeps an-optician-for-the-universe music-through-computer-vision attention-is-all-your-bass-needs],
   }.freeze
 
   MUSIC = {
-    "production" => %w[how-sound-taught-me-pixels sample-rate-is-resolution mastering-is-photo-editing how-mp3-taught-me-jpeg the-vocoder-started-as-a-phone-trick if-astrophysicists-built-guitar-pedals physics-did-it-first your-favourite-edm-is-full-of-beats every-mix-is-a-3d-scene your-ai-audio-tools-have-image-twins diffusion-models-are-filter-sweeps music-through-computer-vision attention-is-all-your-bass-needs],
-    "theory" => %w[how-jazz-taught-me-multi-resolution-analysis the-universe-plays-in-tune how-music-taught-me-gradient-descent 8-flavours-of-major-and-minor negative-harmony two-mirrors 4-doors-into-c the-brightness-ladder harmonic-minors-ladder i-accidentally-discovered-a-scale 8-things-that-make-me-love-a-song-instantly],
+    "production" => %w[how-sound-taught-me-pixels sample-rate-is-resolution mastering-is-photo-editing how-mp3-taught-me-jpeg the-vocoder-started-as-a-phone-trick if-astrophysicists-built-guitar-pedals physics-did-it-first your-favourite-edm-is-full-of-beats every-mix-is-a-3d-scene your-ai-audio-tools-have-image-twins diffusion-models-are-filter-sweeps music-through-computer-vision attention-is-all-your-bass-needs sound-plus-sound-equals-silence the-bass-that-isnt-there the-endlessly-rising-tone vinyls-eq-is-gamma-correction your-room-is-an-eq auto-tune-came-from-oil-exploration zoom-doesnt-compress-distance-does],
+    "theory" => %w[how-jazz-taught-me-multi-resolution-analysis the-universe-plays-in-tune how-music-taught-me-gradient-descent 8-flavours-of-major-and-minor negative-harmony two-mirrors 4-doors-into-c the-brightness-ladder harmonic-minors-ladder i-accidentally-discovered-a-scale 8-things-that-make-me-love-a-song-instantly the-circle-of-fifths-hides-a-keyboard],
   }.freeze
 
   def front_matter(path)
@@ -176,8 +176,8 @@ class NotesSiteTest < Minitest::Test
   # No "All" pill: tapping a selected pill clears it; the rows hold only real choices.
   def test_filter_pills_render_with_counts
     refute_includes index_html, 'data-filter="all"'
-    assert_equal [%w[production 13], %w[theory 11]], pill_counts("music")
-    assert_equal [%w[signal-processing 6], %w[astro 3], %w[physics 4], %w[math 7], %w[ai 6]], pill_counts("lens")
+    assert_equal [%w[production 20], %w[theory 12]], pill_counts("music")
+    assert_equal [%w[signal-processing 10], %w[astro 3], %w[physics 7], %w[math 8], %w[ai 6]], pill_counts("lens")
   end
 
   def test_filter_rows_are_labelled_music_then_lens
@@ -187,7 +187,7 @@ class NotesSiteTest < Minitest::Test
 
   def test_cards_carry_their_music_side_and_lens
     html = index_html
-    assert_equal 25, html.scan('class="note-card"').size
+    assert_equal 33, html.scan('class="note-card"').size
     assert_match(%r{<a class="note-card" data-music="" data-category="astro ai" href="/notes/an-optician-for-the-universe/"}, html)
     assert_match(%r{<a class="note-card" data-music="theory" data-category="astro physics" href="/notes/the-universe-plays-in-tune/"}, html)
     assert_match(%r{<a class="note-card" data-music="theory" data-category="math" href="/notes/negative-harmony/"}, html)

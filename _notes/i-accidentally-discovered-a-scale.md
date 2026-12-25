@@ -1,6 +1,6 @@
 ---
 title: "I accidentally discovered a scale…"
-order: 24
+order: 32
 music: theory
 category: math
 description: "I flattened Locrian’s 4th one more time, and every note above the root went flat. It sounded broken on its own and gorgeous over the right chord. Turns out it’s the altered scale, the 7th mode of melodic minor."
