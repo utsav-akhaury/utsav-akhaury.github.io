@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Generate the "Hear this" clips for Notes topics.
 
-Everything is synthesised in plain Python (standard library only), then encoded
-to AAC (.m4a) with macOS's built-in `afconvert`. Speech comes from `say` (the US
-English voice in VOICE); the MP3 demos round-trip through ffmpeg (LAME).
+Nearly everything is synthesised in plain Python (standard library only), then encoded
+to AAC (.m4a) with macOS's built-in `afconvert`. The acoustic guitar (pluck) and the
+singer (sing) are real: they are played from the recordings that GarageBand and Logic
+install on a Mac (see "real instruments"). Speech comes from `say` (the US English
+voice in VOICE); the MP3 demos round-trip through ffmpeg (LAME).
 Output: assets/audio/notes/<slug>/<name>.m4a for a clip that plays as one sound.
 A clip with part labels is published only as its parts, <name>.1.m4a, <name>.2.m4a …
 (one button each, under a lead line: its label), never as one long file. Keep a
@@ -24,6 +26,7 @@ import cmath
 import functools
 import glob
 import math
+import operator
 import os
 import random
 import re
@@ -32,6 +35,7 @@ import subprocess
 import sys
 import tempfile
 import wave
+from array import array
 from collections import deque
 from concurrent.futures import ProcessPoolExecutor
 
@@ -857,30 +861,105 @@ def bass(f, dur, vel=0.8):
     return x
 
 
-def pluck(f, dur, seed=1, bright=0.6):
-    """Karplus–Strong string: a burst of noise in a tuned delay loop."""
-    size = max(2, int(round(SR / f - 0.5)))
-    rnd = random.Random(seed)
-    buf = [rnd.uniform(-1, 1) for _ in range(size)]
-    for _ in range(int((1 - bright) * 4)):  # a softer pick: smooth the burst
-        buf = [(buf[i] + buf[i - 1]) / 2 for i in range(size)]
-    n = int(SR * dur)
-    out = [0.0] * n
-    for i in range(n):
-        j = i % size
-        out[i] = buf[j]
-        buf[j] = 0.996 * 0.5 * (buf[j] + buf[(j + 1) % size])
-    return fade(out, 5)
+# ---------------------------------------------------------------- real instruments
+# An acoustic guitar and two singers on "aah", from the sound library that GarageBand and Logic
+# download to a Mac (Sound Library > Download All). Its licence covers music we make with the
+# recordings, not the recordings: a clip always plays a tune or an exercise of our own, and no
+# sample goes into this repo. Notes are MIDI numbers (60 = middle C, which the library calls C3).
+LIBRARY = "/Library/Application Support/Logic"
+GUITAR = LIBRARY + "/EXS Factory Samples/07 Guitars/02 Acoustic Guitars/Acoustic Guitar_consolidated.caf"
+GUITAR_AT = {  # at which sample of that one long recording each note is plucked
+    40: 6403072, 43: 7410688, 45: 9254912, 47: 8279040, 48: 19558400, 50: 8782848, 52: 7873536,
+    55: 10258432, 57: 12933120, 59: 14830592, 60: 15330304, 62: 13373440, 64: 17837056, 65: 18466816,
+    67: 16222208, 69: 14123008, 71: 17416192, 74: 14492672, 76: 18042880, 79: 16997376, 83: 16695296,
+}
+SINGER = LIBRARY + "/Alchemy Samples/Vocals/Solo Vocals/Sustain/Amanda Sustain/Amanda Aa/Amanda Aa {}.wav"
+SINGER_AT = {  # her steadiest take of each note, all of them held for many seconds
+    53: "2 F2", 57: "2 A2", 60: "1 C3", 64: "3 E3", 67: "2 G3", 71: "2 B3", 74: "1 D4", 77: "2 F4", 79: "3 G4",
+}
+SHORT = LIBRARY + "/Alchemy Samples/Vocals/Solo Vocals/Staccato/Eleanor Staccato/Eleanor Stacc Aa/Eleanor Stacc Aa {}.wav"
+SHORT_AT = {55: "1 G2", 58: "1 A#2", 61: "3 C#3", 64: "3 E3", 67: "3 G3", 70: "3 A#3", 73: "2 C#4", 76: "3 E4", 79: "1 G4"}
 
 
-def synth(f, dur, cutoff=2500, attack=0.01, release=0.15, decay=None):
-    """A plain saw synth through a low-pass; `decay` (seconds) makes it a pluck."""
+@functools.lru_cache(maxsize=None)
+def tape(path, start=0, sec=6.0):
+    """`sec` seconds of a recording from sample `start` on, in mono, with a little silence around it."""
+    if not os.path.exists(path):
+        raise FileNotFoundError(f"{path} is missing: in GarageBand, choose Sound Library > Download All")
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{start / SR:.6f}", "-t", f"{sec:.6f}", "-i", path,
+                          "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    edge = array("f", bytes(4 * EDGE))
+    return edge + array("f", raw) + edge
+
+
+EDGE = 8  # half the width of the interpolator in read(), and the silence tape() puts at both ends
+_BETWEEN = [[(math.sin(math.pi * t) / (math.pi * t) if t else 1.0) * 0.5 * (1 + math.cos(math.pi * t / (EDGE + 0.5)))
+             for t in (f / 512 - j for j in range(-EDGE + 1, EDGE + 1))] for f in range(512)]
+
+
+def read(x, at):
+    """A tape at the positions `at`, which may lie between samples: faster is higher, as with real tape."""
+    out = []
+    for p in at:
+        i = int(p)
+        out.append(sum(map(operator.mul, x[i + 1:i + 1 + 2 * EDGE], _BETWEEN[int((p - i) * 512)])))
+    return out
+
+
+def pitch_at(x, i, near, win=0.06, reach=1.06):
+    """The pitch of a tape around sample i, known to be close to `near` Hz: where it repeats itself best."""
+    n = int(SR * win)
+    a = x[i:i + n]
+    first = int(SR / near / reach) - 1
+    score = []
+    for lag in range(first, int(SR / near * reach) + 3):
+        b = x[i + lag:i + lag + n]
+        score.append(sum(map(operator.mul, a, b)) / math.sqrt(sum(map(operator.mul, b, b)) + 1e-12))
+    k = max(range(1, len(score) - 1), key=score.__getitem__)
+    lo, mid, hi = score[k - 1:k + 2]
+    return SR / (first + k + (lo - hi) / (2 * (lo - 2 * mid + hi) or 1))
+
+
+def nearest(table, f, last=None):
+    """The recorded note closest to f; the last one again, if that is no further than a whole step."""
+    step = lambda m: abs(m - 69 - 12 * math.log2(f / 440))
+    return last if last is not None and step(last) <= 2.05 else min(table, key=step)
+
+
+@functools.lru_cache(maxsize=None)
+def _plucked(note):
+    """A recorded guitar note: the tape, its exact pitch, and how loud it is. Some were picked much
+    harder than the rest; `limit` evens out those first milliseconds."""
+    near = 440 * 2 ** ((note - 69) / 12)
+    x = tape(GUITAR, GUITAR_AT[note], 3.4)  # after that comes the next note
+    x = array("f", limit(x, 4.5 * rms(x[: int(0.4 * SR)])))
+    return x, pitch_at(x, int(0.2 * SR), near, win=max(0.1, 12 / near)), rms(x[: int(0.4 * SR)])
+
+
+def pluck(f, dur, seed=1, note=None):
+    """A note on the acoustic guitar: the nearest recorded one, or `note`, tuned to exactly `f`. `seed`
+    makes one note a touch louder than the next, as fingers do."""
+    x, pitch, loud = _plucked(note or nearest(GUITAR_AT, f))
+    speed = f / pitch
+    g = 0.15 / loud * 10 ** (random.Random(seed).uniform(-1, 1) / 20)
+    n = min(int(SR * dur), int((len(x) - 4 * EDGE) / speed))
+    return envelope([g * v for v in read(x, (i * speed for i in range(n)))], 0, min(0.06, dur / 5))
+
+
+def twelve_string(f, dur, seed=1):
+    """One note as a twelve-string guitar has it: the string and, just after it, its twin an octave up.
+    For the clips in which a single note is all there is."""
+    out = pluck(f, dur, seed)
+    place(out, pluck(2 * f, dur - 0.006, seed + 1), 0.006, 0.4)
+    return out
+
+
+def synth(f, dur, cutoff=2500, attack=0.01, release=0.15):
+    """A plain saw synth through a low-pass."""
     x = lowpass(lowpass(saw(f, dur + release), cutoff), cutoff)
     for i in range(len(x)):
         t = i / SR
         e = min(1.0, t / attack) if attack else 1.0
-        if decay:
-            e *= math.exp(-t / decay)
         if t > dur:
             e *= max(0.0, 1 - (t - dur) / release)
         x[i] *= e
@@ -934,15 +1013,121 @@ def pitch_curve(notes, glide=0.05, vibrato=0.3, rate=5.5):
     return out
 
 
-def formants(src, vowel):
-    return mix(*[gain(bp(src, F, F / bw), a) for F, bw, a in VOWELS[vowel]])
+@functools.lru_cache(maxsize=None)
+def _sung(note):
+    """A held note of the singer: the tape, its pitch every 10 ms, and its level."""
+    near = 440 * 2 ** ((note - 69) / 12)
+    x = tape(SINGER.format(SINGER_AT[note]))
+    track = [pitch_at(x, int(k * SR / 100), near, win=0.03, reach=1.04) for k in range(540)]
+    for k in range(12):  # while the note starts, the pitch cannot be measured well
+        track[k] = track[12]
+    return x, [sum(track[max(0, k - 1):k + 2]) / len(track[max(0, k - 1):k + 2]) for k in range(540)], rms(x[SR // 3:3 * SR])
 
 
-def sing(notes, vowel="a", vibrato=0.3, glide=0.06, curve=None):
-    """A sung 'ah' line: a buzzing source shaped by the vowel's formants."""
-    fc = curve or pitch_curve(notes, glide, vibrato)
-    src = lowpass(saw(lambda i: fc[i], len(fc) / SR), 1800)
-    return envelope(formants(src, vowel), 0.06, 0.12)
+def _breaths(notes):
+    """Which notes start with a new breath: the first, and later each leap up once two seconds are sung."""
+    out, since = [True], notes[0][1]
+    for (f0, _), (f, d) in zip(notes, notes[1:]):
+        out.append(since >= 1.9 and f > 1.12 * f0)
+        since = d if out[-1] else since + d
+    return out
+
+
+def human_curve(notes, vibrato=0.3, glide=0.06):
+    """pitch_curve the way a person sings it (Hz for every sample): the glides are round and centred on
+    the beat, a breath starts with a scoop, and the vibrato is never twice the same and grows in long notes."""
+    rnd = random.Random(int(sum(f for f, _ in notes)))
+    out, phase = [], 0.0
+    new = _breaths(notes)
+    for k, (f, d) in enumerate(notes):
+        n, g = int(SR * d), max(1, int(SR * min(glide, d / 4)))
+        before = notes[k - 1][0] if k and not new[k] else f
+        after = notes[k + 1][0] if k + 1 < len(notes) and not new[k + 1] else f
+        rate, deep = rnd.uniform(5.2, 5.9), vibrato * rnd.uniform(0.85, 1.2) * min(1.0, d / 0.7)
+        for j in range(n):
+            if j < g:
+                u = 0.5 + 0.5 * j / g
+                base = before * (f / before) ** (u * u * (3 - 2 * u))
+            else:
+                u = max(0.0, 0.5 - 0.5 * (n - j) / g)
+                base = f * (after / f) ** (u * u * (3 - 2 * u))
+            sec = j / SR
+            phase += TAU * rate * (1 + 0.05 * math.sin(3.1 * sec + k)) / SR
+            bend = deep * min(1.0, max(0.0, (sec - 0.14) / 0.35)) * math.sin(phase)
+            out.append(base * 2 ** ((bend - (0.7 * math.exp(-sec / 0.04) if new[k] else 0.0)) / 12))
+    return out
+
+
+def sing(notes, vibrato=0.3, glide=0.06, curve=None):
+    """A line sung on "aah" by a real singer. Every note is one of hers, played at the speed that gives
+    the pitch wanted, and flows into the next one. `curve` (Hz for every sample) sets the pitch exactly;
+    without it she sings human_curve and keeps the small wavers of her own voice."""
+    fc = curve or human_curve(notes, vibrato, glide)
+    new = _breaths(notes) if not curve else [k == 0 for k in range(len(notes))]
+    parts, swell, t = [], [], 0  # (start, recorded note, new breath?); at which sample how loud, in dB
+    for k, (f, d) in enumerate(notes):
+        note = nearest(SINGER_AT, f, parts[-1][1] if parts and not new[k] else None)
+        if new[k] or note != parts[-1][1]:
+            parts.append((t, note, new[k]))
+        n = int(SR * d)
+        swell += [(t, -1.2), (t + int(0.4 * n), 0.0)]
+        t += n
+    out, tail, used = [0.0] * len(fc), [], {}
+    join = int(0.06 * SR)  # so long the old and the new recording overlap, while the pitch glides
+    for k, (t, note, breath) in enumerate(parts):
+        x, track, loud = _sung(note)
+        if not curve:  # only the flat start of a recorded note is put right; later its wavers stay
+            mid = sorted(track[30:300])[135]
+            track = [mid + (v - mid) * min(1.0, max(0.0, 2 - i / 30)) for i, v in enumerate(track)]
+        own = lambda p: track[min(len(track) - 1, int(p * 100 / SR))]
+        a = max(0, t - (int(0.05 * SR) if breath else join // 2))
+        last = k + 1 == len(parts)
+        b = len(fc) if last else parts[k + 1][0] + (-int(0.05 * SR) if parts[k + 1][2] else join // 2)
+        p = 0.0 if breath else used.get(note, 0.45 * SR)
+        if not breath:  # begin at the point of the swing where the last note is, or the two would cancel
+            step, m = fc[a] / own(p), int(2 * SR / fc[a])
+            tries = [p + j * SR / own(p) / 32 for j in range(32)]
+            p = max(tries, key=lambda q: sum(map(operator.mul, tail, read(x, [q + i * step for i in range(m)]))))
+        at = []
+        for i in range(a, b):
+            at.append(p)
+            p += fc[i] / own(p)
+        sound = [0.118 / loud * v for v in read(x, at)]
+        for i in range(min(join, len(sound))):
+            w = 0.5 - 0.5 * math.cos(math.pi * i / join)
+            if not breath:
+                sound[i] = sound[i] * w + tail[i] * (1 - w)
+            elif i < join // 5:
+                sound[i] *= i / (join // 5)
+        tail = sound[-join:]
+        fades = last or parts[k + 1][2]
+        n = int(0.14 * SR) if last else join
+        for i in range(min(n, len(sound)) if fades else 0):
+            sound[-1 - i] *= 0.5 - 0.5 * math.cos(math.pi * i / n)
+        out[a:b] = sound
+        used[note] = p + 0.1 * SR if p < 3.5 * SR else 0.6 * SR
+    if not curve:
+        for (i0, g0), (i1, g1) in zip(swell, swell[1:] + [(len(out), -4.0)]):
+            for i in range(i0, i1):
+                out[i] *= 10 ** ((g0 + (g1 - g0) * (i - i0) / (i1 - i0)) / 20)
+    return out
+
+
+def aahs(notes, dur):
+    """Short separate notes ('C5 B4 A4'), each sung on its own "ah"."""
+    out = []
+    for k, nm in enumerate(notes.split()):
+        f = hz(nm)
+        note = nearest(SHORT_AT, f)
+        near = 440 * 2 ** ((note - 69) / 12)
+        x = tape(SHORT.format(SHORT_AT[note]), 0, 0.7)
+        top = max(map(abs, x))
+        on = max(0, next(i for i, v in enumerate(x) if abs(v) > 0.25 * top) - EDGE - int(0.012 * SR))
+        pitch = sorted(pitch_at(x, on + int((0.08 + j / 60) * SR), near, win=0.03) for j in range(13))[6]
+        n = int(SR * (dur + 0.06))
+        y = read(x, (on + i * f / pitch for i in range(min(n, int((len(x) - 4 * EDGE - on) * pitch / f)))))
+        place(out, envelope(level(y), 0.004, 0.07), k * dur)
+    return out
 
 
 def violin(notes):
@@ -1237,9 +1422,8 @@ def phys_waveforms():
 
 def phys_distance():
     melody = []
-    for f in (440, 523.25, 659.25, 880, 659.25, 523.25, 440, 329.63):
-        n = lowpass(saw(f, 0.3), 3500)
-        melody += [v * e for v, e in zip(n, pluck_env(0.3, 7.0))]
+    for k, nm in enumerate("A4 C5 E5 A5 E5 C5 A4 E4".split()):
+        place(melody, pluck(hz(nm), 0.3 if k == 7 else 0.5, seed=80 + k), k * 0.3)
     near = fade(melody)
     far = fade(reverb(lowpass(lowpass(melody, 900), 900), wet=0.5))
     return concat(level(near, 0.2), level(far, 0.09), gap=0.5)
@@ -1416,7 +1600,7 @@ def px_flanger():
 
 
 def px_echoes():
-    p = pluck(hz("E4"), 1.0, seed=3)
+    p = twelve_string(hz("E4"), 1.0, seed=3)
     return concat(pad_to(p, 1.1), delay_fb(p, 0.33, feedback=0.5, wet=0.7, tail=2.2), gap=0.4)
 
 
@@ -1471,9 +1655,9 @@ def px_waveforms():
 # ------------------------------------------------- If astrophysicists built guitar pedals
 
 def ped_held_and_plucked():
-    f = hz("A3")
-    held = synth(f, 1.8, cutoff=2400, attack=0.18, release=1.0)
-    plucked = synth(f, 1.8, cutoff=2400, attack=0.002, release=0.05, decay=0.22)
+    note = twelve_string(hz("A3"), 2.84)  # a transient shaper: less attack and more sustain, then the other way round
+    held = envelope(compress(note, threshold_db=-60, ratio=20)[int(0.04 * SR):], 0.18, 1.0)  # from after the tick of the pick
+    plucked = fade([v * math.exp(-i / SR / 0.4) for i, v in enumerate(note[: int(SR * 1.85)])])
     return concat(peak_to(held), peak_to(plucked), gap=0.5)
 
 
@@ -1532,7 +1716,7 @@ def ped_light_echo():
 
 
 def ped_multitap():
-    note = pluck(hz("D4"), 0.6, seed=7)
+    note = twelve_string(hz("D4"), 0.6, seed=7)
     out = []
     for t, g in ((0.0, 1.0), (0.28, 0.75), (0.63, 0.55), (0.81, 0.6), (1.32, 0.35)):
         place(out, note, t, g)
@@ -1710,7 +1894,7 @@ def cv_twinkle():
 
 def cv_classes():
     piano = keys(hz("C4"), 1.4, 0.7)
-    voice = sing([(hz("C4"), 1.4)], vibrato=0.45)
+    voice = sing([(hz("E4"), 0.24), (hz("A4"), 0.24), (hz("G4"), 0.92)], vibrato=0.55)
     return concat(level(fade(piano)), level(fade(voice)), level(pad_to(snare(), 0.6)), gap=0.4)
 
 
@@ -1731,8 +1915,7 @@ def cv_cross():
     up, down = "C4 D4 E4 F4 G4 A4 B4 C5", "C5 B4 A4 G4 F4 E4 D4 C4"
     same = mix(line(up, 0.32), line(down, 0.32))
     plucked = line(up, 0.32, inst=lambda f, d, v: pluck(f, d + 0.2, seed=int(f)))
-    sung = sing([(hz(n), 0.32) for n in down.split()], glide=0.03, vibrato=0.2)
-    return concat(level(fade(same)), level(fade(mix(plucked, gain(sung, 0.8)))), gap=0.7)
+    return concat(level(fade(same)), level(fade(mix(level(plucked), level(aahs(down, 0.32))))), gap=0.7)
 
 
 def cv_transpose():
@@ -2071,7 +2254,7 @@ def vc_autotune():
     notes = [(hz(n), d) for n, d in (("D4", 0.5), ("F4", 0.5), ("E4", 0.4), ("G4", 0.6), ("A4", 0.8), ("F4", 0.5), ("D4", 0.9))]
     natural = pitch_curve(notes, glide=0.14, vibrato=0.35, rate=5.2)
     snapped = [440 * 2 ** (round(12 * math.log2(f / 440)) / 12) for f in natural]  # hard tuning: no glide, no vibrato
-    return concat(level(fade(sing(None, curve=natural))), level(fade(sing(None, curve=snapped))), gap=0.6)
+    return concat(level(fade(sing(notes, curve=natural))), level(fade(sing(notes, curve=snapped))), gap=0.6)
 
 
 # ------------------------------------------------------------------ The universe plays in tune
@@ -2092,9 +2275,23 @@ def un_kepler():
 
 
 def un_string():
+    """One string, C3, blended from two recorded ones. A finger that touches it half way leaves only
+    what stands still there, overtones 2, 4, 6 …; a finger at a third leaves 3, 6, 9 …"""
     f = hz("C3")
-    t = lambda m, d: organ(f * m, d, 0.3, 0.02, 0.25)
-    return concat(t(1, 1.0), t(2, 1.0), t(3, 1.0), mix(t(1, 1.6), t(2, 1.6)), mix(t(2, 1.6), t(3, 1.6)), gap=0.3)
+    string = mix(pluck(f, 2.1, note=47), pluck(f, 2.1, note=48))
+    x = array("f", bytes(4 * EDGE)) + array("f", string) + array("f", bytes(4 * EDGE))
+
+    def t(m, d):
+        y = x
+        for _ in range(2 if m > 1 else 0):  # the string plus itself 1/m of a swing later, m times over: the rest cancels
+            late = [read(y, [max(0.0, i - SR / f * k / m) for i in range(len(string))]) for k in range(m)]
+            y = array("f", bytes(4 * EDGE)) + array("f", [sum(v) / m for v in zip(*late)]) + array("f", bytes(4 * EDGE))
+        return level(envelope(list(y[EDGE:EDGE + int(SR * (d + 0.25))]), 0, 0.25))
+
+    def both(m1, m2):  # the higher one a moment later, as fingers do: the ear then hears two notes, not one
+        return level(mix(t(m1, 1.6), silence(0.03) + t(m2, 1.57)))
+
+    return concat(t(1, 1.0), t(2, 1.0), t(3, 1.0), both(1, 2), both(2, 3), gap=0.3)
 
 
 def un_jupiter():
