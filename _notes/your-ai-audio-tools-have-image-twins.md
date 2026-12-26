@@ -17,31 +17,34 @@ alt:
 sounds:
   - slide: 3
     name: stems
-    label: "A mix pulled apart"
-    parts: ["Mix", "Drums", "The rest"]
+    label: "One bar of a song, and its stems"
+    parts: ["Mix", "Vocals", "Drums", "Bass", "Keys"]
   - slide: 4
     name: spectral-repair
-    label: "Spectral repair lifts a cough-like burst off a voice"
-    parts: ["With the burst", "Repaired"]
+    label: "A cough painted out of a vocal"
+    parts: ["Before", "After"]
   - slide: 5
     file: noise-to-tone.m4a
     label: "Noise, filtered tighter and tighter until a pitch emerges"
   - slide: 6
     name: restored-highs
-    label: "Putting back the highs a track lost"
-    parts: ["Missing highs", "Restored"]
+    label: "AI guesses the highs a song lost"
+    parts: ["Before", "After"]
   - slide: 7
     name: tape-vs-stretch
     label: "Slower two ways"
     parts: ["Original", "Slowed like tape", "Time-stretched"]
+  - slide: 7
+    name: stretch-gaps
+    label: "A voice stretched to twice its length"
+    parts: ["With gaps", "Gaps filled in"]
   - slide: 8
     name: voice-to-violin
     label: "One melody, from voice to violin"
     parts: ["Sung", "Violin"]
   - slide: 9
-    name: one-band-at-a-time
-    label: "A loop heard one band at a time, low to high"
-    parts: ["120 Hz", "300 Hz", "750 Hz", "1.8 kHz", "4.2 kHz", "9 kHz", "All of it"]
+    file: one-band-at-a-time.m4a
+    label: "Six learned filters, low to high, then the whole song"
 ---
 
 Spectral repair is inpainting, time-stretching is slow motion, timbre transfer is style transfer. Here are 7 pairs, often running on the same networks.

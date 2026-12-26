@@ -19,33 +19,35 @@ sounds:
     name: mp3-quality
     label: "One loop squeezed into MP3 at two sizes"
     parts: ["Original", "Good MP3", "Tiny MP3"]
+  - slide: 2
+    file: dropped-by-mp3.m4a
+    label: "What MP3 drops, turned up, then what it keeps"
   - slide: 3
-    file: built-from-frequencies.m4a
-    label: "A tone built up from its frequencies, one at a time"
+    name: built-from-frequencies
+    label: "One chord, made of many waves or of a few"
+    parts: ["All 64", "The ten strongest"]
   - slide: 4
     name: flac-residual
-    label: "FLAC stores only the prediction errors (turned up here)"
+    label: "One bar of music, and the little that FLAC has to store"
     parts: ["Original", "Prediction errors"]
   - slide: 5
     name: pre-echo
-    label: "Squeezed MP3-style, noise smears in before each hit"
-    parts: ["Original", "Squeezed"]
+    label: "One snare hit, stretched to eight times its length"
+    parts: ["Original", "Tiny MP3"]
   - slide: 6
     name: 14-bands
     label: "A voice rebuilt from just 14 band levels"
     parts: ["Voice", "14 bands"]
   - slide: 7
-    name: masking
-    label: "A loud sound makes a soft beep vanish"
-    parts: ["Beep alone", "Under the noise"]
+    file: masking.m4a
+    label: "A loud note hides quiet ones that never stop"
   - slide: 8
     name: dither
     label: "A tone at only a few levels"
     parts: ["Steps", "Dithered"]
   - slide: 9
-    name: scrambled-phase
-    label: "Same frequencies, scrambled phase"
-    parts: ["Drums", "Scrambled phase"]
+    file: scrambled-phase.m4a
+    label: "Drums melt when only their phase is scrambled"
 ---
 
 MP3 is JPEG, FLAC is PNG, a vocoder is a mosaic. Here are 7 codec twins.

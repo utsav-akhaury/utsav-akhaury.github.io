@@ -20,18 +20,20 @@ sounds:
     parts: ["C Ionian", "D Dorian", "E Phrygian", "F Lydian", "G Mixolydian", "A Aeolian", "B Locrian"]
   - slide: 3
     name: brightest
-    label: "Bright modes on C, a little darker each time"
+    label: "Bright modes on C, each one note flatter than the last"
     parts: ["Lydian", "Ionian", "Mixolydian"]
   - slide: 4
     name: darkest
-    label: "Dark modes on C, darker still"
+    label: "Dark modes on C, each one note flatter than the last"
     parts: ["Dorian", "Aeolian", "Phrygian", "Locrian"]
   - slide: 5
     name: fingerprints
     label: "Each mode’s fingerprint note, over C"
     parts: ["Lydian ♯4", "Mixolydian ♭7", "Dorian ♮6", "Phrygian ♭2", "Locrian ♭5"]
   - slide: 6
-    name: loops-to-lydian
-    label: "Flatten C Locrian’s C and it’s bright again"
-    parts: ["C Locrian", "B Lydian"]
+    file: loops-to-lydian.m4a
+    label: "C Locrian, its C sung down to B, then B Lydian"
+  - slide: 7
+    file: seven-clicks.m4a
+    label: "From C Lydian, seven clicks down to B Lydian"
 ---

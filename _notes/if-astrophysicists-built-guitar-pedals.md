@@ -20,44 +20,44 @@ alt:
   - "My PhD = deconvolution: a blurred galaxy sharpened by AI beside a de-reverb plugin removing a clap’s echo."
   - "Sources: the LIGO and COSMOGRAIL data, my SUNet paper, and credits for every image in the carousel."
 sounds:
+  - slide: 2
+    file: clean-riff.m4a
+    label: "A guitar riff, before any pedal"
   - slide: 3
     name: held-and-plucked
-    label: "One note with a slow fade, then a fast one"
-    parts: ["Held", "Plucked"]
+    label: "A guitar riff, its last chord fading two ways"
+    parts: ["Long sustain", "Short sustain"]
   - slide: 4
     name: tape-slowdown
-    label: "Slowed like tape, a phrase gets longer and lower"
-    parts: ["Normal", "Slowed"]
+    label: "Slowed like tape, a guitar riff gets longer and lower"
+    parts: ["Normal", "Half speed"]
   - slide: 5
     name: pulsar-and-gate
     label: "Steady pulses"
-    parts: ["Pulsar ticks", "Gated pad"]
+    parts: ["Pulsar ticks", "Gated guitar"]
   - slide: 6
     file: tape-stop.m4a
-    label: "A beat, then a tape stop"
+    label: "A guitar riff, then a tape stop"
   - slide: 7
     name: chirp-and-riser
-    label: "Rising sweeps (the merger chirp is a model, two octaves up)"
-    parts: ["Merger chirps", "Riser and hit"]
+    label: "Rising sweeps (the merger is a model, stretched to 3 seconds)"
+    parts: ["Merger", "Riser"]
   - slide: 8
-    name: light-echo
-    label: "One hit given a long reverb tail"
-    parts: ["Dry hit", "Long tail"]
+    file: light-echo.m4a
+    label: "A guitar riff, then the reverb of a church"
   - slide: 9
-    name: multi-tap
-    label: "A multi-tap delay"
-    parts: ["One note", "Multi-tap"]
+    file: multi-tap.m4a
+    label: "A guitar riff, its last chord heard four times"
   - slide: 10
     file: microlensing-swell.m4a
-    label: "A pad swelling in the shape of a microlensing light curve"
+    label: "A riff swelling in the shape of a microlensing light curve"
   - slide: 11
     name: dispersion-and-spring
-    label: "Dispersion stretches a click into a falling sweep"
-    parts: ["Click", "Dispersed", "Spring reverb"]
+    label: "Highs arrive first, lows later"
+    parts: ["Click, then sweep", "Spring reverb"]
   - slide: 12
-    name: resonators
-    label: "Resonators tuned to C, E and G"
-    parts: ["Noise bursts", "Through the resonators"]
+    file: resonators.m4a
+    label: "Noise bursts, the last one through C-chord resonators"
   - slide: 13
     name: de-reverb
     label: "De-reverb leaves just the dry clap"

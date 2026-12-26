@@ -30,7 +30,7 @@ sounds:
     parts: ["12: 2-2-3, 2-3", "16: 3-2-2, 3-2-2-2"]
   - slide: 4
     file: call-and-response.m4a
-    label: "A rising call on piano, then a falling answer from a voice"
+    label: "A singer’s call rises, a piano’s answer falls"
   - slide: 5
     file: contrary-motion.m4a
     label: "Melody climbs while the bass falls, then the reverse, closing on C"
@@ -45,6 +45,9 @@ sounds:
     name: minor-plagal
     label: "Minor plagal"
     parts: ["F to C", "Fm to C"]
+  - slide: 8
+    file: falling-a-flat.m4a
+    label: "F, Fm, then C, the falling note sung"
   - slide: 9
     file: mario-cadence.m4a
     label: "A♭, B♭, C"
@@ -54,11 +57,14 @@ sounds:
     parts: ["Phrygian ♭2", "Lydian ♯4", "Aeolian ♭6"]
   - slide: 11
     file: suspension.m4a
-    label: "Gsus4, G, then C minor"
+    label: "C minor, Gsus4, G, then C minor"
   - slide: 12
     file: secondary-dominant.m4a
     label: "D7 to G7 to C"
   - slide: 13
     file: tritone-sub.m4a
     label: "D7, D♭7, then C"
+  - slide: 13
+    file: same-two-notes.m4a
+    label: "G7 turns into D♭7 while F and B stay"
 ---

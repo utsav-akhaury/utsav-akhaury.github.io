@@ -18,6 +18,10 @@ sounds:
     name: major-then-minor
     label: "Flatten C major’s 3rd, 6th and 7th"
     parts: ["Major", "Minor"]
+  - slide: 3
+    name: three-switches
+    label: "The 3rd, the 6th, then the 7th, over C"
+    parts: ["Flat to natural", "Natural to flat"]
   - slide: 4
     name: four-majors
     label: "The 4 majors"
@@ -27,13 +31,11 @@ sounds:
     label: "The 4 minors"
     parts: ["Melodic minor", "Dorian", "Harmonic minor", "Natural minor"]
   - slide: 5
-    name: one-switch-walk
-    label: "One note changes at each step"
-    parts: ["Major", "Mixolydian", "Dorian", "Natural minor"]
+    file: one-switch-walk.m4a
+    label: "From major to natural minor, one note at a time"
   - slide: 6
-    name: opposite-corners
-    label: "Opposite corners are twin pairs"
-    parts: ["Major", "Natural minor", "Melodic minor", "Melodic major"]
+    file: opposite-corners.m4a
+    label: "From natural minor to major, all three notes at once"
   - slide: 7
     name: modulate
     label: "Modulating one switch at a time"

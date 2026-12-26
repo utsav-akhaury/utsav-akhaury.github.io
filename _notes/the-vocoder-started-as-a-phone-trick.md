@@ -27,6 +27,18 @@ sounds:
   - slide: 4
     file: voder-vowels.m4a
     label: "A Voder-style buzz"
+  - slide: 5
+    file: scrambled-call.m4a
+    label: "Scrambled band levels, then the right ones"
+  - slide: 6
+    file: robot-sings.m4a
+    label: "A vocoder sings the start of Beethoven’s Ode to Joy"
+  - slide: 7
+    file: robot-names.m4a
+    label: "A vocoder calls out the six names"
+  - slide: 8
+    file: robot-voice.m4a
+    label: "A voice that turns into a robot halfway"
   - slide: 10
     file: vocoder.m4a
     label: "Vocoder"

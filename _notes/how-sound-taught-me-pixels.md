@@ -20,41 +20,34 @@ alt:
   - "Waveforms = stripes: sine, triangle, square and saw with their harmonics, and the same four drawn as stripes."
 sounds:
   - slide: 4
-    name: eq-blur-and-edges
-    label: "Low-pass blurs a loop, high-pass keeps its edges"
-    parts: ["Original", "Blur", "Edges"]
+    file: eq-blur-and-edges.m4a
+    label: "A band loses its highs, then its lows"
   - slide: 5
     name: compression
-    label: "Compression pulls loud and soft notes closer together"
-    parts: ["Original", "Compressed"]
+    label: "Loud drums and a quiet guitar"
+    parts: ["Original", "Compressed", "Overcooked"]
   - slide: 6
-    name: room-reverb
-    label: "A room smears a clap"
-    parts: ["Dry", "In a room"]
+    file: room-reverb.m4a
+    label: "One clap, dry, in a small room and in a big hall"
   - slide: 7
-    name: saturation
-    label: "A tone rounded off softly, then crushed into steps"
-    parts: ["Clean", "Saturated", "Bit-crushed"]
+    file: saturation.m4a
+    label: "A guitar riff, clean, saturated, then bit-crushed"
   - slide: 8
-    name: chorus
-    label: "Chorus adds wobbling, slightly late copies of a synth line"
-    parts: ["Dry", "Chorused"]
+    file: chorus.m4a
+    label: "One voice turns into a choir of itself"
   - slide: 9
-    name: flanger
-    label: "A flanger sweeps notches through noise and drums"
-    parts: ["Noise", "Drums"]
+    file: flanger.m4a
+    label: "A flanger sweeping through drums and guitar"
   - slide: 10
-    name: echoes
-    label: "Delay repeats a pluck, quieter each time"
-    parts: ["Dry", "With delay"]
+    file: echoes.m4a
+    label: "Delay repeats a guitar chord, quieter each time"
   - slide: 11
     name: mid-side
-    label: "A stereo mix split into its centre (mid) and its width (side)"
-    parts: ["Stereo", "Mid only", "Side only"]
+    label: "A stereo mix, taken apart"
+    parts: ["Mid", "Side", "Together"]
   - slide: 12
-    name: foldover
-    label: "A rising saw whose harmonics fold back as fake notes"
-    parts: ["Clean", "Folding back"]
+    file: foldover.m4a
+    label: "Notes climb to the sampling limit, then fold back down"
   - slide: 13
     name: four-waveforms
     label: "Four basic waveforms"

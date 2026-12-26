@@ -15,26 +15,29 @@ alt:
 sounds:
   - slide: 2
     name: compression
-    label: "Compression brings a quiet bar and a loud one closer"
+    label: "A loud bar, then a quiet one"
     parts: ["Original", "Compressed"]
   - slide: 3
     name: clipping
-    label: "Clipped flat at 0 dBFS, a loop turns harsh and crunchy"
+    label: "One bar of a song"
     parts: ["Clean", "Clipped"]
   - slide: 4
     name: eq-matching
     label: "Three tracks EQ’d to match"
     parts: ["Dark", "Harsh", "Boomy", "Dark, EQ’d", "Harsh, EQ’d", "Boomy, EQ’d"]
+  - slide: 4
+    name: eq-before-after
+    label: "One song, less mud and more air"
+    parts: ["Before EQ", "After EQ"]
   - slide: 5
     name: normalisation
-    label: "Three tracks brought to one level"
+    label: "Three tracks in a row"
     parts: ["Uneven", "Normalised"]
   - slide: 6
     name: dither
-    label: "A fading note cut to a few levels"
-    parts: ["Gritty steps", "Dithered"]
+    label: "A last chord fading out"
+    parts: ["Too few levels", "With a little noise"]
   - slide: 7
-    name: squashed-master
-    label: "Squashed loud, the hits lose their snap"
-    parts: ["Punchy", "Squashed"]
+    file: squashed-master.m4a
+    label: "A song squashed flat, then turned down"
 ---

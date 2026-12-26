@@ -17,18 +17,18 @@ alt:
 sounds:
   - slide: 2
     file: white-noise.m4a
-    label: "White noise"
+    label: "Noise, then only its lows, then only its highs"
   - slide: 3
     name: filter-denoise
-    label: "Low-passing a hissy melody removes most of the hiss"
-    parts: ["Under hiss", "Low-passed"]
+    label: "A noisy band, cleaned up two ways"
+    parts: ["Under hiss", "Low-passed", "Hiss removed"]
   - slide: 4
     file: opening-sweep.m4a
-    label: "A chord behind a filter that opens"
+    label: "Chords come out of noise, lows first"
   - slide: 5
     name: envelope-schedules
-    label: "One note, three filter envelopes"
-    parts: ["Fast", "Medium", "Slow"]
+    label: "One chord, two filter envelopes"
+    parts: ["Fast", "Slow"]
   - slide: 6
     name: three-seeds
     label: "One patch, three random seeds, three different hits"
@@ -39,7 +39,7 @@ sounds:
     parts: ["Wind", "Surf", "Hi-hats"]
   - slide: 8
     file: noise-to-melody.m4a
-    label: "Pure noise, denoised step by step until a melody appears"
+    label: "Noise sinks away and a song comes out"
 ---
 
 Noise drowns an image’s fine detail first, so a diffusion model tends to rebuild coarse structure first and fine detail last. Researchers describe this as approximate spectral autoregression: generation that moves from low to high frequencies.

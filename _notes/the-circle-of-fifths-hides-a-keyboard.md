@@ -13,4 +13,22 @@ alt:
   - "A mirror line through D folds the white notes onto each other, on the circle and on the keyboard."
   - "G and D♭ sit opposite on the circle; G7 and D♭7 share the tense pair B and F."
   - "Engineer’s take: stepping by 7 semitones visits all 12 notes; steps of 4 and 3 close into a triangle and square."
+sounds:
+  - slide: 2
+    name: white-and-black
+    label: "Neighbours on the circle, then sorted into a scale"
+    parts: ["Seven white keys", "Five black keys"]
+  - slide: 3
+    file: one-note-up.m4a
+    label: "C, G, then D major, one more note raised each time"
+  - slide: 5
+    file: every-key.m4a
+    label: "One chord for every key, clockwise from C"
+  - slide: 6
+    file: dorian-mirror.m4a
+    label: "D Dorian, up and down at once"
+  - slide: 8
+    name: back-to-c
+    label: "From C until C comes back"
+    parts: ["Steps of 7", "Steps of 4", "Steps of 3"]
 ---

@@ -14,18 +14,25 @@ alt:
   - "Hi-res vs megapixels: 96 kHz reaches far past the ~20 kHz limit of hearing; a photo with fewer pixels looks the same."
   - "Engineer’s take: a speech model listens at 16 kHz, so hears up to 8 kHz; image models see photos at 224 × 224."
 sounds:
+  - slide: 2
+    file: sampled-chord.m4a
+    label: "A chord sampled more and more often"
   - slide: 4
-    file: aliasing-sweep.m4a
-    label: "A rising tone recorded at 8 kHz"
+    name: aliasing-sweep
+    label: "A rising pitch"
+    parts: ["True tone", "Sampled too slowly"]
   - slide: 5
     file: filtered-sweep.m4a
-    label: "Filtered first"
+    label: "Filtered first, a rising tone stops at the limit"
   - slide: 6
     name: bit-depth
-    label: "The same notes at two bit depths"
+    label: "One note dying away"
     parts: ["8 levels", "16-bit"]
   - slide: 8
     name: speech-16k
     label: "A voice as a 16 kHz speech model hears it"
     parts: ["Full quality", "16 kHz"]
+  - slide: 8
+    file: missed-by-16k.m4a
+    label: "A voice, then what a 16 kHz model misses of it, turned up"
 ---

@@ -31,5 +31,5 @@ sounds:
     parts: ["Harmonic minor", "Phrygian dominant", "Locrian ♮6", "Ultralocrian"]
   - slide: 6
     file: phrygian-dominant.m4a
-    label: "A phrase in C Phrygian dominant"
+    label: "A sung melody in C Phrygian dominant"
 ---

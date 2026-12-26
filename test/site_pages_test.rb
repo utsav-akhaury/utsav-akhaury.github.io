@@ -50,7 +50,7 @@ class SitePagesTest < Minitest::Test
     end
     referenced.each { |f| assert File.exist?(f), "#{f} missing" }
     assert_equal referenced.sort, Dir.glob("assets/audio/notes/**/*.m4a").sort, "audio files nothing points to"
-    assert_equal [160, 115, 312], [entries, split, parts]
+    assert_equal [223, 118, 315], [entries, split, parts]
   end
 
   # Levels (tools/notes_audio.py, 2026-12-07): each clip (a split clip's parts together) at
@@ -67,7 +67,7 @@ class SitePagesTest < Minitest::Test
     todo, done = Queue.new, Queue.new
     clips.each { |c| todo << c }
     8.times.map { Thread.new { while (c = (todo.pop(true) rescue nil)); done << [c, loudness(c)]; end } }.each(&:join)
-    assert_equal 160, done.size
+    assert_equal 223, done.size
     done.size.times do
       files, (i, tp) = done.pop
       name = files.first.sub(/(\.\d+)?\.m4a\z/, "")
@@ -124,12 +124,12 @@ class SitePagesTest < Minitest::Test
     page = html("notes/your-favourite-edm-is-full-of-beats/index.html")
     assert_match(/<div class="note-sounds"[^>]*\bhidden\b/, page)
     groups = sound_groups(page)
-    assert_equal %w[3 4 5 7 8], groups.map(&:first)
-    first = groups.first.last
+    assert_equal %w[2 3 4 5 6 7 8], groups.map(&:first)
+    first = groups.assoc("3").last
     assert_equal "Two notes 4 Hz apart pulse 4 times a second", first[%r{<p class="note-sound-lead"[^>]*>([^<]+)</p>}, 1]
     assert_equal ["440 Hz", "444 Hz", "Both"], first.scan(%r{<span>([^<]+)</span>}).flatten
     srcs = page.scan(%r{<button[^>]*class="note-sound"[^>]*data-src="([^"]+)"}m).flatten
-    assert_equal 13, srcs.size
+    assert_equal 17, srcs.size
     assert_includes srcs, "/assets/audio/notes/your-favourite-edm-is-full-of-beats/beats-440-444.3.m4a"
     srcs.each { |src| assert File.exist?("_site#{src}"), "#{src} not published" }
     refute_includes html("notes/an-optician-for-the-universe/index.html"), 'class="note-sounds"'
@@ -138,9 +138,9 @@ class SitePagesTest < Minitest::Test
   # A clip that plays whole is one button with its full label, and no lead line.
   def test_whole_clips_are_one_button
     groups = sound_groups(html("notes/the-vocoder-started-as-a-phone-trick/index.html"))
-    assert_equal %w[2 3 4 10 10 10], groups.map(&:first)
-    assert_equal [3, 2, 1, 1, 1, 1], groups.map { |_, g| g.scan('class="note-sound"').size }
-    assert_equal [true, true, false, false, false, false], groups.map { |_, g| g.include?('class="note-sound-lead"') }
+    assert_equal %w[2 3 4 5 6 7 8 10 10 10], groups.map(&:first)
+    assert_equal [3, 2, 1, 1, 1, 1, 1, 1, 1, 1], groups.map { |_, g| g.scan('class="note-sound"').size }
+    assert_equal [true, true, false, false, false, false, false, false, false, false], groups.map { |_, g| g.include?('class="note-sound-lead"') }
   end
 
   # [slide, html] for each clip group in a topic page's sound box.
@@ -155,7 +155,7 @@ class SitePagesTest < Minitest::Test
     page = html("notes/your-favourite-edm-is-full-of-beats/index.html")
     hint = page[%r{<p class="note-sounds-hint".*?</p>}m]
     refute_nil hint, "slide-1 sound hint missing"
-    assert_includes hint, "This note has sound on slides 3–5, 7 and 8."
+    assert_includes hint, "This note has sound on slides 2–8."
     Dir.glob("_notes/*.md").each do |md|
       next unless front_matter(md)["sounds"]
       slug = File.basename(md, ".md")

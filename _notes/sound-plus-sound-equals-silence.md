@@ -14,6 +14,22 @@ alt:
   - "Quiet here, loud there: ripples from two speakers add up along some lines and cancel along others."
   - "Your glasses cancel glare: light bounces off a thin coating’s top and bottom, half a wave apart, and cancels."
   - "Physicist’s take: LIGO’s light cancels at the detector until a gravitational wave stretches an arm and light leaks out."
+sounds:
+  - slide: 3
+    file: tone-and-copy.m4a
+    label: "A tone’s copy joins in step, slides half a wave, then leaves"
+  - slide: 5
+    file: flanger-sweep.m4a
+    label: "A guitar through a flanger, sweeping up and down"
+  - slide: 6
+    file: anti-noise.m4a
+    label: "A song in a plane, then anti-noise joins in"
+  - slide: 7
+    file: two-speakers.m4a
+    label: "Walking past two speakers that play one tone"
+  - slide: 9
+    file: black-holes.m4a
+    label: "Two black holes merging (a model, slowed and raised)"
 ---
 
 Flip a sound upside down, play it with the original, and every peak meets a trough. The same trick runs noise-cancelling headphones, makes phasers whoosh, keeps glare off your glasses and lets LIGO detect colliding black holes.

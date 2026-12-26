@@ -15,18 +15,26 @@ alt:
   - "Piano tuners count beats: C4’s third harmonic, 784.9 Hz, and G4’s second, 784.0 Hz, beat 0.9 times a second."
   - "Engineer’s take: two sines add up to one tone at their average pitch, swelling in loudness at their difference."
 sounds:
+  - slide: 2
+    name: two-beats
+    label: "A beat in music, and a beat in physics"
+    parts: ["The pulse", "The wobble"]
   - slide: 3
     name: beats-440-444
     label: "Two notes 4 Hz apart pulse 4 times a second"
     parts: ["440 Hz", "444 Hz", "Both"]
   - slide: 4
     name: supersaw
-    label: "Seven detuned saws make a supersaw"
+    label: "A trance lead"
     parts: ["One saw", "Seven saws"]
   - slide: 5
     name: detune-octaves
-    label: "The same 10-cent detune, higher up"
+    label: "The same 10-cent detune, four octaves"
     parts: ["A2", "A3", "A4", "A5"]
+  - slide: 6
+    name: mono-bass
+    label: "Eighth notes on a low A (headphones help)"
+    parts: ["One layer", "With a detuned copy"]
   - slide: 7
     name: kick-and-bass
     label: "Kick and bass (headphones help)"

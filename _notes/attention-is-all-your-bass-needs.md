@@ -15,7 +15,7 @@ alt:
 sounds:
   - slide: 2
     name: sidechain-pump
-    label: "Sidechain ducking makes the bass pump"
+    label: "Kick, bass and chords"
     parts: ["No ducking", "Pumping"]
   - slide: 3
     name: kick-and-bass-overlap
@@ -27,7 +27,7 @@ sounds:
     parts: ["Pad", "Gated"]
   - slide: 5
     file: voice-ducking.m4a
-    label: "Music that ducks while a voice speaks, then comes back"
+    label: "Music that ducks whenever a voice speaks"
   - slide: 6
     name: multiband-ducking
     label: "Ducking everything, or only the lows so the highs stay put"

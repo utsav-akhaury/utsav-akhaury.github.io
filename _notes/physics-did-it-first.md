@@ -23,13 +23,11 @@ sounds:
     label: "Three basic waveforms"
     parts: ["Sine", "Square", "Saw"]
   - slide: 4
-    name: near-and-far
-    label: "Further away"
-    parts: ["Near", "Far"]
+    file: near-and-far.m4a
+    label: "Walking round the corner from a party"
   - slide: 5
-    name: resonance-q
-    label: "One filter sweep at two resonance settings"
-    parts: ["Low Q", "High Q"]
+    file: resonance-q.m4a
+    label: "A synth’s filter, Q turned up push by push"
   - slide: 6
     name: detune
     label: "Detuned tones beat against each other"
@@ -37,16 +35,23 @@ sounds:
   - slide: 7
     name: doppler-and-leslie
     label: "The Doppler effect, on the road and in a speaker"
-    parts: ["Siren passing", "Leslie horn"]
+    parts: ["Siren passing", "Leslie organ"]
   - slide: 8
     file: plucked-string.m4a
-    label: "A plucked string made from a delay loop"
+    label: "A pluck’s echoes, faster until they are a note"
   - slide: 9
     name: drift
     label: "Oscillator drift"
     parts: ["Steady", "Drifting"]
+  - slide: 10
+    file: open-strings.m4a
+    label: "Open strings answer a piano note"
   - slide: 11
     name: chaos-lfo
     label: "A chaotic LFO never repeats"
     parts: ["Regular", "Chaotic"]
+  - slide: 12
+    name: click-and-tone
+    label: "Short and long"
+    parts: ["Click", "Tone"]
 ---

@@ -13,6 +13,12 @@ alt:
   - "Two symmetries: mirror 1 is a point reflection through the cube’s centre; mirror 2 is a half-turn about an axis."
   - "Engineer’s take: same code, different operators. Mirror 2 flips the switches and also swaps the 6th and 7th."
 sounds:
+  - slide: 2
+    file: flip-every-switch.m4a
+    label: "The 3rd, 6th and 7th of C major flip, all at once"
+  - slide: 3
+    file: across-the-axis.m4a
+    label: "Every note of C major glides to its mirror note"
   - slide: 4
     name: where-they-agree
     label: "Pairs both mirrors agree on"
@@ -21,4 +27,7 @@ sounds:
     name: where-they-split
     label: "Harmonic major and its two mirrors"
     parts: ["Harmonic major", "Dorian", "Harmonic minor"]
+  - slide: 7
+    file: flip-then-swap.m4a
+    label: "Harmonic major flipped, then its 6th and 7th swapped"
 ---
