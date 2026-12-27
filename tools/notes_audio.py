@@ -1749,7 +1749,19 @@ def ng_g7_fm6():
 
 
 def ng_same_pull():
-    return concat(chords((G7, 1.3), ("C3 E3 C4 E4", 1.8)), chords((FM6, 1.3), (HOME, 1.8)), gap=0.5)
+    # The note that moves is the highest one and a little louder, as in the topic's video:
+    # B rises into C, A♭ falls into G.
+    def pull(*steps):
+        out, t = [], 0.0
+        for low, top, dur in steps:
+            late = 0.012 * len(low.split())  # it ends the roll of chord()
+            place(out, chord(low, dur, 0.54), t)
+            place(out, piano(hz(top), dur - late, 0.74), t + late)
+            t += dur
+        return out
+
+    return concat(pull(("G2 G3 D4 F4 G4", "B4", 1.3), ("C3 G3 C4 E4 G4", "C5", 1.8)),
+                  pull(("F2 F3 C4 D4 F4", "Ab4", 1.3), ("C2 G3 C4 E4", "G4", 1.8)), gap=0.5)
 
 
 def ng_key_flip():
