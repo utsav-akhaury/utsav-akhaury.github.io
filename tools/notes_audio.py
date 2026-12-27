@@ -676,6 +676,38 @@ def keys(f, dur, vel=0.6, tail=0.3):
     return list(_keys(round(f, 3), round(dur, 4), round(vel, 3), round(tail, 3)))
 
 
+@functools.lru_cache(maxsize=2048)
+def _doubling(f, dur, vel, tail):
+    """keys()'s note one and two octaves up, softly, as the films play it (`played` in the
+    animating-carousels skill). A phone speaker has next to nothing below 500 Hz; without
+    this a chord is a short ping there. What is high already needs no doubling."""
+    n_hold = int(SR * dur)
+    n = n_hold + int(SR * tail)
+    out = [0.0] * n
+    norm = (f / 261.63) ** 0.3
+    for m, db in ((2, -7), (4, -11)):
+        g = 10 ** (db / 20) * min(1.0, max(0.0, math.log2(2400 / (f * m))))
+        if g <= 0:
+            continue
+        for k in (1, 2, 3):
+            fk = f * m * k * math.sqrt(1 + 0.0004 * k * k)
+            a = g * vel * k ** -1.5 * (0.6 + 0.4 * vel) ** (k - 1)
+            _damped(out, a, TAU * fk / SR, math.exp(-(0.7 + 0.65 * k) * norm / SR), n)
+    att = int(SR * 0.004)
+    for i in range(min(att, n)):
+        out[i] *= i / att
+    for i in range(n_hold, n):
+        out[i] *= math.exp(-(i - n_hold + 1) / (SR * 0.07))
+    return tuple(out)
+
+
+def piano(f, dur, vel=0.6, tail=0.3):
+    """The site's piano note: keys() plus its soft octave doubling, so it carries on a phone.
+    The films call keys() and add the same doubling themselves, so keys() stays bare."""
+    args = (round(f, 3), round(dur, 4), round(vel, 3), round(tail, 3))
+    return [a + b for a, b in zip(_keys(*args), _doubling(*args))]
+
+
 def bass(f, dur, vel=0.8):
     """A round bass note: low harmonics, a quick pluck, a little grit so small speakers hear it."""
     x = tone(f, dur + 0.06, (1.0, 0.55, 0.3, 0.15, 0.08), vel)
@@ -1066,7 +1098,7 @@ def chord(names, dur, vel=0.6, roll=0.012):
     """Notes like 'G2 F3 B3 D4', lowest first, rolled very slightly like a pianist."""
     out = []
     for k, nm in enumerate(names.split()):
-        place(out, keys(hz(nm), max(0.05, dur - k * roll), vel), k * roll)
+        place(out, piano(hz(nm), max(0.05, dur - k * roll), vel), k * roll)
     return out
 
 
@@ -1289,9 +1321,9 @@ def cv_twinkle():
 
 
 def cv_classes():
-    piano = keys(hz("C4"), 1.4, 0.7)
+    piano_note = piano(hz("C4"), 1.4, 0.7)
     voice = sing([(hz("E4"), 0.24), (hz("A4"), 0.24), (hz("G4"), 0.92)], vibrato=0.55)
-    return concat(level(fade(piano)), level(fade(voice)), level(pad_to(snare(), 0.6)), gap=0.4)
+    return concat(level(fade(piano_note)), level(fade(voice)), level(pad_to(snare(), 0.6)), gap=0.4)
 
 
 def cv_piano_bass():
@@ -1798,7 +1830,7 @@ def ds_db_melodic():
 def ds_c7alt():
     alt = chord("C3 E3 Bb3", 3.2, 0.55)
     for k, nm in enumerate(("Db4", "Eb4", "Gb4", "Ab4")):
-        place(alt, keys(hz(nm), 3.2 - 0.4 * (k + 1), 0.5), 0.4 * (k + 1))
+        place(alt, piano(hz(nm), 3.2 - 0.4 * (k + 1), 0.5), 0.4 * (k + 1))
     return concat(chord("C3 G3 Bb3 E4", 1.5), alt, gap=0.4)
 
 
