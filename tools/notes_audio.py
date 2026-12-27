@@ -1117,7 +1117,7 @@ def chords(*steps, vel=0.6):
 
 def line(notes, dur=0.3, vel=0.6, inst=None, legato=1.0):
     """Single notes one after another: names ('C4 - E4', '-' = rest) or frequencies."""
-    inst = inst or keys
+    inst = inst or piano
     seq = notes.split() if isinstance(notes, str) else list(notes)
     durs = list(dur) if isinstance(dur, (list, tuple)) else [dur] * len(seq)
     out, t = [], 0.0
