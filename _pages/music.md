@@ -125,9 +125,7 @@ This musical obsession has had me playing everywhere, from bars in Paris and Cre
 
 ## Releases
 
-Finished originals are on Spotify, YouTube and Apple Music<br>
-Covers and jams I can't help posting are on Instagram<br>
-Half-baked ideas are on SoundCloud
+Finished originals are on Spotify, YouTube and Apple Music. Covers and jams I can't help posting are on Instagram. Half-baked ideas are on SoundCloud
 
 <div class="d-flex flex-wrap gap-2 mb-3">
   <a class="btn btn-sm btn-outline-primary" href="https://open.spotify.com/artist/6Z4HMMabdi0YCphd4HaMus" target="_blank" rel="noopener"><i class="fa-brands fa-spotify"></i> Spotify</a>
